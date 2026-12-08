@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Pulse-timer</title>
 <meta name="theme-color" content="#09090b">
@@ -287,7 +288,7 @@ const saved=LS.get('cfg',{});
 const cfg={mode:DEF.mode};
 for(const k of Object.keys(DEF)){if(k==='mode')continue;cfg[k]=Object.assign(clone(DEF[k]),saved[k]||{})}
 if(saved.mode&&DEF[saved.mode])cfg.mode=saved.mode;
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'fr',vol:.9,vvol:1},LS.get('set',{}));
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'fr',moti:true,vol:.9,vvol:1},LS.get('set',{}));
 let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
@@ -435,6 +436,7 @@ function settings(){
  ${SG('pack',PACKS)}
  ${T('voice','Coach vocal','Français (voix de l’iPhone) ou coach américain enregistré : « 3-2-1 GO », « BREAK », « HALFWAY, KEEP GOING »…')}
  ${SG('coach',VOICES)}
+ ${T('moti','Voix de motivation','Encouragements en anglais pendant l’effort : « Great job! », « Keep it up! », « Almost there! »…')}
  ${T('half','Annonce à mi-parcours','Son + « Mi-parcours » / « Halfway! » pour les intervalles de 20 s et plus')}
  ${T('silent','Jouer même en mode silencieux','Ignore le bouton silencieux de l’iPhone. Peut mettre ta musique en pause.')}
  ${NATIVE?T('notif','Alertes écran verrouillé','Son et notification à chaque changement de phase quand l’app est en arrière-plan'):''}
@@ -442,7 +444,7 @@ function settings(){
  <div class="tg"><div>Volume de la voix</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="Volume de la voix">
  <p class="legal" id="diag"></p><p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse-timer ${VERSION}</p></div></div>`;
  $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
- const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
+ const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set)};
  $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
  $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set)};
@@ -489,7 +491,7 @@ const RETRO={
  tap(){tone(1568,.07,0,'square',.25)}};
 /* recorded sound packs + recorded US coach voice (files in sounds/), played through Web Audio */
 const PACKS=[['ring','Ring'],['doux','Doux'],['retro','Rétro']],VOICES=[['fr','Français'],['mike','Mike 🇺🇸'],['rex','Rex 🇺🇸'],['jay','Jay 🇺🇸'],['bass','Bass 🇺🇸'],['kate','Kate 🇺🇸']];
-const PK=['count','go','rest','half','end','tap'],VL=['three','two','one','go','letsgo','break','keepgoing','half','lastround','ready','blockrest','cool','oneminute','tensec','next','nextup','done','time','push'];
+const PK=['count','go','rest','half','end','tap'],VL=['three','two','one','go','letsgo','break','keepgoing','half','lastround','ready','blockrest','cool','oneminute','tensec','next','nextup','done','time','push'],ML=['greatjob','keepitup','yougotthis','stay','dontstop','almost','nicework','breathe','finish'];
 const buf={};let vSrc=null;
 const coach=()=>set.coach!=='fr';
 function getAC(){if(!ac){try{const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}catch(e){}}return ac}
@@ -504,11 +506,15 @@ function load(n){if(buf[n])return Promise.resolve(buf[n]);if(!ac)return bytes(n)
 const packFiles=p=>p==='retro'?[]:PK.map(k=>p+'-'+k),voiceFiles=v=>v==='fr'?[]:VL.map(k=>v+'/'+k);
 /* wait (max 4 s) until the given files are decoded */
 const need=l=>Promise.race([Promise.all(l.map(load)),new Promise(r=>setTimeout(r,600))]);
-function preload(){packFiles(set.pack).concat(voiceFiles(set.coach)).forEach(load)}
+const motiVoice=()=>coach()?set.coach:'mike';
+function preload(){packFiles(set.pack).concat(voiceFiles(set.coach),set.moti?ML.map(k=>motiVoice()+'/'+k):[]).forEach(load)}
+/* motivation line (English): never talks over another voice line */
+let vEnd=0;
+function mv(list){if(!set.moti||!set.voice||!ac||ac.currentTime<vEnd)return;const k=list[Math.floor(Math.random()*list.length)];play(motiVoice()+'/'+k,1,true)}
 function play(n,g,isVoice){const b=buf[n];if(window.PULSE_DEBUG)console.log('[pulse-audio] play',n,b?'buffer':'fallback',ac&&ac.state);
  if(!b){// not decoded (yet): fall back to a plain <audio> element so the sound still plays
   try{const a=new Audio('sounds/'+n+'.wav');a.volume=Math.min(1,(isVoice?set.vvol:set.vol)*g);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc={stop:()=>a.pause()}}a.play().catch(()=>{});load(n);return true}catch(e){return false}}
- try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=(isVoice?set.vvol:set.vol)*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s}s.start();return true}catch(e){return false}}
+ try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=(isVoice?set.vvol:set.vol)*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s;vEnd=ac.currentTime+b.duration+.3}s.start();return true}catch(e){return false}}
 function diag(){const d=document.getElementById('diag');if(!d)return;clearTimeout(diag.t);diag.t=setTimeout(diag,1000);const P=packFiles(set.pack),V=voiceFiles(set.coach),ok=l=>l.filter(n=>buf[n]).length,e=Object.values(aerr)[0];
  d.textContent=`Audio : ${ac?ac.state:'pas encore activé'} · sons ${set.pack==='retro'?'synthé':ok(P)+'/'+P.length} · voix ${set.coach==='fr'?'iPhone':ok(V)+'/'+V.length}${e?' · erreur : '+e:''}`}
 function sfx(k,force){if(!set.beep&&!force)return;if(set.pack==='retro'||!play(set.pack+'-'+k,k==='count'||k==='tap'?.8:1))RETRO[k]()}
@@ -613,6 +619,11 @@ function tick(){
    if(g.d>=180&&!g.up&&s===60&&!cv('oneminute'))say('Plus qu’une minute');
    if(g.k==='work'&&g.d>=120&&!g.up&&s%60===0&&s>60&&s<g.d)cv(s%120?'keepgoing':'push');
    if(g.k==='work'&&g.up&&g.d!==Infinity&&s>0&&s%60===0&&g.d-s>60)cv(s%120?'keepgoing':'push');
+   if(g.k==='work'&&!g.up&&g.d>=15){const h=Math.floor(g.d/2);
+    if(s===5)mv(isLast(g)?['finish']:['almost','dontstop']);
+    else if(s>6&&s!==10&&s!==h&&s!==h+1&&s!==h-1&&(s===Math.round(g.d*.75)||(g.d>=60&&s%20===0&&s%60!==0&&s<g.d-3)))mv(['greatjob','keepitup','yougotthis','stay'])}
+   if(g.k==='work'&&g.up&&s>0&&s%30===0&&s%60!==0)mv(['greatjob','keepitup','yougotthis','stay','dontstop']);
+   if(g.k==='rest'&&!g.up&&g.d>=8&&s===g.d-2)mv(['nicework','breathe']);
    if(g.up&&g.d===Infinity&&s>0&&s%60===0){snd.half();cv(s%120?'keepgoing':'push')}
    if(g.up&&g.d!==Infinity&&g.d-s===60&&!cv('oneminute'))say('Plus qu’une minute');
   }

@@ -186,6 +186,7 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .sh .grab{width:40px;height:5px;border-radius:3px;background:#3a3a44;margin:0 auto 14px}
 .sh h3{margin:0 0 14px;font:700 26px/1 BC,sans-serif}
 .sh p{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.legal{margin:14px 0 0;text-align:center;font-size:13px;color:var(--mut)}.legal a{color:inherit}
 .tg{display:flex;align-items:center;gap:14px;min-height:60px;border-top:1px solid var(--line)}
 .tg:first-of-type{border-top:0}
 .tg div{flex:1}.tg small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
@@ -255,6 +256,10 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('pulse.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pulse.'+k,JSON.stringify(v))}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
+/* ---------- native app (iOS via Capacitor); no-ops on the web ---------- */
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
+function nat(p,m,o){if(!NATIVE)return Promise.resolve(null);try{return CAP.nativePromise(p,m,o||{}).catch(()=>null)}catch(e){return Promise.resolve(null)}}
+const VERSION='1.0.0';
 const pad=n=>String(n).padStart(2,'0');
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`}
 function fmtS(s){if(s===Infinity)return '∞';if(s<60)return s+' s';if(s%60===0&&s<3600)return s/60+' min';return fmt(s)}
@@ -270,7 +275,7 @@ const saved=LS.get('cfg',{});
 const cfg={mode:DEF.mode};
 for(const k of Object.keys(DEF)){if(k==='mode')continue;cfg[k]=Object.assign(clone(DEF[k]),saved[k]||{})}
 if(saved.mode&&DEF[saved.mode])cfg.mode=saved.mode;
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,vol:.9},LS.get('set',{}));
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,vol:.9},LS.get('set',{}));
 let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
@@ -406,9 +411,11 @@ function settings(){
  ${T('voice','Coach vocal','Annonce « Go », « Repos », le dernier round et les exercices')}
  ${T('half','Bip à mi-parcours','Pour les intervalles de 20 s et plus')}
  ${T('silent','Jouer même en mode silencieux','Ignore le bouton silencieux de l’iPhone. Peut mettre ta musique en pause.')}
+ ${NATIVE?T('notif','Alertes écran verrouillé','Son et notification à chaque changement de phase quand l’app est en arrière-plan'):''}
  <div class="tg"><div>Volume</div></div><input type="range" min="0.1" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume">
- <div class="dbtn" style="grid-template-columns:1fr;margin-top:12px"><button id="tstB">Tester le son</button><button class="p" id="dOk">OK</button></div></div></div>`;
- $('#ov').onclick=e=>{const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession()}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
+ <div class="dbtn" style="grid-template-columns:1fr;margin-top:12px"><button id="tstB">Tester le son</button><button class="p" id="dOk">OK</button></div>
+ <p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse ${VERSION}</p></div></div>`;
+ $('#ov').onclick=e=>{const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set)};
  $('#tstB').onclick=()=>{unlockAudio();snd.count();setTimeout(snd.count,1000);setTimeout(snd.go,2000);setTimeout(()=>say('Go !'),2050)};
 }
@@ -430,7 +437,7 @@ $('#items').onclick=e=>{const c=cfg.custom,t=e.target;let b;
 $('#items').oninput=e=>{const i=e.target.dataset.name;if(i!=null){cfg.custom.items[+i].n=e.target.value;save()}};
 $('#setBtn').onclick=settings;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone)$('#inst').classList.remove('hide');
+if(!NATIVE&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone)$('#inst').classList.remove('hide');
 
 /* ---------- audio ---------- */
 let ac=null;
@@ -452,12 +459,32 @@ let frVoice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr[-_]CH/i.test(x.lang))||v.find(x=>/^fr[-_]FR/i.test(x.lang)&&/Thomas|Amélie|Audrey/i.test(x.name))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(t){if(!set.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=frVoice?frVoice.lang:'fr-FR';if(frVoice)u.voice=frVoice;u.rate=1.05;u.volume=set.vol;speechSynthesis.speak(u)}catch(e){}}
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=p=>{
+ if(NATIVE){const a=[].concat(p);
+  if(a.length>3)nat('Haptics','notification',{type:'SUCCESS'});
+  else if(a.length>1){nat('Haptics','impact',{style:'MEDIUM'});setTimeout(()=>nat('Haptics','impact',{style:'MEDIUM'}),140)}
+  else nat('Haptics','impact',{style:a[0]>=150?'HEAVY':'LIGHT'});return}
+ try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- wake lock ---------- */
 let wl=null;
-async function wake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}}
-function sleepOk(){try{wl&&wl.release()}catch(e){}wl=null}
+async function wake(){if(NATIVE){nat('KeepAwake','keepAwake');return}try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}}
+function sleepOk(){if(NATIVE){nat('KeepAwake','allowSleep');return}try{wl&&wl.release()}catch(e){}wl=null}
+
+/* ---------- lock-screen alerts (native app only) ----------
+   iOS suspends the web view in the background, so before that happens we hand the
+   upcoming phase changes to the system as local notifications, and cancel them on return. */
+let nIds=[];
+function bgSchedule(){
+ if(!NATIVE||!set.notif||!R||!R.on||R.fin||R.muted)return;
+ const e=el(),t=now(),out=[];
+ for(let i=segAt(e)+1;i<R.segs.length&&out.length<60;i++){const g=R.segs[i];if(g.s<=e)continue;
+  out.push({id:1000+out.length,title:g.lbl,body:info(g).filter(Boolean).join(' · '),schedule:{at:new Date(t+g.s-e)},sound:g.k==='work'?'go.wav':'rest.wav'})}
+ if(R.total!==Infinity&&out.length<60)out.push({id:1000+out.length,title:'Terminé',body:'Bravo ! Séance terminée.',schedule:{at:new Date(t+R.total-e)},sound:'go.wav'});
+ if(!out.length)return;nIds=out.map(n=>({id:n.id}));nat('LocalNotifications','schedule',{notifications:out});
+}
+function bgCancel(){if(!NATIVE)return;if(nIds.length)nat('LocalNotifications','cancel',{notifications:nIds});nIds=[];nat('LocalNotifications','removeAllDeliveredNotifications')}
+function askNotif(){if(NATIVE&&set.notif&&!LS.get('nAsked',false)){LS.set('nAsked',true);nat('LocalNotifications','requestPermissions')}}
 
 /* ---------- engine ---------- */
 let R=null,raf=0,iv=0;
@@ -466,7 +493,7 @@ const el=()=>R.base+(R.on?now()-R.t0:0);
 const ico={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>',
  on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
 function start(){
- unlockAudio();
+ unlockAudio();askNotif();
  const m=cfg.mode,segs=build(m,cfg[m]);if(!segs.length)return;
  const last=segs[segs.length-1];
  R={m,segs,total:last.e,base:0,t0:now(),on:true,idx:-1,lastS:null,lastTick:now(),taps:[],muted:false};
@@ -537,9 +564,9 @@ $('#mBtn').onclick=()=>{if(!R)return;R.muted=!R.muted;$('#mBtn').innerHTML=R.mut
 $('#tapBtn').onclick=()=>{if(!R)return;const e=el(),g=R.segs[segAt(e)];if(g.k!=='work'||!g.tap)return;R.taps.push(e-g.s);$('#tapN').textContent=R.taps.length;buzz(40);if(!R.muted)tone(1568,.07,0,'square',.25)};
 $('#finBtn').onclick=()=>{if(R&&R.segs[segAt(el())].tap)finish(true)};
 $('#xBtn').onclick=()=>{if(!R)return;const was=R.on;if(was)pp();dialog('<h3>Arrêter la séance ?</h3><p>Ta progression sera perdue.</p>','Arrêter',()=>stop(),'Continuer',()=>{if(was&&R&&!R.on)pp()})};
-function stop(){R=null;cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide')}
+function stop(){R=null;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide')}
 function finish(manual){
- const e=Math.min(el(),R.total),wk=R.segs.find(s=>s.tap);R.fin=true;cancelAnimationFrame(raf);clearInterval(iv);
+ const e=Math.min(el(),R.total),wk=R.segs.find(s=>s.tap);R.fin=true;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);
  if(!R.muted){snd.end();say(manual?'Bravo !':'Terminé. Bravo !')}buzz([200,100,200,100,400]);
  const workT=R.segs.filter(s=>s.k==='work').reduce((a,s)=>a+Math.max(0,Math.min(e,s.e)-s.s),0)/1000;
  let big,lab;
@@ -554,7 +581,7 @@ function finish(manual){
  $('#again').onclick=()=>start();$('#back').onclick=stop;
 }
 $('#goBtn').onclick=start;
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R&&!R.fin){wake();if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgSchedule();return}bgCancel();if(document.visibilityState==='visible'&&R&&!R.fin){wake();if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}tick()}});
 document.addEventListener('keydown',e=>{if(!R||R.fin||$('#ovl').innerHTML)return;if(e.code==='Space'){e.preventDefault();pp()}if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click()});
 
 renderAll();

@@ -186,7 +186,7 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .sh .grab{width:40px;height:5px;border-radius:3px;background:#3a3a44;margin:0 auto 14px}
 .sh h3{margin:0 0 14px;font:700 26px/1 BC,sans-serif}
 .sh p{color:var(--mut);font-size:14px;margin:6px 0 14px}
-.busy{opacity:.55}
+
 .seg{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px}.seg button{flex:1 1 28%;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font:inherit;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .legal{margin:14px 0 0;text-align:center;font-size:13px;color:var(--mut)}.legal a{color:inherit}
 .tg{display:flex;align-items:center;gap:14px;min-height:60px;border-top:1px solid var(--line)}
@@ -410,14 +410,13 @@ let demoT=[];
 function stopDemo(){demoT.forEach(clearTimeout);demoT=[];try{speechSynthesis.cancel()}catch(e){}try{vSrc&&vSrc.stop()}catch(e){}}
 /* preview of the selected sound pack or voice, played even if the toggle is off; waits until files are decoded */
 async function demo(what){unlockAudio();stopDemo();const id=Date.now();demo.id=id;
- const btn=$('#'+(what==='voice'?'tstV':'tstS'));btn&&btn.classList.add('busy');
  await need(what==='voice'?voiceFiles(set.coach):packFiles(set.pack));
- btn&&btn.classList.remove('busy');if(demo.id!==id)return;
+ diag();setTimeout(diag,2500);if(demo.id!==id)return;
  const at=(ms,f)=>demoT.push(setTimeout(f,ms)),S=k=>sfx(k,true),V=k=>cv(k,true);
  if(what==='voice'){
-  if(!coach()){at(50,()=>say('Trois, deux, un, go ! Repos. Dernier round !',true));return}
-  ['three','two','one','go'].forEach((k,i)=>at(i*1000,()=>V(k)));at(4300,()=>V('half'));at(6200,()=>V('break'))}
- else{at(0,()=>S('count'));at(1000,()=>S('count'));at(2000,()=>S('count'));at(3000,()=>S('go'));at(5600,()=>S('half'));at(6600,()=>S('rest'))}}
+  if(!coach()){at(0,()=>say('Trois, deux, un, go !',true));return}
+  ['three','two','one','go'].forEach((k,i)=>at(i*700,()=>V(k)))}
+ else{at(0,()=>S('count'));at(600,()=>S('count'));at(1200,()=>S('go'))}}
 function settings(){
  const SG=(k,o)=>`<div class="seg" data-sg="${k}">${o.map(([v,t])=>`<button data-v="${v}" aria-pressed="${set[k]===v}">${t}</button>`).join('')}</div>`;
  const T=(k,t,s)=>`<div class="tg"><div>${t}${s?`<small>${s}</small>`:''}</div><button class="sw" role="switch" aria-checked="${set[k]}" data-t="${k}" aria-label="${t}"></button></div>`;
@@ -431,16 +430,15 @@ function settings(){
  ${NATIVE?T('notif','Alertes écran verrouillé','Son et notification à chaque changement de phase quand l’app est en arrière-plan'):''}
  <div class="tg"><div>Volume des sons</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume des sons">
  <div class="tg"><div>Volume de la voix</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="Volume de la voix">
- <div class="dbtn" style="margin-top:12px"><button id="tstS">▶︎ Tester les sons</button><button id="tstV">▶︎ Tester la voix</button></div>
- <div class="dbtn" style="grid-template-columns:1fr;margin-top:10px"><button class="p" id="dOk">OK</button></div>
- <p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse ${VERSION}</p></div></div>`;
+ <div class="dbtn" style="grid-template-columns:1fr;margin-top:12px"><button class="p" id="dOk">OK</button></div>
+ <p class="legal" id="diag"></p><p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse ${VERSION}</p></div></div>`;
  $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
- const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
+ const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set)};
  $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
  $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set)};
  $('#vvol').onchange=()=>{unlockAudio();coach()?cv('go',true):say('Go !',true)};
- $('#tstS').onclick=()=>demo('sounds');$('#tstV').onclick=()=>demo('voice');
+ diag();
 }
 
 /* ---------- home events ---------- */
@@ -467,8 +465,8 @@ let ac=null;
 function applySession(){try{if(navigator.audioSession)navigator.audioSession.type=set.silent?'playback':'ambient'}catch(e){}}
 function unlockAudio(){
  applySession();
+ setTimeout(preload,0);
  try{getAC();
-  preload();
   if(ac){if(ac.state!=='running')ac.resume();const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}}catch(e){}
  try{if(window.speechSynthesis&&!unlockAudio.v){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);unlockAudio.v=1}}catch(e){}
 }
@@ -487,12 +485,23 @@ const buf={};let vSrc=null;
 const coach=()=>set.coach!=='fr';
 function getAC(){if(!ac){try{const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}catch(e){}}return ac}
 const ld={};
-function load(n){if(!getAC())return Promise.resolve(null);if(!ld[n])ld[n]=fetch('sounds/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ko)=>ac.decodeAudioData(a,ok,ko))).then(b=>buf[n]=b).catch(()=>{delete ld[n];return null});return ld[n]}
+const raw={},aerr={};
+/* step 1 (any time): download the bytes; step 2 (only once the AudioContext exists, i.e. after a tap): decode */
+function bytes(n){if(!raw[n])raw[n]=fetch('sounds/'+n+'.wav').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).catch(e=>{delete raw[n];throw e});return raw[n]}
+function decode(a){return new Promise((ok,ko)=>{let done=false;const fin=(f,v)=>{if(!done){done=true;clearTimeout(t);f(v)}},t=setTimeout(()=>fin(ko,new Error('décodage trop long')),5000);
+ try{const r=ac.decodeAudioData(a,b=>fin(ok,b),e=>fin(ko,e||new Error('décodage')));if(r&&r.then)r.then(b=>fin(ok,b),()=>{})}catch(e){fin(ko,e)}})}
+function load(n){if(buf[n])return Promise.resolve(buf[n]);if(!ac)return bytes(n).then(()=>null,e=>{aerr[n]=e.message;return null});
+ if(!ld[n])ld[n]=bytes(n).then(a=>decode(a.slice(0))).then(b=>{buf[n]=b;delete aerr[n];return b}).catch(e=>{aerr[n]=String(e&&e.message||e);delete ld[n];return null});return ld[n]}
 const packFiles=p=>p==='retro'?[]:PK.map(k=>p+'-'+k),voiceFiles=v=>v==='fr'?[]:VL.map(k=>v+'/'+k);
 /* wait (max 4 s) until the given files are decoded */
-const need=l=>Promise.race([Promise.all(l.map(load)),new Promise(r=>setTimeout(r,4000))]);
+const need=l=>Promise.race([Promise.all(l.map(load)),new Promise(r=>setTimeout(r,600))]);
 function preload(){packFiles(set.pack).concat(voiceFiles(set.coach)).forEach(load)}
-function play(n,g,isVoice){const b=buf[n];if(!b)return false;try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=(isVoice?set.vvol:set.vol)*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s}s.start();return true}catch(e){return false}}
+function play(n,g,isVoice){const b=buf[n];
+ if(!b){// not decoded (yet): fall back to a plain <audio> element so the sound still plays
+  try{const a=new Audio('sounds/'+n+'.wav');a.volume=Math.min(1,(isVoice?set.vvol:set.vol)*g);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc={stop:()=>a.pause()}}a.play().catch(()=>{});load(n);return true}catch(e){return false}}
+ try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=(isVoice?set.vvol:set.vol)*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s}s.start();return true}catch(e){return false}}
+function diag(){const d=document.getElementById('diag');if(!d)return;const P=packFiles(set.pack),V=voiceFiles(set.coach),ok=l=>l.filter(n=>buf[n]).length,e=Object.values(aerr)[0];
+ d.textContent=`Audio : ${ac?ac.state:'pas encore activé'} · sons ${set.pack==='retro'?'synthé':ok(P)+'/'+P.length} · voix ${set.coach==='fr'?'iPhone':ok(V)+'/'+V.length}${e?' · erreur : '+e:''}`}
 function sfx(k,force){if(!set.beep&&!force)return;if(set.pack==='retro'||!play(set.pack+'-'+k,k==='count'||k==='tap'?.8:1))RETRO[k]()}
 const snd={count:()=>sfx('count'),go:()=>sfx('go'),rest:()=>sfx('rest'),half:()=>sfx('half'),end:()=>sfx('end'),tap:()=>sfx('tap')};
 /* coach voice line; returns false when the French voice is selected or the clip is not loaded */

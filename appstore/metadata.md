@@ -38,8 +38,8 @@ Pulse-timer est un minuteur d'entraînement simple et lisible de loin, pensé po
 • Circuit : tes propres exercices nommés, dans l'ordre que tu veux
 
 UN VRAI COACH
-• Coach vocal américain (5 voix au choix) : « Three, two, one, GO! », « BREAK! », « Halfway! Keep going! », « Last round! »
-• Ou coach en français avec la voix de l'iPhone
+• Coach vocal en français (Camille) ou américain (5 voix) : « Trois, deux, un, allez ! », « Three, two, one, GO! », « BREAK! », « Halfway! Keep going! »
+• Voix de motivation en option : « Tiens bon ! », « Great job! », « Almost there! »
 • 3 packs de sons : cloche de boxe, marimba ou bips rétro
 • Volume de la voix et des sons réglables séparément, même en pleine séance
 • Retour haptique à chaque changement de phase
@@ -49,7 +49,7 @@ UN VRAI COACH
 CONÇU POUR LA SALLE
 • Chiffres géants, couleurs par phase (rouge = travail, vert = repos)
 • Pause, retour et intervalle suivant d'une touche
-• Presets intégrés et presets personnels
+• Presets intégrés (dont Calisthénique : muscle up, dips, pull up, push up) et presets personnels
 • Récap de fin : durée, temps de travail, rounds et temps intermédiaires
 
 RESPECT DE TA VIE PRIVÉE

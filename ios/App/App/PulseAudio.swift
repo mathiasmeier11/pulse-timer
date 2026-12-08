@@ -11,15 +11,13 @@ class MainViewController: CAPBridgeViewController {
 
 /// Plays the workout cues (sounds and coach voices bundled in public/sounds) natively.
 ///
-/// WKWebView ignores the app's audio session settings, so web audio cannot mix with
-/// Spotify / YouTube Music or lower ("duck") them. Playing the cues with AVAudioPlayer
-/// lets the app:
-///  - mix with music from other apps (never pause it),
-///  - optionally duck that music only while a cue is playing,
-///  - optionally play even when the Silent switch is on,
-///  - apply a separate volume to each cue.
+/// WKWebView ignores the app's audio session settings, and web audio stops the music of
+/// other apps. Playing the cues with AVAudioPlayer in a mixing session means:
+///  - Spotify / YouTube Music keep playing at their own volume (never paused, never lowered),
+///  - each cue gets its own volume (voice / sounds sliders of the app),
+///  - optionally the cues play even when the Silent switch is on.
 @objc(PulseAudioPlugin)
-public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegate {
+public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "PulseAudioPlugin"
     public let jsName = "PulseAudio"
     public let pluginMethods: [CAPPluginMethod] = [
@@ -32,19 +30,16 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
 
     /// When the audio output is idle, iOS (and even more Bluetooth headphones) needs a moment to wake it up:
     /// the first ~100-250 ms of a sound started "cold" are lost. Two remedies:
-    ///  - keep-alive: an inaudible loop (keep.wav, about -70 dB) keeps the output running while the app is open
-    ///    (not with ducking, otherwise the music would stay lowered all the time),
+    ///  - keep-alive: an inaudible loop (keep.wav, about -70 dB) keeps the output running while the app is open,
     ///  - a cold start runs the inaudible loop first and starts the cue `warmUp` seconds later.
     private let warmUp: TimeInterval = 0.25
     private var keepPlayer: AVAudioPlayer?
     private var keepWanted = false
 
     private var players: [String: AVAudioPlayer] = [:]
-    private var duck = false
     private var silent = false
     private var configured = false
     private var sessionActive = false
-    private var deactivateWork: DispatchWorkItem?
 
     override public func load() {
         NotificationCenter.default.addObserver(self, selector: #selector(onInterruption(_:)),
@@ -57,23 +52,17 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
 
     // MARK: - JS API
 
-    /// configure({ duck: Bool, silent: Bool })
+    /// configure({ silent: Bool })
     @objc func configure(_ call: CAPPluginCall) {
-        let duck = call.getBool("duck") ?? false
         let silent = call.getBool("silent") ?? false
         DispatchQueue.main.async {
-            if !self.configured || duck != self.duck || silent != self.silent {
-                self.duck = duck
+            if !self.configured || silent != self.silent {
                 self.silent = silent
                 self.applyCategory()
                 self.configured = true
             }
-            if self.duck {
-                self.scheduleDeactivate()
-            } else {
-                self.activate()
-                if self.keepWanted { self.startKeep() }
-            }
+            self.activate()
+            if self.keepWanted { self.startKeep() }
             call.resolve()
         }
     }
@@ -87,7 +76,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         }
     }
 
-    /// play({ id: "mike/three", volume: 0...1 })
+    /// play({ id: "mike/three", volume: 0...1 }) -> { duration }
     @objc func play(_ call: CAPPluginCall) {
         guard let id = call.getString("id") else {
             call.reject("Missing id")
@@ -99,12 +88,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
                 call.reject("Unknown sound \(id)")
                 return
             }
-            if !self.configured {
-                self.applyCategory()
-                self.configured = true
-            }
-            self.deactivateWork?.cancel()
-            self.activate()
+            self.ensureSession()
             let warm = self.keepPlayer?.isPlaying == true
                 || self.players.values.contains(where: { $0.isPlaying })
             player.volume = volume
@@ -130,7 +114,6 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         let voicesOnly = call.getBool("voicesOnly") ?? false
         DispatchQueue.main.async {
             self.players.filter { !voicesOnly || $0.key.contains("/") }.values.forEach { $0.stop() }
-            self.scheduleDeactivate()
             call.resolve()
         }
     }
@@ -140,25 +123,14 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         let on = call.getBool("on") ?? false
         DispatchQueue.main.async {
             self.keepWanted = on
-            if on && !self.duck {
-                if !self.configured {
-                    self.applyCategory()
-                    self.configured = true
-                }
-                self.activate()
+            if on {
+                self.ensureSession()
                 self.startKeep()
-            } else if !on {
+            } else {
                 self.keepPlayer?.stop()
-                self.scheduleDeactivate()
             }
             call.resolve()
         }
-    }
-
-    // MARK: - AVAudioPlayerDelegate
-
-    public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        DispatchQueue.main.async { self.scheduleDeactivate() }
     }
 
     // MARK: - Internals
@@ -173,7 +145,6 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         let url = base.appendingPathComponent("public/sounds/\(id).wav")
         guard FileManager.default.fileExists(atPath: url.path),
               let player = try? AVAudioPlayer(contentsOf: url) else { return nil }
-        player.delegate = self
         player.prepareToPlay()
         players[id] = player
         return player
@@ -192,16 +163,23 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         if keepPlayer?.isPlaying == false { keepPlayer?.play() }
     }
 
+    private func ensureSession() {
+        if !configured {
+            applyCategory()
+            configured = true
+        }
+        activate()
+    }
+
+    /// Both categories mix with other apps: the music is never paused nor lowered.
     private func applyCategory() {
         let session = AVAudioSession.sharedInstance()
         do {
-            if duck {
-                // ducking is only possible with the playback category (also plays in Silent mode)
-                try session.setCategory(.playback, mode: .default, options: [.mixWithOthers, .duckOthers])
-            } else if silent {
+            if silent {
+                // plays even with the Silent switch on
                 try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             } else {
-                // mixes with other apps and follows the Silent switch
+                // follows the Silent switch
                 try session.setCategory(.ambient, mode: .default, options: [])
             }
         } catch {
@@ -219,27 +197,12 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         }
     }
 
-    /// With ducking, the session is released shortly after the last cue so the music comes back to full volume.
-    private func scheduleDeactivate() {
-        guard duck else { return }
-        deactivateWork?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            guard let self = self, self.sessionActive,
-                  !self.players.values.contains(where: { $0.isPlaying }) else { return }
-            self.keepPlayer?.stop()
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-            self.sessionActive = false
-        }
-        deactivateWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
-    }
-
     @objc private func onInterruption(_ notification: Notification) {
         DispatchQueue.main.async {
             self.sessionActive = false
             // after a phone call or Siri, restart the keep-alive if the app still wants it
             if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-               AVAudioSession.InterruptionType(rawValue: raw) == .ended, self.keepWanted, !self.duck {
+               AVAudioSession.InterruptionType(rawValue: raw) == .ended, self.keepWanted {
                 self.activate()
                 self.keepPlayer?.play()
             }

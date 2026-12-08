@@ -288,9 +288,9 @@ const saved=LS.get('cfg',{});
 const cfg={mode:DEF.mode};
 for(const k of Object.keys(DEF)){if(k==='mode')continue;cfg[k]=Object.assign(clone(DEF[k]),saved[k]||{})}
 if(saved.mode&&DEF[saved.mode])cfg.mode=saved.mode;
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,duck:false,pack:'ring',coach:'camille',moti:true,vol:.9,vvol:1},LS.get('set',{}));
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'camille',moti:true,vol:.9,vvol:1},LS.get('set',{}));
 /* 1.0.0: the iPhone speech voice is replaced by the recorded French coach */
-if(set.coach==='fr')set.coach='camille';
+if(set.coach==='fr')set.coach='camille';delete set.duck;
 let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
@@ -442,14 +442,13 @@ function settings(){
  ${SG('coach',VOICES)}
  ${T('moti','Voix de motivation','Encouragements pendant l’effort, dans la langue du coach : « Tiens bon ! », « Great job! », « Almost there! »…')}
  ${T('half','Annonce à mi-parcours','Son + « Mi-parcours » / « Halfway! » pour les intervalles de 20 s et plus')}
- ${NA?T('duck','Baisser la musique pendant les annonces','Spotify, YouTube Music… baissent le temps d’un bip ou d’une voix puis reviennent. Joue aussi en mode silencieux.'):''}
  ${T('silent','Jouer même en mode silencieux',NA?'Ignore le bouton silencieux de l’iPhone. Ta musique continue.':'Ignore le bouton silencieux de l’iPhone. Peut mettre ta musique en pause.')}
  ${NATIVE?T('notif','Alertes écran verrouillé','Son et notification à chaque changement de phase quand l’app est en arrière-plan'):''}
  <div class="tg"><div>Volume des sons</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume des sons">
  <div class="tg"><div>Volume de la voix</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="Volume de la voix">
  <p class="legal" id="diag"></p><p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse-timer ${VERSION}</p></div></div>`;
  $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
- const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent'||t.dataset.t==='duck')applySession();if(t.dataset.t==='duck')setTimeout(()=>cv('keepgoing',true),300);if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
+ const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set);applyVol()};
  $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
  $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};
@@ -479,12 +478,12 @@ if(!NATIVE&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone)$('#inst')
 /* ---------- audio ---------- */
 let ac=null;
 /* iOS app: cues are played by the native PulseAudio plugin (AVAudioPlayer) so they mix with Spotify / YouTube Music
-   and can duck them; WKWebView ignores the app audio session, so web audio can't. NA becomes true once the plugin answers. */
+   at their own volume (never paused, never lowered); WKWebView ignores the app audio session, so web audio can't. NA becomes true once the plugin answers. */
 let NA=false,naLoaded=0;
 if(NATIVE)try{CAP.nativePromise('PulseAudio','preload',{ids:[]}).then(()=>{NA=true;applySession()},()=>{})}catch(e){}
 const nowS=()=>NA?performance.now()/1000:ac?ac.currentTime:0;
 /* only touch the iOS audio session when the type really changes: every change re-routes the output and swallows the next sound */
-function applySession(){if(NA){nat('PulseAudio','configure',{duck:!!set.duck,silent:!!set.silent});return}try{const t=set.silent?'playback':'ambient';if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
+function applySession(){if(NA){nat('PulseAudio','configure',{silent:!!set.silent});return}try{const t=set.silent?'playback':'ambient';if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
 function unlockAudio(){
  applySession();
  setTimeout(preload,0);
@@ -544,8 +543,8 @@ function play(n,g,isVoice){
   try{const a=new Audio('sounds/'+n+'.wav');let routed=false;if(ac){try{ac.createMediaElementSource(a).connect(isVoice?gV:gS);routed=true}catch(e){}}if(!routed)a.volume=Math.min(1,curve(isVoice?set.vvol:set.vol)*g);if(isVoice)vSrcs.push({stop:()=>a.pause()});a.play().catch(()=>{});load(n);return true}catch(e){return false}}
  try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=g;s.connect(v);v.connect(isVoice?gV:gS);if(isVoice){vSrcs.push(s);s.onended=()=>{vSrcs=vSrcs.filter(x=>x!==s)};vEnd=Math.max(vEnd,ac.currentTime+b.duration+.3)}s.start();return true}catch(e){return false}}
 function diag(){const d=document.getElementById('diag');if(!d)return;clearTimeout(diag.t);diag.t=setTimeout(diag,1000);const P=packFiles(set.pack),V=voiceFiles(set.coach),ok=l=>l.filter(n=>buf[n]).length,e=Object.values(aerr)[0];
- if(NA){d.textContent=`Audio : natif · mixage musique${set.duck?' · baisse la musique':''}${set.silent||set.duck?' · mode silencieux ignoré':''} · fichiers ${naLoaded}${e?' · '+e:''}`;return}
- d.textContent=`Audio : ${ac?ac.state:'pas encore activé'} · sons ${ok(P)}/${P.length} · voix ${ok(V)}/${V.length}${play.fb?' · secours '+play.fb:''}${e?' · erreur : '+e:''}`}
+ if(NA){d.textContent=`Audio : natif · mixage musique${set.silent?' · mode silencieux ignoré':''} · fichiers ${naLoaded}${e?' · '+e:''}`;return}
+ d.textContent=`Audio${NATIVE?' web (lecteur natif absent)':''} : ${ac?ac.state:'pas encore activé'} · sons ${ok(P)}/${P.length} · voix ${ok(V)}/${V.length}${play.fb?' · secours '+play.fb:''}${e?' · erreur : '+e:''}`}
 function sfx(k,force){if(!set.beep&&!force)return;if(!play(set.pack+'-'+k,k==='count'||k==='tap'?.8:1))RETRO[k]()}
 const snd={count:()=>sfx('count'),go:()=>sfx('go'),rest:()=>sfx('rest'),half:()=>sfx('half'),end:()=>sfx('end'),tap:()=>sfx('tap')};
 /* coach voice line; returns false when the French voice is selected or the clip is not loaded */

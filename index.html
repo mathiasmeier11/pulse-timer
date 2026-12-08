@@ -186,6 +186,7 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .sh .grab{width:40px;height:5px;border-radius:3px;background:#3a3a44;margin:0 auto 14px}
 .sh h3{margin:0 0 14px;font:700 26px/1 BC,sans-serif}
 .sh p{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.busy{opacity:.55}
 .seg{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px}.seg button{flex:1 1 28%;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font:inherit;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .legal{margin:14px 0 0;text-align:center;font-size:13px;color:var(--mut)}.legal a{color:inherit}
 .tg{display:flex;align-items:center;gap:14px;min-height:60px;border-top:1px solid var(--line)}
@@ -276,7 +277,7 @@ const saved=LS.get('cfg',{});
 const cfg={mode:DEF.mode};
 for(const k of Object.keys(DEF)){if(k==='mode')continue;cfg[k]=Object.assign(clone(DEF[k]),saved[k]||{})}
 if(saved.mode&&DEF[saved.mode])cfg.mode=saved.mode;
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'fr',vol:.9},LS.get('set',{}));
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'fr',vol:.9,vvol:1},LS.get('set',{}));
 let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
@@ -406,10 +407,17 @@ function dialog(html,ok,onOk,cancel='Annuler',onCancel){
  $('#ov').onclick=e=>{if(e.target.id==='ov'){closeOv();onCancel&&onCancel()}};
 }
 let demoT=[];
-function demo(){unlockAudio();demoT.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}
- const at=(ms,f)=>demoT.push(setTimeout(f,ms));
- at(350,()=>{if(!cv('three'))snd.count()});at(1350,()=>{if(!cv('two'))snd.count()});at(2350,()=>{if(!cv('one'))snd.count()});
- at(3350,()=>{snd.go();if(!cv('go'))say('Go !')});at(5000,()=>{if(!cv('half'))snd.half()})}
+function stopDemo(){demoT.forEach(clearTimeout);demoT=[];try{speechSynthesis.cancel()}catch(e){}try{vSrc&&vSrc.stop()}catch(e){}}
+/* preview of the selected sound pack or voice, played even if the toggle is off; waits until files are decoded */
+async function demo(what){unlockAudio();stopDemo();const id=Date.now();demo.id=id;
+ const btn=$('#'+(what==='voice'?'tstV':'tstS'));btn&&btn.classList.add('busy');
+ await need(what==='voice'?voiceFiles(set.coach):packFiles(set.pack));
+ btn&&btn.classList.remove('busy');if(demo.id!==id)return;
+ const at=(ms,f)=>demoT.push(setTimeout(f,ms)),S=k=>sfx(k,true),V=k=>cv(k,true);
+ if(what==='voice'){
+  if(!coach()){at(50,()=>say('Trois, deux, un, go ! Repos. Dernier round !',true));return}
+  ['three','two','one','go'].forEach((k,i)=>at(i*1000,()=>V(k)));at(4300,()=>V('half'));at(6200,()=>V('break'))}
+ else{at(0,()=>S('count'));at(1000,()=>S('count'));at(2000,()=>S('count'));at(3000,()=>S('go'));at(5600,()=>S('half'));at(6600,()=>S('rest'))}}
 function settings(){
  const SG=(k,o)=>`<div class="seg" data-sg="${k}">${o.map(([v,t])=>`<button data-v="${v}" aria-pressed="${set[k]===v}">${t}</button>`).join('')}</div>`;
  const T=(k,t,s)=>`<div class="tg"><div>${t}${s?`<small>${s}</small>`:''}</div><button class="sw" role="switch" aria-checked="${set[k]}" data-t="${k}" aria-label="${t}"></button></div>`;
@@ -421,13 +429,18 @@ function settings(){
  ${T('half','Bip à mi-parcours','Pour les intervalles de 20 s et plus')}
  ${T('silent','Jouer même en mode silencieux','Ignore le bouton silencieux de l’iPhone. Peut mettre ta musique en pause.')}
  ${NATIVE?T('notif','Alertes écran verrouillé','Son et notification à chaque changement de phase quand l’app est en arrière-plan'):''}
- <div class="tg"><div>Volume</div></div><input type="range" min="0.1" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume">
- <div class="dbtn" style="grid-template-columns:1fr;margin-top:12px"><button id="tstB">Tester le son</button><button class="p" id="dOk">OK</button></div>
+ <div class="tg"><div>Volume des sons</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume des sons">
+ <div class="tg"><div>Volume de la voix</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="Volume de la voix">
+ <div class="dbtn" style="margin-top:12px"><button id="tstS">▶︎ Tester les sons</button><button id="tstV">▶︎ Tester la voix</button></div>
+ <div class="dbtn" style="grid-template-columns:1fr;margin-top:10px"><button class="p" id="dOk">OK</button></div>
  <p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse ${VERSION}</p></div></div>`;
- $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo();return}
+ $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
  const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set)};
- $('#tstB').onclick=demo;
+ $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
+ $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set)};
+ $('#vvol').onchange=()=>{unlockAudio();coach()?cv('go',true):say('Go !',true)};
+ $('#tstS').onclick=()=>demo('sounds');$('#tstV').onclick=()=>demo('voice');
 }
 
 /* ---------- home events ---------- */
@@ -454,7 +467,7 @@ let ac=null;
 function applySession(){try{if(navigator.audioSession)navigator.audioSession.type=set.silent?'playback':'ambient'}catch(e){}}
 function unlockAudio(){
  applySession();
- try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}
+ try{getAC();
   preload();
   if(ac){if(ac.state!=='running')ac.resume();const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}}catch(e){}
  try{if(window.speechSynthesis&&!unlockAudio.v){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);unlockAudio.v=1}}catch(e){}
@@ -472,17 +485,22 @@ const PACKS=[['ring','Ring'],['doux','Doux'],['retro','Rétro']],VOICES=[['fr','
 const PK=['count','go','rest','half','end','tap'],VL=['three','two','one','go','letsgo','break','keepgoing','half','lastround','ready','blockrest','cool','oneminute','tensec','next','nextup','done','time','push'];
 const buf={};let vSrc=null;
 const coach=()=>set.coach!=='fr';
-function load(n){if(!ac||n in buf)return;buf[n]=null;fetch('sounds/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ko)=>ac.decodeAudioData(a,ok,ko))).then(b=>{buf[n]=b}).catch(()=>{delete buf[n]})}
-function preload(){if(!ac)return;if(set.pack!=='retro')PK.forEach(k=>load(set.pack+'-'+k));if(coach())VL.forEach(k=>load(set.coach+'/'+k))}
-function play(n,g,isVoice){const b=buf[n];if(!b)return false;try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=set.vol*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s}s.start();return true}catch(e){return false}}
-function sfx(k){if(!set.beep)return;if(set.pack==='retro'||!play(set.pack+'-'+k,k==='count'||k==='tap'?.8:1))RETRO[k]()}
+function getAC(){if(!ac){try{const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}catch(e){}}return ac}
+const ld={};
+function load(n){if(!getAC())return Promise.resolve(null);if(!ld[n])ld[n]=fetch('sounds/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ko)=>ac.decodeAudioData(a,ok,ko))).then(b=>buf[n]=b).catch(()=>{delete ld[n];return null});return ld[n]}
+const packFiles=p=>p==='retro'?[]:PK.map(k=>p+'-'+k),voiceFiles=v=>v==='fr'?[]:VL.map(k=>v+'/'+k);
+/* wait (max 4 s) until the given files are decoded */
+const need=l=>Promise.race([Promise.all(l.map(load)),new Promise(r=>setTimeout(r,4000))]);
+function preload(){packFiles(set.pack).concat(voiceFiles(set.coach)).forEach(load)}
+function play(n,g,isVoice){const b=buf[n];if(!b)return false;try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=(isVoice?set.vvol:set.vol)*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s}s.start();return true}catch(e){return false}}
+function sfx(k,force){if(!set.beep&&!force)return;if(set.pack==='retro'||!play(set.pack+'-'+k,k==='count'||k==='tap'?.8:1))RETRO[k]()}
 const snd={count:()=>sfx('count'),go:()=>sfx('go'),rest:()=>sfx('rest'),half:()=>sfx('half'),end:()=>sfx('end'),tap:()=>sfx('tap')};
 /* coach voice line; returns false when the French voice is selected or the clip is not loaded */
-function cv(k){return !!(set.voice&&coach()&&play(set.coach+'/'+k,1,true))}
+function cv(k,force){return !!((set.voice||force)&&coach()&&play(set.coach+'/'+k,1,true))}
 let frVoice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr[-_]CH/i.test(x.lang))||v.find(x=>/^fr[-_]FR/i.test(x.lang)&&/Thomas|Amélie|Audrey/i.test(x.name))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
 if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t){if(!set.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=frVoice?frVoice.lang:'fr-FR';if(frVoice)u.voice=frVoice;u.rate=1.05;u.volume=set.vol;speechSynthesis.speak(u)}catch(e){}}
+function say(t,force){if(!(set.voice||force)||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=frVoice?frVoice.lang:'fr-FR';if(frVoice)u.voice=frVoice;u.rate=1.05;u.volume=set.vvol;speechSynthesis.speak(u)}catch(e){}}
 const buzz=p=>{
  if(NATIVE){const a=[].concat(p);
   if(a.length>3)nat('Haptics','notification',{type:'SUCCESS'});
@@ -620,6 +638,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('keydown',e=>{if(!R||R.fin||$('#ovl').innerHTML)return;if(e.code==='Space'){e.preventDefault();pp()}if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click()});
 
 renderAll();
+preload();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>

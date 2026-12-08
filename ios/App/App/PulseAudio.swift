@@ -26,8 +26,18 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         CAPPluginMethod(name: "configure", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "preload", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "stopAll", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "stopAll", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "keepAlive", returnType: CAPPluginReturnPromise)
     ]
+
+    /// When the audio output is idle, iOS (and even more Bluetooth headphones) needs a moment to wake it up:
+    /// the first ~100-250 ms of a sound started "cold" are lost. Two remedies:
+    ///  - keep-alive: an inaudible loop (keep.wav, about -70 dB) keeps the output running while the app is open
+    ///    (not with ducking, otherwise the music would stay lowered all the time),
+    ///  - a cold start runs the inaudible loop first and starts the cue `warmUp` seconds later.
+    private let warmUp: TimeInterval = 0.25
+    private var keepPlayer: AVAudioPlayer?
+    private var keepWanted = false
 
     private var players: [String: AVAudioPlayer] = [:]
     private var duck = false
@@ -62,6 +72,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
                 self.scheduleDeactivate()
             } else {
                 self.activate()
+                if self.keepWanted { self.startKeep() }
             }
             call.resolve()
         }
@@ -94,10 +105,23 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
             }
             self.deactivateWork?.cancel()
             self.activate()
+            let warm = self.keepPlayer?.isPlaying == true
+                || self.players.values.contains(where: { $0.isPlaying })
             player.volume = volume
+            if player.isPlaying { player.stop() }
             player.currentTime = 0
-            player.play()
-            call.resolve(["duration": player.duration])
+            var delay: TimeInterval = 0
+            if !warm {
+                // cold output: wake it with the inaudible loop, start the cue once it is running
+                self.startKeep()
+                delay = self.warmUp
+            }
+            if delay > 0 {
+                player.play(atTime: player.deviceCurrentTime + delay)
+            } else {
+                player.play()
+            }
+            call.resolve(["duration": player.duration + delay])
         }
     }
 
@@ -107,6 +131,26 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         DispatchQueue.main.async {
             self.players.filter { !voicesOnly || $0.key.contains("/") }.values.forEach { $0.stop() }
             self.scheduleDeactivate()
+            call.resolve()
+        }
+    }
+
+    /// keepAlive({ on: Bool }): on while the app is in the foreground.
+    @objc func keepAlive(_ call: CAPPluginCall) {
+        let on = call.getBool("on") ?? false
+        DispatchQueue.main.async {
+            self.keepWanted = on
+            if on && !self.duck {
+                if !self.configured {
+                    self.applyCategory()
+                    self.configured = true
+                }
+                self.activate()
+                self.startKeep()
+            } else if !on {
+                self.keepPlayer?.stop()
+                self.scheduleDeactivate()
+            }
             call.resolve()
         }
     }
@@ -133,6 +177,19 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         player.prepareToPlay()
         players[id] = player
         return player
+    }
+
+    private func startKeep() {
+        if keepPlayer == nil, let base = Bundle.main.resourceURL {
+            let url = base.appendingPathComponent("public/sounds/keep.wav")
+            if let p = try? AVAudioPlayer(contentsOf: url) {
+                p.numberOfLoops = -1
+                p.volume = 1
+                p.prepareToPlay()
+                keepPlayer = p
+            }
+        }
+        if keepPlayer?.isPlaying == false { keepPlayer?.play() }
     }
 
     private func applyCategory() {
@@ -169,6 +226,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
         let work = DispatchWorkItem { [weak self] in
             guard let self = self, self.sessionActive,
                   !self.players.values.contains(where: { $0.isPlaying }) else { return }
+            self.keepPlayer?.stop()
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
             self.sessionActive = false
         }
@@ -177,6 +235,14 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelegat
     }
 
     @objc private func onInterruption(_ notification: Notification) {
-        DispatchQueue.main.async { self.sessionActive = false }
+        DispatchQueue.main.async {
+            self.sessionActive = false
+            // after a phone call or Siri, restart the keep-alive if the app still wants it
+            if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+               AVAudioSession.InterruptionType(rawValue: raw) == .ended, self.keepWanted, !self.duck {
+                self.activate()
+                self.keepPlayer?.play()
+            }
+        }
     }
 }

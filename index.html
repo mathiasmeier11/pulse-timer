@@ -488,7 +488,7 @@ function applySession(){if(NA){nat('PulseAudio','configure',{duck:!!set.duck,sil
 function unlockAudio(){
  applySession();
  setTimeout(preload,0);
- if(NA)return;
+ if(NA){keepAlive(true);return}
  try{getAC();keepAlive(true);
   if(ac){if(ac.state!=='running')ac.resume();const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}}catch(e){}
  try{if(window.speechSynthesis&&!unlockAudio.v){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);unlockAudio.v=1}}catch(e){}
@@ -513,7 +513,7 @@ let gS=null,gV=null;
 const curve=v=>v<=0?0:Math.pow(10,-1.5*(1-v));
 if(window.PULSE_DEBUG)window.__pulse={gains:()=>[gS&&+gS.gain.value.toFixed(3),gV&&+gV.gain.value.toFixed(3)]};
 let keep=null;
-function keepAlive(on){if(!ac)return;if(on&&!keep){try{const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*1e-4;
+function keepAlive(on){if(NA){if(keepAlive.n!==on){keepAlive.n=on;nat('PulseAudio','keepAlive',{on})}return}if(!ac)return;if(on&&!keep){try{const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*1e-4;
  keep=ac.createBufferSource();keep.buffer=b;keep.loop=true;keep.connect(ac.destination);keep.start()}catch(e){keep=null}}
  else if(!on&&keep){try{keep.stop()}catch(e){}keep=null}}
 function applyVol(){if(!gS)return;const t=ac.currentTime;gS.gain.setTargetAtTime(curve(set.vol),t,.02);gV.gain.setTargetAtTime(curve(set.vvol),t,.02)}
@@ -703,7 +703,7 @@ function finish(manual){
  $('#again').onclick=()=>start();$('#back').onclick=stop;
 }
 $('#goBtn').onclick=start;
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgSchedule();keepAlive(false);return}bgCancel();if(ac){if(ac.state!=='running')try{ac.resume()}catch(e){}keepAlive(true)}if(document.visibilityState==='visible'&&R&&!R.fin){wake();if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgSchedule();keepAlive(false);return}bgCancel();if(NA)keepAlive(true);if(ac){if(ac.state!=='running')try{ac.resume()}catch(e){}keepAlive(true)}if(document.visibilityState==='visible'&&R&&!R.fin){wake();if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}tick()}});
 document.addEventListener('keydown',e=>{if(!R||R.fin||$('#ovl').innerHTML)return;if(e.code==='Space'){e.preventDefault();pp()}if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click()});
 
 renderAll();

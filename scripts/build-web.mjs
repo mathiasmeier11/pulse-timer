@@ -1,7 +1,9 @@
 // Copies the static PWA files into www/ (Capacitor's webDir). No bundler needed.
-import {cpSync, rmSync, mkdirSync} from 'node:fs';
+import {cpSync, rmSync, mkdirSync, readdirSync} from 'node:fs';
 const out = 'www';
 rmSync(out, {recursive: true, force: true});
 mkdirSync(out);
-for (const f of ['index.html', 'privacy.html', 'support.html', 'manifest.webmanifest', 'go.wav', 'rest.wav', 'fonts', 'icons']) cpSync(f, `${out}/${f}`, {recursive: true});
+for (const f of ['index.html', 'privacy.html', 'support.html', 'manifest.webmanifest', 'sounds', 'fonts', 'icons']) cpSync(f, `${out}/${f}`, {recursive: true});
+// iOS notification sounds must sit at the top level of the bundled web folder
+for (const f of readdirSync('sounds')) if (f.startsWith('n-')) cpSync(`sounds/${f}`, `${out}/${f}`);
 console.log('www/ ready');

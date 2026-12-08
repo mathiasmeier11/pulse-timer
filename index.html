@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Pulse Timer</title>
+<title>Pulse-timer</title>
 <meta name="theme-color" content="#09090b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Pulse">
+<meta name="apple-mobile-web-app-title" content="Pulse-timer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -94,6 +94,10 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .go svg{width:22px;height:22px}
 
 /* ---------- RUN ---------- */
+.mix{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 74px);z-index:30;background:rgba(28,28,33,.97);border:1px solid var(--line);border-radius:20px;padding:6px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.mrow{display:flex;align-items:center;gap:12px;min-height:58px}.mrow+.mrow{border-top:1px solid var(--line)}.mrow span{width:48px;font-weight:600}.mrow input{flex:1;accent-color:var(--red)}
+.mt{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--red);color:#fff;flex:none}.mt svg{width:22px;height:22px}
+.mrow.off .mt{background:var(--s1);color:var(--mut)}.mrow.off span,.mrow.off input{opacity:.45}#mBtn.dim{opacity:.6}
 #run{position:fixed;inset:0;z-index:20;overflow:hidden;--c:var(--red);background:var(--bg);transition:background-color .35s}
 #run::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--c) 38%,transparent),transparent 70%);transition:background .35s;pointer-events:none}
 #run[data-k=work]{--c:var(--red);background:#1a0306}
@@ -211,7 +215,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 
 <main id="home">
   <div class="top">
-    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#2a2a31" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ff2d3f" stroke-width="4" stroke-linecap="round"/><path d="M13 11l7 5-7 5z" fill="#fff"/></svg>PULSE</div>
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#2a2a31" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ff2d3f" stroke-width="4" stroke-linecap="round"/><path d="M13 11l7 5-7 5z" fill="#fff"/></svg>PULSE-TIMER</div>
     <button class="ib" id="setBtn" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -231,7 +235,11 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
     <div class="rtop">
       <button class="ib" id="xBtn" aria-label="Arrêter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="rinfo"><div class="r1 num" id="r1"></div><div class="r2" id="r2"></div></div>
-      <button class="ib" id="mBtn" aria-label="Son"></button>
+      <button class="ib" id="mBtn" aria-label="Volume"></button>
+    </div>
+    <div class="mix hide" id="mix" role="dialog" aria-label="Volume">
+      <div class="mrow"><button class="mt" data-mx="voice" aria-label="Voix activée"></button><span>Voix</span><input type="range" min="0" max="1" step="0.05" id="mxV" aria-label="Volume de la voix"></div>
+      <div class="mrow"><button class="mt" data-mx="beep" aria-label="Sons activés"></button><span>Sons</span><input type="range" min="0" max="1" step="0.05" id="mxS" aria-label="Volume des sons"></div>
     </div>
     <div class="phase" id="phase"></div>
     <div class="ringw"><div class="ring">
@@ -431,7 +439,7 @@ function settings(){
  <div class="tg"><div>Volume des sons</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume des sons">
  <div class="tg"><div>Volume de la voix</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="Volume de la voix">
  <div class="dbtn" style="grid-template-columns:1fr;margin-top:12px"><button class="p" id="dOk">OK</button></div>
- <p class="legal" id="diag"></p><p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse ${VERSION}</p></div></div>`;
+ <p class="legal" id="diag"></p><p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse-timer ${VERSION}</p></div></div>`;
  $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
  const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set)};
@@ -496,7 +504,7 @@ const packFiles=p=>p==='retro'?[]:PK.map(k=>p+'-'+k),voiceFiles=v=>v==='fr'?[]:V
 /* wait (max 4 s) until the given files are decoded */
 const need=l=>Promise.race([Promise.all(l.map(load)),new Promise(r=>setTimeout(r,600))]);
 function preload(){packFiles(set.pack).concat(voiceFiles(set.coach)).forEach(load)}
-function play(n,g,isVoice){const b=buf[n];
+function play(n,g,isVoice){const b=buf[n];if(window.PULSE_DEBUG)console.log('[pulse-audio] play',n,b?'buffer':'fallback',ac&&ac.state);
  if(!b){// not decoded (yet): fall back to a plain <audio> element so the sound still plays
   try{const a=new Audio('sounds/'+n+'.wav');a.volume=Math.min(1,(isVoice?set.vvol:set.vol)*g);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc={stop:()=>a.pause()}}a.play().catch(()=>{});load(n);return true}catch(e){return false}}
  try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=(isVoice?set.vvol:set.vol)*g;s.connect(v);v.connect(ac.destination);if(isVoice){try{vSrc&&vSrc.stop()}catch(e){}vSrc=s}s.start();return true}catch(e){return false}}
@@ -527,7 +535,7 @@ function sleepOk(){if(NATIVE){nat('KeepAwake','allowSleep');return}try{wl&&wl.re
    upcoming phase changes to the system as local notifications, and cancel them on return. */
 let nIds=[];
 function bgSchedule(){
- if(!NATIVE||!set.notif||!R||!R.on||R.fin||R.muted)return;
+ if(!NATIVE||!set.notif||!R||!R.on||R.fin)return;
  const e=el(),t=now(),out=[],V=set.voice&&coach(),src=V?set.coach:set.pack,on=V||set.beep;
  for(let i=segAt(e)+1;i<R.segs.length&&out.length<60;i++){const g=R.segs[i];if(g.s<=e)continue;
   // work: the sound file is a 3-2-1 countdown ending on the start signal, so it fires 3 s early
@@ -546,13 +554,13 @@ const el=()=>R.base+(R.on?now()-R.t0:0);
 const ico={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>',
  on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
 function start(){
- unlockAudio();askNotif();
+ unlockAudio();
  const m=cfg.mode,segs=build(m,cfg[m]);if(!segs.length)return;
  const last=segs[segs.length-1];
- R={m,segs,total:last.e,base:0,t0:now(),on:true,idx:-1,lastS:null,lastTick:now(),taps:[],muted:false};
+ R={m,segs,total:last.e,base:0,t0:now(),on:true,idx:-1,lastS:null,lastTick:now(),taps:[]};
  $('#home').classList.add('hide');$('#dock').classList.add('hide');$('#done').classList.add('hide');$('#run').classList.remove('hide');
  const tap=segs.some(s=>s.tap);$('#tapz').classList.toggle('hide',!tap);$('#run').classList.toggle('has-tap',tap);$('#finBtn').classList.toggle('hide',!segs.some(s=>s.fin));$('#tapN').textContent='0';
- $('#mBtn').innerHTML=ico.on;
+ mixPaint();$('#mix').classList.add('hide');
  wake();loop();clearInterval(iv);iv=setInterval(tick,200);
 }
 function loop(){cancelAnimationFrame(raf);const f=()=>{if(!R)return;tick();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
@@ -575,7 +583,6 @@ function paintSeg(i){
 const isLast=g=>g.k==='work'&&g.R>1&&g.r===g.R&&(!g.C||g.c===g.C)&&!g.cust;
 function cue(g,i){
  const run=document.getElementById('run');run.classList.remove('flash');void run.offsetWidth;run.classList.add('flash');
- if(R.muted)return;
  buzz(g.k==='work'?[200]:[80,60,80]);
  if(coach()){
   if(g.k==='work'){snd.go();if(g.cust){cv('nextup');setTimeout(()=>say(g.lbl),650)}else cv(isLast(g)?'lastround':R.m==='emom'&&g.r>1?'next':'go')}
@@ -598,11 +605,13 @@ function tick(){
  if(i!==R.idx){const first=R.idx===-1;R.idx=i;paintSeg(i);R.lastS=null;if((fresh||first)&&R.on)cue(g,i)}
  const s=g.up?Math.floor(inS/1000):Math.ceil((dms-inS)/1000);
  if(s!==R.lastS){
-  if(R.on&&fresh&&!R.muted&&R.lastS!==null){
+  if(R.on&&fresh&&R.lastS!==null){
    if(!g.up&&s<=3&&s>=1&&g.d>=5&&!cv(['','one','two','three'][s]))snd.count();
    if(g.k==='work'&&g.d>=20&&!g.up&&s===Math.floor(g.d/2)){if(set.half)snd.half();cv('half')}
    if(g.k==='work'&&g.d>=30&&!g.up&&s===10)cv('tensec');
    if(g.d>=180&&!g.up&&s===60&&!cv('oneminute'))say('Plus qu’une minute');
+   if(g.k==='work'&&g.d>=120&&!g.up&&s%60===0&&s>60&&s<g.d)cv(s%120?'keepgoing':'push');
+   if(g.k==='work'&&g.up&&g.d!==Infinity&&s>0&&s%60===0&&g.d-s>60)cv(s%120?'keepgoing':'push');
    if(g.up&&g.d===Infinity&&s>0&&s%60===0){snd.half();cv(s%120?'keepgoing':'push')}
    if(g.up&&g.d!==Infinity&&g.d-s===60&&!cv('oneminute'))say('Plus qu’une minute');
   }
@@ -622,14 +631,24 @@ function seek(i){R.base=R.segs[i].s;R.t0=now();R.lastTick=now();R.idx=-2;tick()}
 $('#ppBtn').onclick=pp;$('#dig').onclick=pp;
 $('#prevBtn').onclick=()=>{if(!R)return;const e=el(),i=segAt(e);seek(e-R.segs[i].s>2000||i===0?i:i-1)};
 $('#nextBtn').onclick=()=>{if(!R)return;const i=segAt(el());if(i>=R.segs.length-1)finish(false);else seek(i+1)};
-$('#mBtn').onclick=()=>{if(!R)return;R.muted=!R.muted;$('#mBtn').innerHTML=R.muted?ico.off:ico.on;if(R.muted)try{speechSynthesis.cancel()}catch(e){}};
-$('#tapBtn').onclick=()=>{if(!R)return;const e=el(),g=R.segs[segAt(e)];if(g.k!=='work'||!g.tap)return;R.taps.push(e-g.s);$('#tapN').textContent=R.taps.length;buzz(40);if(!R.muted)snd.tap()};
+/* speaker panel during a workout: separate voice / sound volume and mute */
+function mixPaint(){const off=!set.beep&&!set.voice;$('#mBtn').innerHTML=off?ico.off:ico.on;$('#mBtn').classList.toggle('dim',off);
+ document.querySelectorAll('#mix [data-mx]').forEach(b=>{const on=!!set[b.dataset.mx];b.innerHTML=on?ico.on:ico.off;b.setAttribute('aria-pressed',on);b.closest('.mrow').classList.toggle('off',!on)});
+ $('#mxV').value=set.vvol;$('#mxS').value=set.vol}
+$('#mBtn').onclick=e=>{e.stopPropagation();if(!R)return;unlockAudio();mixPaint();$('#mix').classList.toggle('hide')};
+$('#mix').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-mx]');if(!b)return;const k=b.dataset.mx;set[k]=!set[k];LS.set('set',set);
+ if(!set.voice){try{speechSynthesis.cancel()}catch(e){}try{vSrc&&vSrc.stop()}catch(e){}}mixPaint();if(set[k])k==='voice'?(coach()?cv('go',true):say('Go !',true)):sfx('count',true)};
+$('#mxV').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set)};$('#mxV').onchange=()=>{if(!set.voice){set.voice=true;LS.set('set',set);mixPaint()}coach()?cv('go',true):say('Go !',true)};
+$('#mxS').oninput=e=>{set.vol=+e.target.value;LS.set('set',set)};$('#mxS').onchange=()=>{if(!set.beep){set.beep=true;LS.set('set',set);mixPaint()}sfx('count',true)};
+// while the panel is open, a tap elsewhere only closes it (it must not pause or skip)
+$('#run').addEventListener('click',e=>{const m=$('#mix');if(m.classList.contains('hide')||e.target.closest('#mix')||e.target.closest('#mBtn'))return;e.stopPropagation();e.preventDefault();m.classList.add('hide')},true);
+$('#tapBtn').onclick=()=>{if(!R)return;const e=el(),g=R.segs[segAt(e)];if(g.k!=='work'||!g.tap)return;R.taps.push(e-g.s);$('#tapN').textContent=R.taps.length;buzz(40);snd.tap()};
 $('#finBtn').onclick=()=>{if(R&&R.segs[segAt(el())].tap)finish(true)};
 $('#xBtn').onclick=()=>{if(!R)return;const was=R.on;if(was)pp();dialog('<h3>Arrêter la séance ?</h3><p>Ta progression sera perdue.</p>','Arrêter',()=>stop(),'Continuer',()=>{if(was&&R&&!R.on)pp()})};
 function stop(){R=null;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide')}
 function finish(manual){
  const e=Math.min(el(),R.total),wk=R.segs.find(s=>s.tap);R.fin=true;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);
- if(!R.muted){snd.end();if(!cv('done'))say(manual?'Bravo !':'Terminé. Bravo !')}buzz([200,100,200,100,400]);
+ snd.end();if(!cv('done'))say(manual?'Bravo !':'Terminé. Bravo !');buzz([200,100,200,100,400]);
  const workT=R.segs.filter(s=>s.k==='work').reduce((a,s)=>a+Math.max(0,Math.min(e,s.e)-s.s),0)/1000;
  let big,lab;
  if(wk&&wk.up){big=fmt(Math.floor((e-wk.s)/1000));lab=manual?'Ton temps':'Time cap atteint'}
@@ -648,6 +667,10 @@ document.addEventListener('keydown',e=>{if(!R||R.fin||$('#ovl').innerHTML)return
 
 renderAll();
 preload();
+setTimeout(askNotif,800);
+/* decode audio on the very first touch, so it is ready before any workout starts */
+document.addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}},true);
+document.addEventListener('pointerdown',function f(){document.removeEventListener('pointerdown',f,true);unlockAudio()},true);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>

@@ -1,11 +1,11 @@
-# Pulse 1.0.0 – fiche App Store Connect (prête à copier)
+# Pulse-timer 1.0.0 – fiche App Store Connect (prête à copier)
 
 Langue principale : **Français**. Limites de caractères Apple entre parenthèses.
 
 | Champ | Valeur |
 |---|---|
-| Nom (30) | Pulse – Tabata & Intervalles *(le nom doit être unique sur l'App Store ; si refusé : « Pulse Timer – Tabata & HIIT »)* |
-| Sous-titre (30) | Timer HIIT, EMOM, AMRAP |
+| Nom (30) | Pulse-timer *(le nom doit être unique sur l'App Store ; si refusé : « Pulse-timer – Tabata & HIIT »)* |
+| Sous-titre (30) | Tabata, HIIT, EMOM, AMRAP |
 | Bundle ID | ch.mathiasmeier.pulse |
 | SKU | pulse-ios-001 |
 | Catégorie principale | Santé et forme (Health & Fitness) |
@@ -25,10 +25,10 @@ tabata,minuteur,chrono,hiit,emom,amrap,crossfit,fractionné,circuit,entraînemen
 ```
 
 ## Texte promotionnel (170)
-Ton coach d'intervalles : bips, voix en français et vibrations à chaque phase. Écran toujours allumé, alertes même téléphone verrouillé.
+Ton coach d'intervalles : voix de coach, sons de cloche et vibrations à chaque phase. Écran toujours allumé, alertes même téléphone verrouillé.
 
 ## Description (4000)
-Pulse est un minuteur d'entraînement simple et lisible de loin, pensé pour le Tabata, le HIIT et le cross-training.
+Pulse-timer est un minuteur d'entraînement simple et lisible de loin, pensé pour le Tabata, le HIIT et le cross-training.
 
 5 MODES
 • Tabata / intervalles : travail, repos, rounds et blocs
@@ -38,8 +38,10 @@ Pulse est un minuteur d'entraînement simple et lisible de loin, pensé pour le 
 • Circuit : tes propres exercices nommés, dans l'ordre que tu veux
 
 UN VRAI COACH
-• Coach vocal en français : « Go ! », « Repos », « Dernier round ! », nom de l'exercice
-• Bips de décompte 3-2-1 et signal de départ
+• Coach vocal américain (5 voix au choix) : « Three, two, one, GO! », « BREAK! », « Halfway! Keep going! », « Last round! »
+• Ou coach en français avec la voix de l'iPhone
+• 3 packs de sons : cloche de boxe, marimba ou bips rétro
+• Volume de la voix et des sons réglables séparément, même en pleine séance
 • Retour haptique à chaque changement de phase
 • Alertes sonores sur l'écran verrouillé si l'app passe en arrière-plan
 • L'écran reste allumé pendant la séance
@@ -58,12 +60,12 @@ Première version.
 
 ## Notes pour l'équipe App Review (en anglais)
 ```
-Pulse is an interval training timer (Tabata, EMOM, AMRAP, For Time, custom circuits). No login is required.
+Pulse-timer is an interval training timer (Tabata, EMOM, AMRAP, For Time, custom circuits). No login is required.
 Native iOS features used:
 - Haptic feedback (Taptic Engine) on every phase change and round tap.
 - Screen kept awake during a workout (idle timer disabled).
 - Local notifications with custom sounds scheduled for every upcoming phase change, so the user is still cued when the phone is locked or the app is in the background. Tap DÉMARRER, then lock the phone to test.
-- On-device French speech synthesis for voice cues.
+- Bundled recorded coach voice clips and sound packs played offline; optional on-device French speech synthesis.
 All data stays on device; the app works fully offline.
 ```
 

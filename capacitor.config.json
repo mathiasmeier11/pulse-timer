@@ -1,6 +1,6 @@
 {
   "appId": "ch.mathiasmeier.pulse",
-  "appName": "Pulse-timer",
+  "appName": "Pulse Timer",
   "webDir": "www",
   "backgroundColor": "#09090b",
   "ios": {

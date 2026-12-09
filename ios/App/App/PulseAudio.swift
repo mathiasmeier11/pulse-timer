@@ -1,6 +1,7 @@
 import UIKit
 import AVFoundation
 import Capacitor
+import MediaPlayer
 
 /// Bridge view controller (set in Main.storyboard) that registers the app's own native plugin.
 class MainViewController: CAPBridgeViewController {
@@ -25,7 +26,8 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "preload", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopAll", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "keepAlive", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "keepAlive", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "systemVolume", returnType: CAPPluginReturnPromise)
     ]
 
     /// When the audio output is idle, iOS (and even more Bluetooth headphones) needs a moment to wake it up:
@@ -51,6 +53,41 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     // MARK: - JS API
+
+    /// systemVolume({ value?: 0...1 }) -> { value }
+    /// iOS gives no app access to the volume of another app (Spotify, YouTube Music...): the music slider sets the
+    /// iPhone's overall output volume, through the slider of an MPVolumeView (the only public way). The view is only
+    /// attached while a change is applied, so the system volume indicator keeps working for the hardware buttons.
+    private var volumeView: MPVolumeView?
+    private var volumeDetach: DispatchWorkItem?
+    @objc func systemVolume(_ call: CAPPluginCall) {
+        let value = call.getDouble("value")
+        DispatchQueue.main.async {
+            guard let value = value else {
+                call.resolve(["value": AVAudioSession.sharedInstance().outputVolume])
+                return
+            }
+            let target = Float(max(0, min(1, value)))
+            let view = self.volumeView ?? MPVolumeView(frame: CGRect(x: -2000, y: -2000, width: 10, height: 10))
+            self.volumeView = view
+            if view.superview == nil, let host = self.bridge?.viewController?.view {
+                view.alpha = 0.01
+                host.addSubview(view)
+            }
+            self.volumeDetach?.cancel()
+            // the slider appears a moment after the view is attached
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                if let slider = view.subviews.compactMap({ $0 as? UISlider }).first {
+                    slider.setValue(target, animated: false)
+                    slider.sendActions(for: .valueChanged)
+                }
+                call.resolve(["value": target])
+            }
+            let detach = DispatchWorkItem { [weak view] in view?.removeFromSuperview() }
+            self.volumeDetach = detach
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: detach)
+        }
+    }
 
     /// configure({ silent: Bool })
     @objc func configure(_ call: CAPPluginCall) {

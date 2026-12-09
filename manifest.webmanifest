@@ -1,6 +1,6 @@
 {
-  "name": "Pulse-timer – Tabata & Interval Timer",
-  "short_name": "Pulse-timer",
+  "name": "Pulse Timer – Tabata & Interval Timer",
+  "short_name": "Pulse Timer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

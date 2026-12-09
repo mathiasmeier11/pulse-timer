@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Pulse-timer</title>
+<title>Pulse Timer</title>
 <meta name="theme-color" content="#09090b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Pulse-timer">
+<meta name="apple-mobile-web-app-title" content="Pulse Timer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -79,7 +79,7 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .val:active{background:var(--s2)}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:10px 10px 10px 12px;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
-.kind{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 13px/1 Inter;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.kind{width:48px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 11px/1 Inter;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
 .item input{width:100%;height:44px;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:0 12px}
 .item input:focus{border-color:var(--red);outline:0}
 .item .acts{display:flex;gap:4px}
@@ -96,7 +96,7 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 
 /* ---------- RUN ---------- */
 .mix{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 74px);z-index:30;background:rgba(28,28,33,.97);border:1px solid var(--line);border-radius:20px;padding:6px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
-.mrow{display:flex;align-items:center;gap:12px;min-height:58px}.mrow+.mrow{border-top:1px solid var(--line)}.mrow span{width:48px;font-weight:600}.mrow input{flex:1;accent-color:var(--red)}
+.mrow{display:flex;align-items:center;gap:12px;min-height:58px}.mrow+.mrow{border-top:1px solid var(--line)}.mrow>span:not(.mt){width:64px;font-weight:600}.mt.mu{background:var(--s2);color:var(--ink)}.mrow input{flex:1;accent-color:var(--red)}
 .mt{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--red);color:#fff;flex:none}.mt svg{width:22px;height:22px}
 .mrow.off .mt{background:var(--s1);color:var(--mut)}.mrow.off span,.mrow.off input{opacity:.45}#mBtn.dim{opacity:.6}
 #run{position:fixed;inset:0;z-index:20;overflow:hidden;--c:var(--red);background:var(--bg);transition:background-color .35s}
@@ -218,31 +218,32 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 
 <main id="home">
   <div class="top">
-    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#2a2a31" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ff2d3f" stroke-width="4" stroke-linecap="round"/><path d="M13 11l7 5-7 5z" fill="#fff"/></svg>PULSE-TIMER</div>
-    <button class="ib" id="setBtn" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#2a2a31" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ff2d3f" stroke-width="4" stroke-linecap="round"/><path d="M13 11l7 5-7 5z" fill="#fff"/></svg>PULSE TIMER</div>
+    <button class="ib" id="setBtn" data-i18a="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <section class="hero" id="hero"></section>
-  <div class="sec"><h2>Presets</h2><button class="link" id="saveBtn">+ Enregistrer</button></div>
+  <div class="sec"><h2 data-i18n="presets"></h2><button class="link" id="saveBtn" data-i18n="savePlus"></button></div>
   <div class="chips" id="chips"></div>
-  <div class="sec"><h2>Réglages de la séance</h2></div>
+  <div class="sec"><h2 data-i18n="session"></h2></div>
   <div class="card" id="fields"></div>
   <div id="items"></div>
   <p class="hint" id="mhint"></p>
-  <div class="install hide" id="inst"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2d3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><div>Pour l'installer : dans Safari, touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>. Elle s'ouvrira en plein écran, comme une vraie app.</div></div>
+  <div class="install hide" id="inst"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2d3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><div data-i18h="install"></div></div>
 </main>
-<div class="dock" id="dock"><button class="go" id="goBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>DÉMARRER</button></div>
+<div class="dock" id="dock"><button class="go" id="goBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="start"></span></button></div>
 
 <section id="run" class="hide" aria-live="off">
   <div class="rw">
     <div class="rtop">
-      <button class="ib" id="xBtn" aria-label="Arrêter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="ib" id="xBtn" data-i18a="stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="rinfo"><div class="r1 num" id="r1"></div><div class="r2" id="r2"></div></div>
-      <button class="ib" id="mBtn" aria-label="Volume"></button>
+      <button class="ib" id="mBtn" data-i18a="volume"></button>
     </div>
-    <div class="mix hide" id="mix" role="dialog" aria-label="Volume">
-      <div class="mrow"><button class="mt" data-mx="voice" aria-label="Voix activée"></button><span>Voix</span><input type="range" min="0" max="1" step="0.05" id="mxV" aria-label="Volume de la voix"></div>
-      <div class="mrow"><button class="mt" data-mx="beep" aria-label="Sons activés"></button><span>Sons</span><input type="range" min="0" max="1" step="0.05" id="mxS" aria-label="Volume des sons"></div>
+    <div class="mix hide" id="mix" role="dialog" data-i18a="volume">
+      <div class="mrow"><button class="mt" data-mx="voice" data-i18a="voice"></button><span data-i18n="voice"></span><input type="range" min="0" max="1" step="0.05" id="mxV" data-i18a="voiceVol"></div>
+      <div class="mrow"><button class="mt" data-mx="beep" data-i18a="sounds"></button><span data-i18n="sounds"></span><input type="range" min="0" max="1" step="0.05" id="mxS" data-i18a="soundVol"></div>
+      <div class="mrow hide" id="mxMRow"><span class="mt mu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span data-i18n="music"></span><input type="range" min="0" max="1" step="0.02" id="mxM" data-i18a="musicVol"></div>
     </div>
     <div class="phase" id="phase"></div>
     <div class="ringw"><div class="ring">
@@ -250,11 +251,11 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
       <div class="dig" id="dig"><div class="in"><span id="digT">0:00</span><small id="digS"></small></div></div>
     </div></div>
     <div class="next" id="next"></div>
-    <div class="tapz hide" id="tapz"><button class="tapb" id="tapBtn">+1 ROUND <span class="n num" id="tapN">0</span></button><button class="tapb fin hide" id="finBtn">FINI</button></div>
+    <div class="tapz hide" id="tapz"><button class="tapb" id="tapBtn"><span data-i18n="plusRound"></span> <span class="n num" id="tapN">0</span></button><button class="tapb fin hide" id="finBtn" data-i18n="finBtn"></button></div>
     <div class="ctr">
-      <button class="cb" id="prevBtn" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
-      <button class="cb main" id="ppBtn" aria-label="Pause"></button>
-      <button class="cb" id="nextBtn" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+      <button class="cb" id="prevBtn" data-i18a="prev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button class="cb main" id="ppBtn" data-i18a="pause"></button>
+      <button class="cb" id="nextBtn" data-i18a="next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
     </div>
     <div class="bar"><i id="bar"></i></div>
   </div>
@@ -277,44 +278,168 @@ const pad=n=>String(n).padStart(2,'0');
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`}
 function fmtS(s){if(s===Infinity)return '∞';if(s<60)return s+' s';if(s%60===0&&s<3600)return s/60+' min';return fmt(s)}
 
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'',moti:true,vol:.9,vvol:1,lang:'en'},LS.get('set',{}));
+/* 1.0.0: the iPhone speech voice is replaced by the recorded French coach */
+if(set.coach==='fr')set.coach='camille';delete set.duck;
+/* ---------- languages ---------- */
+const LANGS=[['en','English'],['fr','Français'],['es','Español'],['it','Italiano'],['de','Deutsch']];
+const TX={
+en:{settings:"Settings",presets:"Presets",savePlus:"+ Save",session:"Workout settings",install:"To install it: in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen, like a real app.",start:"START",stop:"Stop",volume:"Volume",voice:"Voice",sounds:"Sounds",music:"Music",voiceVol:"Voice volume",soundVol:"Sound volume",musicVol:"Music volume",plusRound:"+1 ROUND",finBtn:"DONE",prev:"Previous",pause:"Pause",next:"Next",
+ mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuit",
+ fWork:"Work",fRest:"Rest",fRounds:"Rounds",fCycles:"Cycles",fCycleRest:"Rest between cycles",fPrep:"Get ready",fCool:"Cool-down",fEvery:"Every",fDur:"Duration",fCap:"Time cap (0 = none)",fSets:"Circuit rounds",fSetRest:"Rest between rounds",
+ hTabata:"Tabata and intervals: alternate work and rest. The original format is 20 s / 10 s × 8 rounds (4 min). Add cycles to chain several blocks.",
+ hEmom:"EMOM (Every Minute On the Minute): a beep starts each interval. Do your reps and rest for what is left of it. Set 2:00 for an E2MOM.",
+ hAmrap:"AMRAP (As Many Rounds As Possible): as many rounds as you can in the given time. Tap “+1 round” after each round to keep count and get your splits.",
+ hFortime:"For Time: the clock counts up until you finish (or hit the time cap). Tap “Done” at the end, “+1 round” for splits.",
+ hCustom:"Circuit: build your own sequence of named exercises; the coach announces each exercise.",
+ heroDur:"Workout duration",subTabata:"{r} rounds × {w} / {x}",subBlocks:" · {c} blocks",subEmom:"{r} × every {e}",subAmrap:"Max rounds in {d}",subCap:"As fast as possible, {d} cap",subNoCap:"As fast as possible, no limit",subCustom:"{n} exercises × {s} rounds",prepNote:"+ {d} to get ready",
+ lgWork:"Work",lgRest:"Rest",lgCrest:"Break",lgCool:"Cool-down",
+ exercises:"Exercises",exName:"Exercise name",addEx:"+ Add an exercise",kWork:"GO",kRest:"REST",type:"Type",name:"Name",up:"Move up",del:"Delete",less:"Less",more:"More",
+ minutes:"Minutes",seconds:"Seconds",number:"Number",ok:"OK",cancel:"Cancel",durationDef:"Duration",
+ delQ:"Delete “{n}”?",delBody:"This preset will be removed from this device.",saveTitle:"Save preset",saveBody:"Saves the current {m} settings.",saveName:"Name",savePh:"E.g. Thursday legs",myPreset:"My preset",save:"Save",
+ language:"Language",sndT:"Sounds",sndS:"3-2-1 countdown and start signal",coachT:"Voice coach",coachS:"Spoken countdown, start, rest, halfway… Pick a voice: voices for other languages are listed too.",motiT:"Motivation lines",motiS:"Encouragement during the effort, in the coach’s voice.",halfT:"Halfway cue",halfS:"Sound and spoken cue at halfway, for intervals of 20 s or more",silentT:"Play in silent mode",silentN:"Ignores the iPhone’s silent mode. Your music keeps playing.",silentW:"Ignores the iPhone’s silent mode. May pause your music.",notifT:"Lock screen alerts",notifS:"Sound and notification at each phase change while the app is in the background",sndVolT:"Sound volume",voiceVolT:"Voice volume",musicVolT:"Music volume",musicVolS:"iOS does not let an app change Spotify or YouTube Music on their own: this is the iPhone’s overall volume. Voice and sounds are set on top of it.",
+ packRing:"Ring",packDoux:"Soft",packRetro:"Retro",
+ pPrep:"Get ready",pWork:"Work",pRest:"Rest",pBlock:"Block break",pCool:"Cool-down",pInterval:"Interval",pRoundRest:"Round break",
+ iTour:"Round {r}/{R}",iEx:"Exercise {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Block {c}/{C}",iBlockDone:"Block {c}/{C} done",iFast:"As fast as possible",iMax:"Max rounds",iPrep:"Starting in…",
+ then:"Next",lastInt:"Last interval",end:"End",left:"{t} left",
+ stopQ:"Stop the workout?",stopBody:"Your progress will be lost.",stopBtn:"Stop",cont:"Continue",
+ doneH:"Finished",yourTime:"Your time",capHit:"Time cap reached",round1:"round",roundN:"rounds",totalT:"Total time",workT:"Work time",exN:"exercises",roundsN:"rounds",roundsLog:"rounds logged",split:"Round {i}",again:"AGAIN",back:"Back",
+ nDone:"Finished",nDoneB:"Great job! Workout complete.",
+ bTab4:"Tabata × 4 blocks",bBox:"Boxing 3 min",bNoLim:"No limit",bFull:"Full body",bCali:"Calisthenics (sets & reps)",
+ xBurpees:"Burpees",xJump:"Jump squats",xClimb:"Mountain climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Pull-ups",xPush:"Push-ups",xRest:"Rest"},
+fr:{settings:"Réglages",presets:"Presets",savePlus:"+ Enregistrer",session:"Réglages de la séance",install:"Pour l’installer : dans Safari, touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>. Elle s’ouvrira en plein écran, comme une vraie app.",start:"DÉMARRER",stop:"Arrêter",volume:"Volume",voice:"Voix",sounds:"Sons",music:"Musique",voiceVol:"Volume de la voix",soundVol:"Volume des sons",musicVol:"Volume de la musique",plusRound:"+1 ROUND",finBtn:"FINI",prev:"Précédent",pause:"Pause",next:"Suivant",
+ mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuit",
+ fWork:"Travail",fRest:"Repos",fRounds:"Rounds",fCycles:"Cycles",fCycleRest:"Repos entre cycles",fPrep:"Préparation",fCool:"Retour au calme",fEvery:"Toutes les",fDur:"Durée",fCap:"Time cap (0 = aucun)",fSets:"Tours du circuit",fSetRest:"Repos entre tours",
+ hTabata:"Tabata et intervalles : alterne travail et repos. Le format original est 20 s / 10 s × 8 rounds (4 min). Ajoute des cycles pour enchaîner plusieurs blocs.",
+ hEmom:"EMOM (Every Minute On the Minute) : un bip lance chaque intervalle. Fais tes répétitions, le reste du temps sert de récupération. Mets 2:00 pour un E2MOM.",
+ hAmrap:"AMRAP (As Many Rounds As Possible) : un maximum de tours dans le temps donné. Touche « +1 round » à chaque tour pour garder le compte et tes temps intermédiaires.",
+ hFortime:"For Time : le chrono monte jusqu’à ce que tu finisses (ou jusqu’au time cap). Touche « Fini » à la fin, « +1 round » pour les temps intermédiaires.",
+ hCustom:"Circuit : compose ta propre séquence d’exercices nommés, le coach annonce chaque exercice.",
+ heroDur:"Durée de la séance",subTabata:"{r} rounds × {w} / {x}",subBlocks:" · {c} blocs",subEmom:"{r} × toutes les {e}",subAmrap:"Max de rounds en {d}",subCap:"Le plus vite possible, cap {d}",subNoCap:"Le plus vite possible, sans limite",subCustom:"{n} exercices × {s} tours",prepNote:"+ {d} de préparation",
+ lgWork:"Travail",lgRest:"Repos",lgCrest:"Pause",lgCool:"Retour au calme",
+ exercises:"Exercices",exName:"Nom de l’exercice",addEx:"+ Ajouter un exercice",kWork:"GO",kRest:"REPOS",type:"Type",name:"Nom",up:"Monter",del:"Supprimer",less:"Moins",more:"Plus",
+ minutes:"Minutes",seconds:"Secondes",number:"Nombre",ok:"Valider",cancel:"Annuler",durationDef:"Durée",
+ delQ:"Supprimer « {n} » ?",delBody:"Ce preset sera effacé de cet appareil.",saveTitle:"Enregistrer le preset",saveBody:"Sauvegarde les réglages actuels du mode {m}.",saveName:"Nom",savePh:"Ex. Jambes du jeudi",myPreset:"Mon preset",save:"Enregistrer",
+ language:"Langue",sndT:"Sons",sndS:"Décompte 3-2-1 et signal de départ",coachT:"Coach vocal",coachS:"Décompte, départ, repos, mi-parcours… annoncés à voix haute. Choisis la voix : celles des autres langues sont aussi proposées.",motiT:"Voix de motivation",motiS:"Encouragements pendant l’effort, avec la voix du coach.",halfT:"Annonce à mi-parcours",halfS:"Son et annonce vocale à mi-parcours, pour les intervalles de 20 s et plus",silentT:"Jouer même en mode silencieux",silentN:"Ignore le mode silencieux de l’iPhone. Ta musique continue.",silentW:"Ignore le mode silencieux de l’iPhone. Peut mettre ta musique en pause.",notifT:"Alertes écran verrouillé",notifS:"Son et notification à chaque changement de phase quand l’app est en arrière-plan",sndVolT:"Volume des sons",voiceVolT:"Volume de la voix",musicVolT:"Volume de la musique",musicVolS:"iOS ne permet pas à une app de régler Spotify ou YouTube Music seuls : c’est le volume général de l’iPhone. La voix et les sons se règlent par-dessus.",
+ packRing:"Ring",packDoux:"Doux",packRetro:"Rétro",
+ pPrep:"Prépare-toi",pWork:"Travail",pRest:"Repos",pBlock:"Pause bloc",pCool:"Retour au calme",pInterval:"Intervalle",pRoundRest:"Pause tour",
+ iTour:"Tour {r}/{R}",iEx:"Exercice {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Bloc {c}/{C}",iBlockDone:"Bloc {c}/{C} terminé",iFast:"Le plus vite possible",iMax:"Max de rounds",iPrep:"C’est parti dans…",
+ then:"Ensuite",lastInt:"Dernier intervalle",end:"Fin",left:"Reste {t}",
+ stopQ:"Arrêter la séance ?",stopBody:"Ta progression sera perdue.",stopBtn:"Arrêter",cont:"Continuer",
+ doneH:"Terminé",yourTime:"Ton temps",capHit:"Time cap atteint",round1:"round",roundN:"rounds",totalT:"Durée totale",workT:"Temps de travail",exN:"exercices",roundsN:"rounds",roundsLog:"rounds notés",split:"Round {i}",again:"RECOMMENCER",back:"Retour",
+ nDone:"Terminé",nDoneB:"Bravo ! Séance terminée.",
+ bTab4:"Tabata × 4 blocs",bBox:"Boxe 3 min",bNoLim:"Sans limite",bFull:"Full body",bCali:"Callisthénie (séries et répétitions)",
+ xBurpees:"Burpees",xJump:"Squats sautés",xClimb:"Mountain climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Tractions",xPush:"Pompes",xRest:"Repos"},
+es:{settings:"Ajustes",presets:"Plantillas",savePlus:"+ Guardar",session:"Ajustes del entrenamiento",install:"Para instalarla: en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, como una app de verdad.",start:"EMPEZAR",stop:"Detener",volume:"Volumen",voice:"Voz",sounds:"Sonidos",music:"Música",voiceVol:"Volumen de la voz",soundVol:"Volumen de los sonidos",musicVol:"Volumen de la música",plusRound:"+1 RONDA",finBtn:"TERMINÉ",prev:"Anterior",pause:"Pausa",next:"Siguiente",
+ mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuito",
+ fWork:"Trabajo",fRest:"Descanso",fRounds:"Rondas",fCycles:"Ciclos",fCycleRest:"Descanso entre ciclos",fPrep:"Preparación",fCool:"Vuelta a la calma",fEvery:"Cada",fDur:"Duración",fCap:"Time cap (0 = sin límite)",fSets:"Vueltas al circuito",fSetRest:"Descanso entre vueltas",
+ hTabata:"Tabata e intervalos: alterna trabajo y descanso. El formato original es 20 s / 10 s × 8 rondas (4 min). Añade ciclos para encadenar varios bloques.",
+ hEmom:"EMOM (Every Minute On the Minute): un pitido inicia cada intervalo. Haz tus repeticiones y descansa el tiempo que sobre. Pon 2:00 para un E2MOM.",
+ hAmrap:"AMRAP (As Many Rounds As Possible): el máximo de rondas en el tiempo indicado. Toca «+1 ronda» en cada vuelta para llevar la cuenta y tus tiempos parciales.",
+ hFortime:"For Time: el cronómetro avanza hasta que terminas (o hasta el time cap). Toca «Terminé» al final y «+1 ronda» para los tiempos parciales.",
+ hCustom:"Circuito: crea tu propia secuencia de ejercicios con nombre; el entrenador anuncia cada ejercicio.",
+ heroDur:"Duración del entrenamiento",subTabata:"{r} rondas × {w} / {x}",subBlocks:" · {c} bloques",subEmom:"{r} × cada {e}",subAmrap:"Máximo de rondas en {d}",subCap:"Lo más rápido posible, time cap de {d}",subNoCap:"Lo más rápido posible, sin límite",subCustom:"{n} ejercicios × {s} vueltas",prepNote:"+ {d} de preparación",
+ lgWork:"Trabajo",lgRest:"Descanso",lgCrest:"Pausa",lgCool:"Vuelta a la calma",
+ exercises:"Ejercicios",exName:"Nombre del ejercicio",addEx:"+ Añadir ejercicio",kWork:"GO",kRest:"DESC.",type:"Tipo",name:"Nombre",up:"Subir",del:"Eliminar",less:"Menos",more:"Más",
+ minutes:"Minutos",seconds:"Segundos",number:"Número",ok:"Aceptar",cancel:"Cancelar",durationDef:"Duración",
+ delQ:"¿Eliminar «{n}»?",delBody:"Esta plantilla se borrará de este dispositivo.",saveTitle:"Guardar plantilla",saveBody:"Guarda los ajustes actuales del modo {m}.",saveName:"Nombre",savePh:"Ej. Piernas del jueves",myPreset:"Mi plantilla",save:"Guardar",
+ language:"Idioma",sndT:"Sonidos",sndS:"Cuenta atrás 3-2-1 y señal de inicio",coachT:"Entrenador por voz",coachS:"Cuenta atrás, inicio, descanso, mitad… anunciados en voz alta. Elige la voz: también aparecen las de otros idiomas.",motiT:"Frases de motivación",motiS:"Ánimos durante el esfuerzo, con la voz del entrenador.",halfT:"Aviso a mitad",halfS:"Sonido y aviso por voz a mitad de los intervalos de 20 s o más",silentT:"Sonar en modo silencio",silentN:"Ignora el modo silencio del iPhone. Tu música sigue sonando.",silentW:"Ignora el modo silencio del iPhone. Puede pausar tu música.",notifT:"Avisos con pantalla bloqueada",notifS:"Sonido y notificación en cada cambio de fase cuando la app está en segundo plano",sndVolT:"Volumen de los sonidos",voiceVolT:"Volumen de la voz",musicVolT:"Volumen de la música",musicVolS:"iOS no permite que una app ajuste solo Spotify o YouTube Music: es el volumen general del iPhone. La voz y los sonidos se ajustan por encima.",
+ packRing:"Ring",packDoux:"Suave",packRetro:"Retro",
+ pPrep:"Prepárate",pWork:"Trabajo",pRest:"Descanso",pBlock:"Pausa entre bloques",pCool:"Vuelta a la calma",pInterval:"Intervalo",pRoundRest:"Pausa entre vueltas",
+ iTour:"Vuelta {r}/{R}",iEx:"Ejercicio {i}/{I}",iRound:"Ronda {r}/{R}",iBlock:"Bloque {c}/{C}",iBlockDone:"Bloque {c}/{C} terminado",iFast:"Lo más rápido posible",iMax:"Máximo de rondas",iPrep:"Empezamos en…",
+ then:"Después",lastInt:"Último intervalo",end:"Fin",left:"Quedan {t}",
+ stopQ:"¿Detener el entrenamiento?",stopBody:"Perderás tu progreso.",stopBtn:"Detener",cont:"Continuar",
+ doneH:"Terminado",yourTime:"Tu tiempo",capHit:"Time cap alcanzado",round1:"ronda",roundN:"rondas",totalT:"Tiempo total",workT:"Tiempo de trabajo",exN:"ejercicios",roundsN:"rondas",roundsLog:"rondas anotadas",split:"Ronda {i}",again:"REPETIR",back:"Volver",
+ nDone:"Terminado",nDoneB:"¡Bien hecho! Entrenamiento completado.",
+ bTab4:"Tabata × 4 bloques",bBox:"Boxeo 3 min",bNoLim:"Sin límite",bFull:"Cuerpo completo",bCali:"Calistenia (series y repeticiones)",
+ xBurpees:"Burpees",xJump:"Sentadillas con salto",xClimb:"Escaladores",xMuscle:"Muscle-ups",xDips:"Fondos",xPull:"Dominadas",xPush:"Flexiones",xRest:"Descanso"},
+it:{settings:"Impostazioni",presets:"Preset",savePlus:"+ Salva",session:"Impostazioni dell’allenamento",install:"Per installarla: in Safari, tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>. Si aprirà a schermo intero, come una vera app.",start:"INIZIA",stop:"Interrompi",volume:"Volume",voice:"Voce",sounds:"Suoni",music:"Musica",voiceVol:"Volume della voce",soundVol:"Volume dei suoni",musicVol:"Volume della musica",plusRound:"+1 ROUND",finBtn:"FINITO",prev:"Precedente",pause:"Pausa",next:"Successivo",
+ mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuito",
+ fWork:"Lavoro",fRest:"Recupero",fRounds:"Round",fCycles:"Cicli",fCycleRest:"Recupero tra i cicli",fPrep:"Preparazione",fCool:"Defaticamento",fEvery:"Ogni",fDur:"Durata",fCap:"Time cap (0 = nessuno)",fSets:"Giri del circuito",fSetRest:"Recupero tra i giri",
+ hTabata:"Tabata e intervalli: alterna lavoro e recupero. Il formato originale è 20 s / 10 s × 8 round (4 min). Aggiungi cicli per concatenare più blocchi.",
+ hEmom:"EMOM (Every Minute On the Minute): un bip avvia ogni intervallo. Fai le tue ripetizioni e recupera nel tempo che resta. Imposta 2:00 per un E2MOM.",
+ hAmrap:"AMRAP (As Many Rounds As Possible): il massimo dei round nel tempo dato. Tocca «+1 round» a ogni giro per tenere il conto e i tempi parziali.",
+ hFortime:"For Time: il cronometro avanza finché non finisci (o fino al time cap). Tocca «Finito» alla fine e «+1 round» per i tempi parziali.",
+ hCustom:"Circuito: crea la tua sequenza di esercizi con nome; il coach annuncia ogni esercizio.",
+ heroDur:"Durata dell’allenamento",subTabata:"{r} round × {w} / {x}",subBlocks:" · {c} blocchi",subEmom:"{r} × ogni {e}",subAmrap:"Massimo dei round in {d}",subCap:"Il più veloce possibile, time cap {d}",subNoCap:"Il più veloce possibile, senza limite",subCustom:"{n} esercizi × {s} giri",prepNote:"+ {d} di preparazione",
+ lgWork:"Lavoro",lgRest:"Recupero",lgCrest:"Pausa",lgCool:"Defaticamento",
+ exercises:"Esercizi",exName:"Nome dell’esercizio",addEx:"+ Aggiungi esercizio",kWork:"GO",kRest:"REC.",type:"Tipo",name:"Nome",up:"Sposta su",del:"Elimina",less:"Meno",more:"Più",
+ minutes:"Minuti",seconds:"Secondi",number:"Numero",ok:"Conferma",cancel:"Annulla",durationDef:"Durata",
+ delQ:"Eliminare «{n}»?",delBody:"Questo preset verrà eliminato da questo dispositivo.",saveTitle:"Salva preset",saveBody:"Salva le impostazioni attuali della modalità {m}.",saveName:"Nome",savePh:"Es. Gambe del giovedì",myPreset:"Il mio preset",save:"Salva",
+ language:"Lingua",sndT:"Suoni",sndS:"Conto alla rovescia 3-2-1 e segnale di partenza",coachT:"Coach vocale",coachS:"Conto alla rovescia, via, recupero, metà… annunciati a voce. Scegli la voce: ci sono anche quelle delle altre lingue.",motiT:"Frasi motivazionali",motiS:"Incoraggiamenti durante lo sforzo, con la voce del coach.",halfT:"Avviso a metà",halfS:"Suono e avviso vocale a metà, per intervalli da 20 s in su",silentT:"Suona anche in modalità silenziosa",silentN:"Ignora la modalità silenziosa dell’iPhone. La tua musica continua.",silentW:"Ignora la modalità silenziosa dell’iPhone. Può mettere in pausa la tua musica.",notifT:"Avvisi a schermo bloccato",notifS:"Suono e notifica a ogni cambio di fase quando l’app è in background",sndVolT:"Volume dei suoni",voiceVolT:"Volume della voce",musicVolT:"Volume della musica",musicVolS:"iOS non permette a un’app di regolare solo Spotify o YouTube Music: è il volume generale dell’iPhone. Voce e suoni si regolano sopra.",
+ packRing:"Ring",packDoux:"Morbido",packRetro:"Retrò",
+ pPrep:"Preparati",pWork:"Lavoro",pRest:"Recupero",pBlock:"Pausa tra blocchi",pCool:"Defaticamento",pInterval:"Intervallo",pRoundRest:"Pausa tra i giri",
+ iTour:"Giro {r}/{R}",iEx:"Esercizio {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Blocco {c}/{C}",iBlockDone:"Blocco {c}/{C} completato",iFast:"Il più veloce possibile",iMax:"Massimo dei round",iPrep:"Si parte tra…",
+ then:"Poi",lastInt:"Ultimo intervallo",end:"Fine",left:"Mancano {t}",
+ stopQ:"Interrompere l’allenamento?",stopBody:"I tuoi progressi andranno persi.",stopBtn:"Interrompi",cont:"Continua",
+ doneH:"Finito",yourTime:"Il tuo tempo",capHit:"Time cap raggiunto",round1:"round",roundN:"round",totalT:"Tempo totale",workT:"Tempo di lavoro",exN:"esercizi",roundsN:"round",roundsLog:"round registrati",split:"Round {i}",again:"RICOMINCIA",back:"Indietro",
+ nDone:"Finito",nDoneB:"Bravo! Allenamento completato.",
+ bTab4:"Tabata × 4 blocchi",bBox:"Boxe 3 min",bNoLim:"Senza limite",bFull:"Total body",bCali:"Calisthenics (serie e ripetizioni)",
+ xBurpees:"Burpees",xJump:"Squat jump",xClimb:"Mountain climber",xMuscle:"Muscle-up",xDips:"Dip alle parallele",xPull:"Trazioni",xPush:"Flessioni",xRest:"Recupero"},
+de:{settings:"Einstellungen",presets:"Vorlagen",savePlus:"+ Speichern",session:"Trainingseinstellungen",install:"Zum Installieren: Tippe in Safari auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>. Die App öffnet sich im Vollbild wie eine echte App.",start:"START",stop:"Beenden",volume:"Lautstärke",voice:"Stimme",sounds:"Töne",music:"Musik",voiceVol:"Lautstärke der Stimme",soundVol:"Lautstärke der Töne",musicVol:"Musiklautstärke",plusRound:"+1 RUNDE",finBtn:"FERTIG",prev:"Zurück",pause:"Pause",next:"Weiter",
+ mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Zirkel",
+ fWork:"Belastung",fRest:"Pause",fRounds:"Runden",fCycles:"Zyklen",fCycleRest:"Pause zwischen Zyklen",fPrep:"Vorbereitung",fCool:"Cool-down",fEvery:"Alle",fDur:"Dauer",fCap:"Time Cap (0 = keins)",fSets:"Zirkeldurchgänge",fSetRest:"Pause zwischen Durchgängen",
+ hTabata:"Tabata und Intervalle: Belastung und Pause wechseln sich ab. Das Originalformat ist 20 s / 10 s × 8 Runden (4 min). Füge Zyklen hinzu, um mehrere Blöcke aneinanderzureihen.",
+ hEmom:"EMOM (Every Minute On the Minute): Ein Piepton startet jedes Intervall. Mach deine Wiederholungen, die restliche Zeit ist Pause. Stell 2:00 für ein E2MOM ein.",
+ hAmrap:"AMRAP (As Many Rounds As Possible): so viele Runden wie möglich in der vorgegebenen Zeit. Tippe nach jeder Runde auf „+1 Runde“, um mitzuzählen und Zwischenzeiten zu erhalten.",
+ hFortime:"For Time: Die Uhr läuft hoch, bis du fertig bist (oder das Time Cap erreicht ist). Tippe am Ende auf „Fertig“, für Zwischenzeiten auf „+1 Runde“.",
+ hCustom:"Zirkel: Stell deine eigene Folge benannter Übungen zusammen; der Coach sagt jede Übung an.",
+ heroDur:"Trainingsdauer",subTabata:"{r} Runden × {w} / {x}",subBlocks:" · {c} Blöcke",subEmom:"{r} × alle {e}",subAmrap:"Max. Runden in {d}",subCap:"So schnell wie möglich, Time Cap {d}",subNoCap:"So schnell wie möglich, ohne Limit",subCustom:"{n} Übungen × {s} Durchgänge",prepNote:"+ {d} Vorbereitung",
+ lgWork:"Belastung",lgRest:"Pause",lgCrest:"Blockpause",lgCool:"Cool-down",
+ exercises:"Übungen",exName:"Name der Übung",addEx:"+ Übung hinzufügen",kWork:"GO",kRest:"PAUSE",type:"Typ",name:"Name",up:"Nach oben",del:"Löschen",less:"Weniger",more:"Mehr",
+ minutes:"Minuten",seconds:"Sekunden",number:"Anzahl",ok:"Übernehmen",cancel:"Abbrechen",durationDef:"Dauer",
+ delQ:"„{n}“ löschen?",delBody:"Diese Vorlage wird von diesem Gerät gelöscht.",saveTitle:"Vorlage speichern",saveBody:"Speichert die aktuellen Einstellungen für {m}.",saveName:"Name",savePh:"z. B. Beine am Donnerstag",myPreset:"Meine Vorlage",save:"Speichern",
+ language:"Sprache",sndT:"Töne",sndS:"3-2-1-Countdown und Startsignal",coachT:"Sprach-Coach",coachS:"Countdown, Start, Pause, Halbzeit … werden angesagt. Wähle die Stimme: Stimmen anderer Sprachen stehen auch zur Wahl.",motiT:"Motivationssprüche",motiS:"Anfeuerung während der Belastung, mit der Stimme des Coaches.",halfT:"Halbzeit-Ansage",halfS:"Ton und Ansage zur Halbzeit, bei Intervallen ab 20 s",silentT:"Auch im Stumm-Modus abspielen",silentN:"Ignoriert den Stumm-Modus des iPhones. Deine Musik läuft weiter.",silentW:"Ignoriert den Stumm-Modus des iPhones. Kann deine Musik pausieren.",notifT:"Hinweise auf dem Sperrbildschirm",notifS:"Ton und Mitteilung bei jedem Phasenwechsel, wenn die App im Hintergrund ist",sndVolT:"Lautstärke der Töne",voiceVolT:"Lautstärke der Stimme",musicVolT:"Musiklautstärke",musicVolS:"iOS erlaubt keiner App, nur Spotify oder YouTube Music zu regeln: Das ist die Gesamtlautstärke des iPhones. Stimme und Töne werden zusätzlich eingestellt.",
+ packRing:"Ring",packDoux:"Sanft",packRetro:"Retro",
+ pPrep:"Mach dich bereit",pWork:"Belastung",pRest:"Pause",pBlock:"Blockpause",pCool:"Cool-down",pInterval:"Intervall",pRoundRest:"Pause",
+ iTour:"Durchgang {r}/{R}",iEx:"Übung {i}/{I}",iRound:"Runde {r}/{R}",iBlock:"Block {c}/{C}",iBlockDone:"Block {c}/{C} geschafft",iFast:"So schnell wie möglich",iMax:"Max. Runden",iPrep:"Los geht’s in …",
+ then:"Danach",lastInt:"Letztes Intervall",end:"Ende",left:"Noch {t}",
+ stopQ:"Training beenden?",stopBody:"Dein Fortschritt geht verloren.",stopBtn:"Beenden",cont:"Weiter",
+ doneH:"Geschafft",yourTime:"Deine Zeit",capHit:"Time Cap erreicht",round1:"Runde",roundN:"Runden",totalT:"Gesamtzeit",workT:"Belastungszeit",exN:"Übungen",roundsN:"Runden",roundsLog:"erfasste Runden",split:"Runde {i}",again:"NOCHMAL",back:"Zurück",
+ nDone:"Geschafft",nDoneB:"Super! Training abgeschlossen.",
+ bTab4:"Tabata × 4 Blöcke",bBox:"Boxen 3 min",bNoLim:"Ohne Limit",bFull:"Ganzkörper",bCali:"Calisthenics (Sätze & Wiederholungen)",
+ xBurpees:"Burpees",xJump:"Sprungkniebeugen",xClimb:"Mountain Climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Klimmzüge",xPush:"Liegestütze",xRest:"Pause"}};
+const tr=(k,v)=>{let s=(TX[set.lang]||TX.en)[k];if(s==null)s=TX.en[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+/* a rest item of a circuit, whatever language it was named in */
+const isRestName=n=>LANGS.some(([l])=>TX[l].xRest===n||TX[l].pRest===n);
+function applyLang(){document.documentElement.lang=set.lang;
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
+ document.querySelectorAll('[data-i18h]').forEach(e=>e.innerHTML=tr(e.dataset.i18h));
+ document.querySelectorAll('[data-i18a]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.i18a)))}
+
 /* ---------- data ---------- */
 const DEF={mode:'tabata',
  tabata:{prep:10,work:20,rest:10,rounds:8,cycles:1,cycleRest:60,cool:0},
  emom:{prep:10,every:60,rounds:10},
  amrap:{prep:10,dur:720},
  fortime:{prep:10,cap:900},
- custom:{prep:10,sets:3,setRest:60,items:[{n:'Burpees',t:40,k:'work'},{n:'Repos',t:20,k:'rest'},{n:'Squats sautés',t:40,k:'work'},{n:'Repos',t:20,k:'rest'},{n:'Mountain climbers',t:40,k:'work'}]}};
+ custom:null};
+const items=l=>l.map(([x,t])=>({n:tr(x),t,k:x==='xRest'?'rest':'work'}));
+const defCustom=()=>({prep:10,sets:3,setRest:60,items:items([['xBurpees',40],['xRest',20],['xJump',40],['xRest',20],['xClimb',40]])});
+DEF.custom=defCustom();
 const saved=LS.get('cfg',{});
 const cfg={mode:DEF.mode};
 for(const k of Object.keys(DEF)){if(k==='mode')continue;cfg[k]=Object.assign(clone(DEF[k]),saved[k]||{})}
 if(saved.mode&&DEF[saved.mode])cfg.mode=saved.mode;
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'camille',moti:true,vol:.9,vvol:1},LS.get('set',{}));
-/* 1.0.0: the iPhone speech voice is replaced by the recorded French coach */
-if(set.coach==='fr')set.coach='camille';delete set.duck;
 let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
-const MODES=[['tabata','Tabata'],['emom','EMOM'],['amrap','AMRAP'],['fortime','For Time'],['custom','Circuit']];
+const MODES=[['tabata','mTabata'],['emom','mEmom'],['amrap','mAmrap'],['fortime','mFortime'],['custom','mCustom']];
 const KC={work:'var(--red)',rest:'var(--rest)',crest:'#0f8f69',prep:'var(--prep)',cool:'var(--cool)'};
 const FIELDS={
- tabata:[['work','Travail','t',5,3600,'work'],['rest','Repos','t',0,3600,'rest'],['rounds','Rounds','n',1,99],['cycles','Cycles','n',1,30],['cycleRest','Repos entre cycles','t',0,3600,'crest'],['prep','Préparation','t',0,300,'prep'],['cool','Retour au calme','t',0,3600,'cool']],
- emom:[['every','Toutes les','t',10,3600,'work'],['rounds','Rounds','n',1,120],['prep','Préparation','t',0,300,'prep']],
- amrap:[['dur','Durée','t',30,7200,'work'],['prep','Préparation','t',0,300,'prep']],
- fortime:[['cap','Time cap (0 = aucun)','t',0,7200,'work'],['prep','Préparation','t',0,300,'prep']],
- custom:[['sets','Tours du circuit','n',1,50],['setRest','Repos entre tours','t',0,3600,'crest'],['prep','Préparation','t',0,300,'prep']]};
-const HINT={
- tabata:'Tabata et intervalles : alterne travail et repos. Le format original est 20 s / 10 s × 8 rounds (4 min). Ajoute des cycles pour enchaîner plusieurs blocs.',
- emom:'EMOM (Every Minute On the Minute) : un bip lance chaque intervalle. Fais tes répétitions, le reste du temps sert de récupération. Mets 2:00 pour un E2MOM.',
- amrap:'AMRAP (As Many Rounds As Possible) : un maximum de tours dans le temps donné. Touche « +1 round » à chaque tour pour garder le compte et tes temps intermédiaires.',
- fortime:'For Time : le chrono monte jusqu’à ce que tu finisses (ou jusqu’au time cap). Touche « Fini » à la fin, « +1 round » pour les temps intermédiaires.',
- custom:'Circuit : compose ta propre séquence d’exercices nommés, l’app annonce chaque exercice à voix haute.'};
-const BUILTIN=[
+ tabata:[['work','fWork','t',5,3600,'work'],['rest','fRest','t',0,3600,'rest'],['rounds','fRounds','n',1,99],['cycles','fCycles','n',1,30],['cycleRest','fCycleRest','t',0,3600,'crest'],['prep','fPrep','t',0,300,'prep'],['cool','fCool','t',0,3600,'cool']],
+ emom:[['every','fEvery','t',10,3600,'work'],['rounds','fRounds','n',1,120],['prep','fPrep','t',0,300,'prep']],
+ amrap:[['dur','fDur','t',30,7200,'work'],['prep','fPrep','t',0,300,'prep']],
+ fortime:[['cap','fCap','t',0,7200,'work'],['prep','fPrep','t',0,300,'prep']],
+ custom:[['sets','fSets','n',1,50],['setRest','fSetRest','t',0,3600,'crest'],['prep','fPrep','t',0,300,'prep']]};
+const HINT={tabata:'hTabata',emom:'hEmom',amrap:'hAmrap',fortime:'hFortime',custom:'hCustom'};
+const builtins=()=>[
  {n:'Tabata 20/10',m:'tabata',d:{prep:10,work:20,rest:10,rounds:8,cycles:1,cycleRest:60,cool:0}},
- {n:'Tabata × 4 blocs',m:'tabata',d:{prep:10,work:20,rest:10,rounds:8,cycles:4,cycleRest:60,cool:0}},
+ {n:tr('bTab4'),m:'tabata',d:{prep:10,work:20,rest:10,rounds:8,cycles:4,cycleRest:60,cool:0}},
  {n:'HIIT 40/20',m:'tabata',d:{prep:10,work:40,rest:20,rounds:10,cycles:1,cycleRest:60,cool:0}},
  {n:'30/30 × 10',m:'tabata',d:{prep:10,work:30,rest:30,rounds:10,cycles:1,cycleRest:60,cool:0}},
  {n:'45/15 × 12',m:'tabata',d:{prep:10,work:45,rest:15,rounds:12,cycles:1,cycleRest:60,cool:0}},
- {n:'Boxe 3 min',m:'tabata',d:{prep:10,work:180,rest:60,rounds:6,cycles:1,cycleRest:60,cool:0}},
+ {n:tr('bBox'),m:'tabata',d:{prep:10,work:180,rest:60,rounds:6,cycles:1,cycleRest:60,cool:0}},
  {n:'EMOM 10',m:'emom',d:{prep:10,every:60,rounds:10}},
  {n:'EMOM 20',m:'emom',d:{prep:10,every:60,rounds:20}},
  {n:'E2MOM 16',m:'emom',d:{prep:10,every:120,rounds:8}},
@@ -324,26 +449,27 @@ const BUILTIN=[
  {n:'AMRAP 20',m:'amrap',d:{prep:10,dur:1200}},
  {n:'Cap 10 min',m:'fortime',d:{prep:10,cap:600}},
  {n:'Cap 20 min',m:'fortime',d:{prep:10,cap:1200}},
- {n:'Sans limite',m:'fortime',d:{prep:10,cap:0}},
- {n:'Full body',m:'custom',d:clone(DEF.custom)},
- {n:'Calisthénique (set and rep)',m:'custom',d:{prep:10,sets:3,setRest:60,items:[{n:'Muscle up',t:60,k:'work'},{n:'Repos',t:60,k:'rest'},{n:'Dips',t:60,k:'work'},{n:'Repos',t:60,k:'rest'},{n:'Pull up',t:60,k:'work'},{n:'Repos',t:60,k:'rest'},{n:'Push up',t:60,k:'work'}]}}];
+ {n:tr('bNoLim'),m:'fortime',d:{prep:10,cap:0}},
+ {n:tr('bFull'),m:'custom',d:defCustom()},
+ {n:tr('bCali'),m:'custom',d:{prep:10,sets:3,setRest:60,items:items([['xMuscle',60],['xRest',60],['xDips',60],['xRest',60],['xPull',60],['xRest',60],['xPush',60]])}}];
+let BUILTIN=builtins();
 
 /* ---------- segments ---------- */
 function build(mode,c){
- const S=[];const P=x=>c.prep>0&&S.push({k:'prep',d:c.prep,lbl:'Prépare-toi'});
+ const S=[];const P=x=>c.prep>0&&S.push({k:'prep',d:c.prep,lbl:tr('pPrep')});
  P();
  if(mode==='tabata'){
   for(let cy=1;cy<=c.cycles;cy++){
    for(let r=1;r<=c.rounds;r++){
-    S.push({k:'work',d:c.work,lbl:'Travail',r,R:c.rounds,c:cy,C:c.cycles});
+    S.push({k:'work',d:c.work,lbl:tr('pWork'),r,R:c.rounds,c:cy,C:c.cycles});
     const lastR=r===c.rounds;
-    if(c.rest>0&&!(lastR&&(cy===c.cycles||c.cycleRest>0)))S.push({k:'rest',d:c.rest,lbl:'Repos',r,R:c.rounds,c:cy,C:c.cycles});
+    if(c.rest>0&&!(lastR&&(cy===c.cycles||c.cycleRest>0)))S.push({k:'rest',d:c.rest,lbl:tr('pRest'),r,R:c.rounds,c:cy,C:c.cycles});
    }
-   if(cy<c.cycles&&c.cycleRest>0)S.push({k:'crest',d:c.cycleRest,lbl:'Pause bloc',c:cy,C:c.cycles});
+   if(cy<c.cycles&&c.cycleRest>0)S.push({k:'crest',d:c.cycleRest,lbl:tr('pBlock'),c:cy,C:c.cycles});
   }
-  if(c.cool>0)S.push({k:'cool',d:c.cool,lbl:'Retour au calme'});
+  if(c.cool>0)S.push({k:'cool',d:c.cool,lbl:tr('pCool')});
  }else if(mode==='emom'){
-  for(let r=1;r<=c.rounds;r++)S.push({k:'work',d:c.every,lbl:c.every===60?'EMOM':'Intervalle',r,R:c.rounds});
+  for(let r=1;r<=c.rounds;r++)S.push({k:'work',d:c.every,lbl:c.every===60?'EMOM':tr('pInterval'),r,R:c.rounds});
  }else if(mode==='amrap'){
   S.push({k:'work',d:c.dur,lbl:'AMRAP',tap:1});
  }else if(mode==='fortime'){
@@ -351,8 +477,8 @@ function build(mode,c){
  }else{
   const it=c.items.filter(i=>i.t>0);
   for(let s=1;s<=c.sets;s++){
-   it.forEach((i,j)=>S.push({k:i.k,d:i.t,lbl:i.n||(i.k==='work'?'Travail':'Repos'),r:s,R:c.sets,i:j+1,I:it.length,cust:1}));
-   if(s<c.sets&&c.setRest>0)S.push({k:'crest',d:c.setRest,lbl:'Pause tour',r:s,R:c.sets});
+   it.forEach((i,j)=>S.push({k:i.k,d:i.t,lbl:i.n||tr(i.k==='work'?'pWork':'pRest'),r:s,R:c.sets,i:j+1,I:it.length,cust:1}));
+   if(s<c.sets&&c.setRest>0)S.push({k:'crest',d:c.setRest,lbl:tr('pRoundRest'),r:s,R:c.sets});
   }
  }
  let t=0;for(const g of S){g.s=t*1000;t+=g.d;g.e=t*1000}
@@ -360,41 +486,41 @@ function build(mode,c){
 }
 
 /* ---------- home render ---------- */
-function renderTabs(){$('#tabs').innerHTML=MODES.map(([k,n])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${k===cfg.mode}">${n}</button>`).join('')}
+function renderTabs(){$('#tabs').innerHTML=MODES.map(([k,n])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${k===cfg.mode}">${tr(n)}</button>`).join('')}
 function renderHero(){
  const m=cfg.mode,c=cfg[m],segs=build(m,c),body=segs.filter(s=>s.k!=='prep');
  const tot=body.reduce((a,s)=>a+s.d,0);
  let sub='';
- if(m==='tabata')sub=`${c.rounds} rounds × ${fmtS(c.work)} / ${fmtS(c.rest)}`+(c.cycles>1?` · ${c.cycles} blocs`:'');
- if(m==='emom')sub=`${c.rounds} × toutes les ${fmtS(c.every)}`;
- if(m==='amrap')sub=`Max de rounds en ${fmtS(c.dur)}`;
- if(m==='fortime')sub=c.cap?`Le plus vite possible, cap ${fmtS(c.cap)}`:'Le plus vite possible, sans limite';
- if(m==='custom')sub=`${c.items.filter(i=>i.k==='work'&&i.t>0).length} exercices × ${c.sets} tours`;
+ if(m==='tabata')sub=tr('subTabata',{r:c.rounds,w:fmtS(c.work),x:fmtS(c.rest)})+(c.cycles>1?tr('subBlocks',{c:c.cycles}):'');
+ if(m==='emom')sub=tr('subEmom',{r:c.rounds,e:fmtS(c.every)});
+ if(m==='amrap')sub=tr('subAmrap',{d:fmtS(c.dur)});
+ if(m==='fortime')sub=c.cap?tr('subCap',{d:fmtS(c.cap)}):tr('subNoCap');
+ if(m==='custom')sub=tr('subCustom',{n:c.items.filter(i=>i.k==='work'&&i.t>0).length,s:c.sets});
  const kinds=[...new Set(body.map(s=>s.k))];
- const nm={work:'Travail',rest:'Repos',crest:'Pause',cool:'Calme'};
+ const nm={work:tr('lgWork'),rest:tr('lgRest'),crest:tr('lgCrest'),cool:tr('lgCool')};
  const tl=tot===Infinity?'<i class="inf"></i>':body.slice(0,400).map(s=>`<i class="${s.k}" style="flex:${s.d}"></i>`).join('');
- $('#hero').innerHTML=`<div class="k">Durée de la séance</div><div class="big num">${tot===Infinity?'∞':fmt(tot)}</div><div class="sub">${esc(sub)}</div>${c.prep?`<div class="pre">+ ${fmtS(c.prep)} de préparation</div>`:''}<div class="tl">${tl}</div><div class="legend">${kinds.map(k=>`<span style="--c:${KC[k]}">${nm[k]}</span>`).join('')}</div>`;
+ $('#hero').innerHTML=`<div class="k">${tr('heroDur')}</div><div class="big num">${tot===Infinity?'∞':fmt(tot)}</div><div class="sub">${esc(sub)}</div>${c.prep?`<div class="pre">${tr('prepNote',{d:fmtS(c.prep)})}</div>`:''}<div class="tl">${tl}</div><div class="legend">${kinds.map(k=>`<span style="--c:${KC[k]}">${nm[k]}</span>`).join('')}</div>`;
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function renderChips(){
  const m=cfg.mode;const list=[...BUILTIN.map((p,i)=>({...p,id:'b'+i})),...user.filter(p=>p.m===m).map(p=>({...p,u:1}))].filter(p=>p.m===m);
- $('#chips').innerHTML=list.map(p=>`<button class="chip${same(p.d,cfg[m])?' on':''}" data-p="${esc(p.id)}">${p.u?'<span class="u"></span>':''}${esc(p.n)}${p.u?`<span class="x" data-del="${esc(p.id)}" aria-label="Supprimer">✕</span>`:''}</button>`).join('');
+ $('#chips').innerHTML=list.map(p=>`<button class="chip${same(p.d,cfg[m])?' on':''}" data-p="${esc(p.id)}">${p.u?'<span class="u"></span>':''}${esc(p.n)}${p.u?`<span class="x" data-del="${esc(p.id)}" aria-label="${tr('del')}">✕</span>`:''}</button>`).join('');
 }
-function stepper(id,v,kind){return `<div class="stp"><button class="pm" data-s="${id}" data-d="-1" aria-label="Moins">−</button><button class="val num" data-e="${id}">${kind==='t'?(v===0?'—':fmt(v)):v}</button><button class="pm" data-s="${id}" data-d="1" aria-label="Plus">+</button></div>`}
+function stepper(id,v,kind){return `<div class="stp"><button class="pm" data-s="${id}" data-d="-1" aria-label="${tr('less')}">−</button><button class="val num" data-e="${id}">${kind==='t'?(v===0?'—':fmt(v)):v}</button><button class="pm" data-s="${id}" data-d="1" aria-label="${tr('more')}">+</button></div>`}
 function renderFields(){
  const m=cfg.mode,c=cfg[m];
- $('#fields').innerHTML=FIELDS[m].filter(f=>!(m==='tabata'&&f[0]==='cycleRest'&&c.cycles<2)).map(f=>`<div class="row"><div class="lab">${f[5]?`<span class="dot" style="--c:${KC[f[5]]}"></span>`:''}${f[1]}</div>${stepper(f[0],c[f[0]],f[2])}</div>`).join('');
+ $('#fields').innerHTML=FIELDS[m].filter(f=>!(m==='tabata'&&f[0]==='cycleRest'&&c.cycles<2)).map(f=>`<div class="row"><div class="lab">${f[5]?`<span class="dot" style="--c:${KC[f[5]]}"></span>`:''}${tr(f[1])}</div>${stepper(f[0],c[f[0]],f[2])}</div>`).join('');
  if(m==='custom'){
-  $('#items').innerHTML=`<div class="sec"><h2>Exercices</h2></div><div class="card">${c.items.map((it,i)=>`<div class="item"><button class="kind" style="--c:${KC[it.k]}" data-kind="${i}" aria-label="Type">${it.k==='work'?'GO':'REP'}</button><input value="${esc(it.n)}" data-name="${i}" maxlength="30" placeholder="Nom de l'exercice" aria-label="Nom"><div class="acts"><button class="sm" data-up="${i}" aria-label="Monter">↑</button><button class="sm" data-rm="${i}" aria-label="Supprimer">✕</button></div>${stepper('i'+i,it.t,'t')}</div>`).join('')}<button class="add" id="addIt">+ Ajouter un exercice</button></div>`;
+  $('#items').innerHTML=`<div class="sec"><h2>${tr('exercises')}</h2></div><div class="card">${c.items.map((it,i)=>`<div class="item"><button class="kind" style="--c:${KC[it.k]}" data-kind="${i}" aria-label="${tr('type')}">${tr(it.k==='work'?'kWork':'kRest')}</button><input value="${esc(it.n)}" data-name="${i}" maxlength="30" placeholder="${esc(tr('exName'))}" aria-label="${tr('name')}"><div class="acts"><button class="sm" data-up="${i}" aria-label="${tr('up')}">↑</button><button class="sm" data-rm="${i}" aria-label="${tr('del')}">✕</button></div>${stepper('i'+i,it.t,'t')}</div>`).join('')}<button class="add" id="addIt">${tr('addEx')}</button></div>`;
  }else $('#items').innerHTML='';
- $('#mhint').textContent=HINT[m];
+ $('#mhint').textContent=tr(HINT[m]);
 }
-function renderAll(){renderTabs();renderHero();renderChips();renderFields()}
+function renderAll(){applyLang();renderTabs();renderHero();renderChips();renderFields()}
 function refresh(){save();renderHero();renderChips()}
 
 /* ---------- value editing ---------- */
 const stp=x=>x<60?5:x<300?15:x<1200?30:60;
-function fieldOf(id){const m=cfg.mode;if(id[0]==='i'&&m==='custom')return {get:()=>cfg.custom.items[+id.slice(1)].t,set:v=>cfg.custom.items[+id.slice(1)].t=v,kind:'t',min:5,max:3600,lbl:cfg.custom.items[+id.slice(1)].n||'Durée'};const f=FIELDS[m].find(f=>f[0]===id);return {get:()=>cfg[m][id],set:v=>cfg[m][id]=v,kind:f[2],min:f[3],max:f[4],lbl:f[1]}}
+function fieldOf(id){const m=cfg.mode;if(id[0]==='i'&&m==='custom')return {get:()=>cfg.custom.items[+id.slice(1)].t,set:v=>cfg.custom.items[+id.slice(1)].t=v,kind:'t',min:5,max:3600,lbl:cfg.custom.items[+id.slice(1)].n||tr('durationDef')};const f=FIELDS[m].find(f=>f[0]===id);return {get:()=>cfg[m][id],set:v=>cfg[m][id]=v,kind:f[2],min:f[3],max:f[4],lbl:tr(f[1])}}
 function bump(id,d){const F=fieldOf(id);let v=F.get(),n;
  if(F.kind==='n')n=v+d;else if(d>0){const s=stp(v);n=Math.floor((v+s)/s)*s}else{const s=stp(Math.max(0,v-1));n=Math.ceil((v-s)/s)*s}
  n=Math.min(F.max,Math.max(F.min,n));if(n===v)return;F.set(n);
@@ -408,14 +534,14 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-s]')
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-s]'))e.preventDefault()});
 
 function editValue(id){const F=fieldOf(id),v=F.get();
- const body=F.kind==='t'?`<div class="fld"><label>Minutes<input id="eM" type="number" inputmode="numeric" min="0" max="120" value="${Math.floor(v/60)}"></label><span class="colon">:</span><label>Secondes<input id="eS" type="number" inputmode="numeric" min="0" max="59" value="${v%60}"></label></div>`:`<div class="fld"><label>Nombre<input id="eN" type="number" inputmode="numeric" min="${F.min}" max="${F.max}" value="${v}"></label></div>`;
- dialog(`<h3>${esc(F.lbl)}</h3>${body}`,'Valider',()=>{let n=F.kind==='t'?(+$('#eM').value||0)*60+(+$('#eS').value||0):Math.round(+$('#eN').value||0);n=Math.min(F.max,Math.max(F.min,n));F.set(n);renderFields();refresh()});
+ const body=F.kind==='t'?`<div class="fld"><label>${tr('minutes')}<input id="eM" type="number" inputmode="numeric" min="0" max="120" value="${Math.floor(v/60)}"></label><span class="colon">:</span><label>${tr('seconds')}<input id="eS" type="number" inputmode="numeric" min="0" max="59" value="${v%60}"></label></div>`:`<div class="fld"><label>${tr('number')}<input id="eN" type="number" inputmode="numeric" min="${F.min}" max="${F.max}" value="${v}"></label></div>`;
+ dialog(`<h3>${esc(F.lbl)}</h3>${body}`,tr('ok'),()=>{let n=F.kind==='t'?(+$('#eM').value||0)*60+(+$('#eS').value||0):Math.round(+$('#eN').value||0);n=Math.min(F.max,Math.max(F.min,n));F.set(n);renderFields();refresh()});
  setTimeout(()=>{const i=$('#eM')||$('#eN');i&&i.select()},60);
 }
 
 /* ---------- overlay helpers ---------- */
 function closeOv(){$('#ovl').innerHTML=''}
-function dialog(html,ok,onOk,cancel='Annuler',onCancel){
+function dialog(html,ok,onOk,cancel=tr('cancel'),onCancel){
  $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true">${html}<div class="dbtn"><button id="dNo">${cancel}</button><button class="p" id="dOk">${ok}</button></div></div></div>`;
  $('#dOk').onclick=()=>{onOk&&onOk();closeOv()};$('#dNo').onclick=()=>{closeOv();onCancel&&onCancel()};
  $('#ov').onclick=e=>{if(e.target.id==='ov'){closeOv();onCancel&&onCancel()}};
@@ -426,45 +552,59 @@ function stopDemo(){demoT.forEach(clearTimeout);demoT=[];try{speechSynthesis.can
 async function demo(what){unlockAudio();stopDemo();const id=Date.now();demo.id=id;
  // wait (up to 5 s) until the clips of this preview are decoded, so it never starts half-way
  await need(what==='voice'?CD.map(k=>set.coach+'/'+k):packFiles(set.pack),5000);preload();
- diag();setTimeout(diag,2500);if(demo.id!==id)return;
+ if(demo.id!==id)return;
  const at=(ms,f)=>demoT.push(setTimeout(f,ms)),S=k=>sfx(k,true),V=k=>cv(k,true);
  if(what==='voice'){
-  if(!coach()){at(0,()=>say('Trois, deux, un, go !',true));return}
   ['three','two','one','go'].forEach((k,i)=>at(i*700,()=>V(k)))}
  else{at(0,()=>S('count'));at(600,()=>S('count'));at(1200,()=>S('go'))}}
 function settings(){
- const SG=(k,o)=>`<div class="seg" data-sg="${k}">${o.map(([v,t])=>`<button data-v="${v}" aria-pressed="${set[k]===v}">${t}</button>`).join('')}</div>`;
- const T=(k,t,s)=>`<div class="tg"><div>${t}${s?`<small>${s}</small>`:''}</div><button class="sw" role="switch" aria-checked="${set[k]}" data-t="${k}" aria-label="${t}"></button></div>`;
- $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true"><div class="shh"><h3>Réglages</h3><button class="okb" id="dOk">OK</button></div>
- ${T('beep','Sons','Décompte 3-2-1 et signal de départ')}
- ${SG('pack',PACKS)}
- ${T('voice','Coach vocal','Camille en français ou un coach américain : « 3-2-1 GO », « BREAK », « HALFWAY, KEEP GOING »…')}
- ${SG('coach',VOICES)}
- ${T('moti','Voix de motivation','Encouragements pendant l’effort, dans la langue du coach : « Tiens bon ! », « Great job! », « Almost there! »…')}
- ${T('half','Annonce à mi-parcours','Son + « Mi-parcours » / « Halfway! » pour les intervalles de 20 s et plus')}
- ${T('silent','Jouer même en mode silencieux',NA?'Ignore le bouton silencieux de l’iPhone. Ta musique continue.':'Ignore le bouton silencieux de l’iPhone. Peut mettre ta musique en pause.')}
- ${NATIVE?T('notif','Alertes écran verrouillé','Son et notification à chaque changement de phase quand l’app est en arrière-plan'):''}
- <div class="tg"><div>Volume des sons</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="Volume des sons">
- <div class="tg"><div>Volume de la voix</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="Volume de la voix">
- <p class="legal" id="diag"></p><p class="legal"><a href="privacy.html">Confidentialité</a> · Pulse-timer ${VERSION}</p></div></div>`;
- $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
+ const SG=(k,o)=>`<div class="seg" data-sg="${k}">${o.map(([v,t])=>`<button data-v="${v}" aria-pressed="${set[k]===v}">${esc(t)}</button>`).join('')}</div>`;
+ const TG=(k,t,s)=>`<div class="tg"><div>${t}${s?`<small>${s}</small>`:''}</div><button class="sw" role="switch" aria-checked="${set[k]}" data-t="${k}" aria-label="${esc(t)}"></button></div>`;
+ const sc=$('.sh')?$('.sh').scrollTop:0;
+ $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true"><div class="shh"><h3>${tr('settings')}</h3><button class="okb" id="dOk">OK</button></div>
+ <div class="tg"><div>${tr('language')}</div></div>
+ ${SG('lang',LANGS)}
+ ${TG('beep',tr('sndT'),tr('sndS'))}
+ ${SG('pack',PACKS.map(([v,k])=>[v,tr(k)]))}
+ ${TG('voice',tr('coachT'),tr('coachS'))}
+ ${SG('coach',coachList())}
+ ${TG('moti',tr('motiT'),tr('motiS'))}
+ ${TG('half',tr('halfT'),tr('halfS'))}
+ ${TG('silent',tr('silentT'),tr(NA?'silentN':'silentW'))}
+ ${NATIVE?TG('notif',tr('notifT'),tr('notifS')):''}
+ ${NA?`<div class="tg"><div>${tr('musicVolT')}<small>${tr('musicVolS')}</small></div></div><input type="range" min="0" max="1" step="0.02" value="0.5" id="mvol" aria-label="${esc(tr('musicVol'))}">`:''}
+ <div class="tg"><div>${tr('sndVolT')}</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="${esc(tr('sndVolT'))}">
+ <div class="tg"><div>${tr('voiceVolT')}</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="${esc(tr('voiceVolT'))}">
+ <p class="legal">Pulse Timer ${VERSION}</p></div></div>`;
+ if(sc)$('.sh').scrollTop=sc;
+ $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;if(k==='lang'){setLang(sb.dataset.v);return}set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
  const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set);applyVol()};
  $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
  $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};
- $('#vvol').onchange=()=>{unlockAudio();coach()?cv('go',true):say('Go !',true)};
- diag();
+ $('#vvol').onchange=()=>{unlockAudio();cv('go',true)};
+ if(NA)musicSlider($('#mvol'));
 }
+/* language: UI, built-in presets, and the coach follows when it speaks another language */
+function setLang(l){if(!TX[l]||l===set.lang)return;
+ const old=builtins();set.lang=l;const neu=builtins();
+ for(const m of Object.keys(DEF)){if(m==='mode')continue;const i=old.findIndex(p=>p.m===m&&same(p.d,cfg[m]));if(i>=0)cfg[m]=Object.assign(clone(DEF[m]),clone(neu[i].d))}
+ DEF.custom=defCustom();BUILTIN=neu;
+ if(coachLang()!==l){const v=VOICES.find(v=>v[2]===l);if(v)set.coach=v[0]}
+ LS.set('set',set);save();renderAll();preload();settings()}
+/* music = the iPhone's overall volume (iOS gives no access to another app's own volume) */
+function musicSlider(el){if(!el)return;nat('PulseAudio','systemVolume').then(r=>{if(r&&r.value!=null)el.value=r.value});
+ let tm=0,last=null;el.oninput=e=>{last=+e.target.value;if(!tm)tm=setTimeout(()=>{tm=0;nat('PulseAudio','systemVolume',{value:last})},60)}}
 
 /* ---------- home events ---------- */
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;cfg.mode=b.dataset.m;save();renderAll();window.scrollTo({top:0})};
-$('#chips').onclick=e=>{const del=e.target.closest('[data-del]');if(del){const p=user.find(p=>p.id===del.dataset.del);dialog(`<h3>Supprimer « ${esc(p.n)} » ?</h3><p>Ce preset sera effacé de cet appareil.</p>`,'Supprimer',()=>{user=user.filter(x=>x!==p);LS.set('presets',user);renderChips()});return}
+$('#chips').onclick=e=>{const del=e.target.closest('[data-del]');if(del){const p=user.find(p=>p.id===del.dataset.del);dialog(`<h3>${esc(tr('delQ',{n:p.n}))}</h3><p>${tr('delBody')}</p>`,tr('del'),()=>{user=user.filter(x=>x!==p);LS.set('presets',user);renderChips()});return}
  const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p;const p=id[0]==='b'?BUILTIN[+id.slice(1)]:user.find(p=>p.id===id);if(!p)return;cfg[p.m]=Object.assign(clone(DEF[p.m]),clone(p.d));save();renderAll()};
-$('#saveBtn').onclick=()=>{dialog(`<h3>Enregistrer le preset</h3><p>Sauvegarde les réglages actuels du mode ${MODES.find(x=>x[0]===cfg.mode)[1]}.</p><div class="fld"><label>Nom<input class="txt" id="pN" maxlength="24" placeholder="Ex. Jambes du jeudi"></label></div>`,'Enregistrer',()=>{const n=($('#pN').value||'').trim()||'Mon preset';user.push({id:'u'+Date.now(),n,m:cfg.mode,d:clone(cfg[cfg.mode])});LS.set('presets',user);renderChips()});setTimeout(()=>$('#pN').focus(),80)};
+$('#saveBtn').onclick=()=>{dialog(`<h3>${tr('saveTitle')}</h3><p>${tr('saveBody',{m:tr(MODES.find(x=>x[0]===cfg.mode)[1])})}</p><div class="fld"><label>${tr('saveName')}<input class="txt" id="pN" maxlength="24" placeholder="${esc(tr('savePh'))}"></label></div>`,tr('save'),()=>{const n=($('#pN').value||'').trim()||tr('myPreset');user.push({id:'u'+Date.now(),n,m:cfg.mode,d:clone(cfg[cfg.mode])});LS.set('presets',user);renderChips()});setTimeout(()=>$('#pN').focus(),80)};
 $('#fields').onclick=e=>{const b=e.target.closest('[data-e]');if(b)editValue(b.dataset.e)};
 $('#items').onclick=e=>{const c=cfg.custom,t=e.target;let b;
  if(b=t.closest('[data-e]'))return editValue(b.dataset.e);
- if(b=t.closest('[data-kind]')){const it=c.items[+b.dataset.kind];it.k=it.k==='work'?'rest':'work';if(it.n==='Repos'&&it.k==='work')it.n='';if(!it.n&&it.k==='rest')it.n='Repos'}
+ if(b=t.closest('[data-kind]')){const it=c.items[+b.dataset.kind];it.k=it.k==='work'?'rest':'work';if(isRestName(it.n)&&it.k==='work')it.n='';if(!it.n&&it.k==='rest')it.n=tr('xRest')}
  else if(b=t.closest('[data-rm]')){if(c.items.length<2)return;c.items.splice(+b.dataset.rm,1)}
  else if(b=t.closest('[data-up]')){const i=+b.dataset.up;if(!i)return;[c.items[i-1],c.items[i]]=[c.items[i],c.items[i-1]]}
  else if(t.id==='addIt'){c.items.push({n:'',t:30,k:'work'})}
@@ -501,11 +641,16 @@ const RETRO={
  end(){[784,988,1175,1568].forEach((f,i)=>tone(f,i===3?.7:.16,i*.17,'square',.35))},
  tap(){tone(1568,.07,0,'square',.25)}};
 /* recorded sound packs + recorded US coach voice (files in sounds/), played through Web Audio */
-const PACKS=[['ring','Ring'],['doux','Doux'],['retro','Rétro']],VOICES=[['camille','Camille 🇫🇷'],['mike','Mike 🇺🇸'],['rex','Rex 🇺🇸'],['jay','Jay 🇺🇸'],['bass','Bass 🇺🇸'],['kate','Kate 🇺🇸']];
+const PACKS=[['ring','packRing'],['doux','packDoux'],['retro','packRetro']],
+ VOICES=[['camille','Camille 🇫🇷','fr'],['mike','Mike 🇺🇸','en'],['rex','Rex 🇺🇸','en'],['jay','Jay 🇺🇸','en'],['bass','Bass 🇺🇸','en'],['kate','Kate 🇺🇸','en'],['dora','Dora 🇪🇸','es'],['nicola','Nicola 🇮🇹','it'],['thorsten','Thorsten 🇩🇪','de']];
+/* the coaches of the current language first */
+const coachList=()=>[...VOICES.filter(v=>v[2]===set.lang),...VOICES.filter(v=>v[2]!==set.lang)].map(v=>[v[0],v[1]]);
+const coachLang=()=>(VOICES.find(v=>v[0]===set.coach)||[])[2];
 const PK=['count','go','rest','half','end','tap'],VL=['three','two','one','go','letsgo','break','keepgoing','half','lastround','ready','blockrest','cool','oneminute','tensec','next','nextup','done','time','push'],ML=['greatjob','keepitup','yougotthis','stay','dontstop','almost','nicework','breathe','finish'];
 const buf={};let vSrcs=[];
 function stopVoices(){if(NA)nat('PulseAudio','stopAll',{voicesOnly:true});vSrcs.forEach(x=>{try{x.stop()}catch(e){}});vSrcs=[]}
 const coach=()=>VOICES.some(v=>v[0]===set.coach);
+if(!coach())set.coach=(VOICES.find(v=>v[2]===set.lang)||VOICES[1])[0];
 function getAC(){if(!ac){try{const C=window.AudioContext||window.webkitAudioContext;if(C){ac=new C();gS=ac.createGain();gV=ac.createGain();gS.connect(ac.destination);gV.connect(ac.destination);applyVol()}}catch(e){}}return ac}
 let gS=null,gV=null;
 /* slider 0..1 -> perceived loudness: 30 dB range, 0 = silent */
@@ -542,17 +687,12 @@ function play(n,g,isVoice){
  if(!b){// not decoded (yet): fall back to a plain <audio> element so the sound still plays
   try{const a=new Audio('sounds/'+n+'.wav');let routed=false;if(ac){try{ac.createMediaElementSource(a).connect(isVoice?gV:gS);routed=true}catch(e){}}if(!routed)a.volume=Math.min(1,curve(isVoice?set.vvol:set.vol)*g);if(isVoice)vSrcs.push({stop:()=>a.pause()});a.play().catch(()=>{});load(n);return true}catch(e){return false}}
  try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;v.gain.value=g;s.connect(v);v.connect(isVoice?gV:gS);if(isVoice){vSrcs.push(s);s.onended=()=>{vSrcs=vSrcs.filter(x=>x!==s)};vEnd=Math.max(vEnd,ac.currentTime+b.duration+.3)}s.start();return true}catch(e){return false}}
-function diag(){const d=document.getElementById('diag');if(!d)return;clearTimeout(diag.t);diag.t=setTimeout(diag,1000);const P=packFiles(set.pack),V=voiceFiles(set.coach),ok=l=>l.filter(n=>buf[n]).length,e=Object.values(aerr)[0];
- if(NA){d.textContent=`Audio : natif · mixage musique${set.silent?' · mode silencieux ignoré':''} · fichiers ${naLoaded}${e?' · '+e:''}`;return}
- d.textContent=`Audio${NATIVE?' web (lecteur natif absent)':''} : ${ac?ac.state:'pas encore activé'} · sons ${ok(P)}/${P.length} · voix ${ok(V)}/${V.length}${play.fb?' · secours '+play.fb:''}${e?' · erreur : '+e:''}`}
 function sfx(k,force){if(!set.beep&&!force)return;if(!play(set.pack+'-'+k,k==='count'||k==='tap'?.8:1))RETRO[k]()}
 const snd={count:()=>sfx('count'),go:()=>sfx('go'),rest:()=>sfx('rest'),half:()=>sfx('half'),end:()=>sfx('end'),tap:()=>sfx('tap')};
 /* coach voice line; returns false when the French voice is selected or the clip is not loaded */
 function cv(k,force){return !!((set.voice||force)&&coach()&&play(set.coach+'/'+k,1,true))}
-let frVoice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr[-_]CH/i.test(x.lang))||v.find(x=>/^fr[-_]FR/i.test(x.lang)&&/Thomas|Amélie|Audrey/i.test(x.name))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
-if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,force){if(NA||!(set.voice||force)||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=frVoice?frVoice.lang:'fr-FR';if(frVoice)u.voice=frVoice;u.rate=1.05;u.volume=curve(set.vvol);speechSynthesis.speak(u)}catch(e){}}
+/* web only: speaks the names of circuit exercises with the browser's voice, in the coach's language */
+function say(t,force){if(NA||!(set.voice||force)||!window.speechSynthesis)return;try{speechSynthesis.cancel();const l=coachLang()||set.lang,u=new SpeechSynthesisUtterance(t);u.lang=l;const v=speechSynthesis.getVoices().find(x=>x.lang.slice(0,2)===l);if(v)u.voice=v;u.rate=1.05;u.volume=curve(set.vvol);speechSynthesis.speak(u)}catch(e){}}
 const buzz=p=>{
  if(NATIVE){const a=[].concat(p);
   if(a.length>3)nat('Haptics','notification',{type:'SUCCESS'});
@@ -576,7 +716,7 @@ function bgSchedule(){
   // work: the sound file is a 3-2-1 countdown ending on the start signal, so it fires 3 s early
   const w=g.k==='work',snd=V?(w?(isLast(g)?'last':'cd'):'break'):w?'cd':'rest';
   out.push({id:1000+out.length,title:g.lbl,body:info(g).filter(Boolean).join(' · '),schedule:{at:new Date(Math.max(t+50,t+g.s-e-(w?3000:0)))},...(on?{sound:`n-${src}-${snd}.wav`}:{})})}
- if(R.total!==Infinity&&out.length<60)out.push({id:1000+out.length,title:'Terminé',body:'Bravo ! Séance terminée.',schedule:{at:new Date(t+R.total-e)},...(on?{sound:`n-${src}-${V?'done':'end'}.wav`}:{})});
+ if(R.total!==Infinity&&out.length<60)out.push({id:1000+out.length,title:tr('nDone'),body:tr('nDoneB'),schedule:{at:new Date(t+R.total-e)},...(on?{sound:`n-${src}-${V?'done':'end'}.wav`}:{})});
  if(!out.length)return;nIds=out.map(n=>({id:n.id}));nat('LocalNotifications','schedule',{notifications:out});
 }
 function bgCancel(){if(!NATIVE)return;if(nIds.length)nat('LocalNotifications','cancel',{notifications:nIds});nIds=[];nat('LocalNotifications','removeAllDeliveredNotifications')}
@@ -602,10 +742,10 @@ function loop(){cancelAnimationFrame(raf);const f=()=>{if(!R)return;tick();raf=r
 function segAt(e){const S=R.segs;for(let i=0;i<S.length;i++)if(e<S[i].e)return i;return S.length-1}
 function info(g){
  let a='',b='';
- if(g.cust){a=`Tour ${g.r}/${g.R}`;if(g.i)b=`Exercice ${g.i}/${g.I}`}
- else if(g.R){a=`Round ${g.r}/${g.R}`;if(g.C>1)b=`Bloc ${g.c}/${g.C}`}
- else if(g.C>1){a=`Bloc ${g.c}/${g.C} terminé`}
- else if(g.tap)a=g.up?'Le plus vite possible':'Max de rounds';else a=g.k==='prep'?'C’est parti dans…':g.lbl;
+ if(g.cust){a=tr('iTour',g);if(g.i)b=tr('iEx',g)}
+ else if(g.R){a=tr('iRound',g);if(g.C>1)b=tr('iBlock',g)}
+ else if(g.C>1){a=tr('iBlockDone',g)}
+ else if(g.tap)a=tr(g.up?'iFast':'iMax');else a=g.k==='prep'?tr('iPrep'):g.lbl;
  return [a,b];
 }
 function paintSeg(i){
@@ -613,24 +753,17 @@ function paintSeg(i){
  $('#run').dataset.k=g.k;
  $('#phase').textContent=g.lbl;
  const [a,b]=info(g);$('#r1').textContent=a;$('#r2').textContent=b;
- $('#next').innerHTML=n?`<span>Ensuite</span><span><b>${esc(n.lbl)}</b> · ${fmtS(n.d)}</span>`:`<span>Dernier intervalle</span><span><b>Fin</b></span>`;
+ $('#next').innerHTML=n?`<span>${tr('then')}</span><span><b>${esc(n.lbl)}</b> · ${fmtS(n.d)}</span>`:`<span>${tr('lastInt')}</span><span><b>${tr('end')}</b></span>`;
 }
 const isLast=g=>g.k==='work'&&g.R>1&&g.r===g.R&&(!g.C||g.c===g.C)&&!g.cust;
 function cue(g,i){
  const run=document.getElementById('run');run.classList.remove('flash');void run.offsetWidth;run.classList.add('flash');
  buzz(g.k==='work'?[200]:[80,60,80]);
- if(coach()){
-  if(g.k==='work'){snd.go();if(g.cust){cv('nextup');setTimeout(()=>say(g.lbl),650)}else cv(isLast(g)?'lastround':R.m==='emom'&&g.r>1?'next':'go')}
-  else if(g.k==='rest'){snd.rest();if(g.cust&&g.lbl!=='Repos')say(g.lbl);else cv('break')}
-  else if(g.k==='crest'){snd.rest();cv('blockrest')}
-  else if(g.k==='cool'){snd.rest();cv('cool')}
-  else if(g.k==='prep')cv('ready');
-  return}
- if(g.k==='work'){snd.go();const lastR=isLast(g);say(g.cust?g.lbl:lastR?'Dernier round !':g.tap?'Go !':(R.m==='emom'&&g.r>1?(g.d===60?`Minute ${g.r}`:`Round ${g.r}`):'Go !'))}
- else if(g.k==='rest'){snd.rest();say(g.cust&&g.lbl!=='Repos'?g.lbl:'Repos')}
- else if(g.k==='crest'){snd.rest();say(g.cust?'Pause, tour suivant':'Pause. Bloc suivant')}
- else if(g.k==='cool'){snd.rest();say('Retour au calme')}
- else if(g.k==='prep'){say('Prépare-toi')}
+ if(g.k==='work'){snd.go();if(g.cust){cv('nextup');setTimeout(()=>say(g.lbl),650)}else cv(isLast(g)?'lastround':R.m==='emom'&&g.r>1?'next':'go')}
+ else if(g.k==='rest'){snd.rest();if(g.cust&&!isRestName(g.lbl))say(g.lbl);else cv('break')}
+ else if(g.k==='crest'){snd.rest();cv('blockrest')}
+ else if(g.k==='cool'){snd.rest();cv('cool')}
+ else if(g.k==='prep')cv('ready');
 }
 function tick(){
  if(!R||R.fin)return;
@@ -642,9 +775,9 @@ function tick(){
  if(s!==R.lastS){
   if(R.on&&fresh&&R.lastS!==null){
    if(!g.up&&s<=3&&s>=1&&g.d>=5&&!cv(['','one','two','three'][s]))snd.count();
-   if(set.half&&g.k==='work'&&g.d>=20&&g.d!==Infinity&&s===(g.up?Math.ceil(g.d/2):Math.floor(g.d/2))){snd.half();if(!cv('half'))say('Mi-parcours')}
+   if(set.half&&g.k==='work'&&g.d>=20&&g.d!==Infinity&&s===(g.up?Math.ceil(g.d/2):Math.floor(g.d/2))){snd.half();cv('half')}
    if(g.k==='work'&&g.d>=30&&!g.up&&s===10)cv('tensec');
-   if(g.d>=180&&!g.up&&s===60&&!cv('oneminute'))say('Plus qu’une minute');
+   if(g.d>=180&&!g.up&&s===60)cv('oneminute');
    if(g.k==='work'&&g.d>=120&&!g.up&&s%60===0&&s>60&&s<g.d)cv(s%120?'keepgoing':'push');
    if(g.k==='work'&&g.up&&g.d!==Infinity&&s>0&&s%60===0&&g.d-s>60)cv(s%120?'keepgoing':'push');
    if(g.k==='work'&&!g.up&&g.d>=15){const h=Math.floor(g.d/2);
@@ -653,13 +786,13 @@ function tick(){
    if(g.k==='work'&&g.up&&s>0&&s%30===0&&s%60!==0)mv(['greatjob','keepitup','yougotthis','stay','dontstop']);
    if(g.k==='rest'&&!g.up&&g.d>=8&&s===g.d-2)mv(['nicework','breathe']);
    if(g.up&&g.d===Infinity&&s>0&&s%60===0){snd.half();cv(s%120?'keepgoing':'push')}
-   if(g.up&&g.d!==Infinity&&g.d-s===60&&!cv('oneminute'))say('Plus qu’une minute');
+   if(g.up&&g.d!==Infinity&&g.d-s===60)cv('oneminute');
   }
   R.lastS=s;
   const txt=(g.d<60&&!g.up)?String(s):fmt(s);
   $('#digT').textContent=txt;$('#dig').dataset.len=txt.length;
   $('#dig').classList.toggle('last',!g.up&&s<=3&&R.on);
-  $('#digS').textContent=R.total===Infinity?'':`Reste ${fmt(Math.ceil((R.total-e)/1000))}`;
+  $('#digS').textContent=R.total===Infinity?'':tr('left',{t:fmt(Math.ceil((R.total-e)/1000))});
  }
  $('#prog').style.strokeDashoffset=(1000*(g.d===Infinity?(inS%60000)/60000:Math.min(1,inS/dms))).toFixed(1);
  $('#bar').style.width=(R.total===Infinity?100:100*e/R.total).toFixed(2)+'%';
@@ -674,30 +807,30 @@ $('#nextBtn').onclick=()=>{if(!R)return;const i=segAt(el());if(i>=R.segs.length-
 /* speaker panel during a workout: separate voice / sound volume and mute */
 function mixPaint(){const off=!set.beep&&!set.voice;$('#mBtn').innerHTML=off?ico.off:ico.on;$('#mBtn').classList.toggle('dim',off);
  document.querySelectorAll('#mix [data-mx]').forEach(b=>{const on=!!set[b.dataset.mx];b.innerHTML=on?ico.on:ico.off;b.setAttribute('aria-pressed',on);b.closest('.mrow').classList.toggle('off',!on)});
- $('#mxV').value=set.vvol;$('#mxS').value=set.vol}
-$('#mBtn').onclick=e=>{e.stopPropagation();if(!R)return;unlockAudio();mixPaint();$('#mix').classList.toggle('hide')};
+ $('#mxV').value=set.vvol;$('#mxS').value=set.vol;$('#mxMRow').classList.toggle('hide',!NA)}
+$('#mBtn').onclick=e=>{e.stopPropagation();if(!R)return;unlockAudio();mixPaint();$('#mix').classList.toggle('hide');if(NA&&!$('#mix').classList.contains('hide'))musicSlider($('#mxM'))};
 $('#mix').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-mx]');if(!b)return;const k=b.dataset.mx;set[k]=!set[k];LS.set('set',set);
- if(!set.voice){try{speechSynthesis.cancel()}catch(e){}stopVoices();}mixPaint();if(set[k])k==='voice'?(coach()?cv('go',true):say('Go !',true)):sfx('count',true)};
-$('#mxV').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};$('#mxV').onchange=()=>{if(!set.voice){set.voice=true;LS.set('set',set);mixPaint()}coach()?cv('go',true):say('Go !',true)};
+ if(!set.voice){try{speechSynthesis.cancel()}catch(e){}stopVoices();}mixPaint();if(set[k])k==='voice'?cv('go',true):sfx('count',true)};
+$('#mxV').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};$('#mxV').onchange=()=>{if(!set.voice){set.voice=true;LS.set('set',set);mixPaint()}cv('go',true)};
 $('#mxS').oninput=e=>{set.vol=+e.target.value;LS.set('set',set);applyVol()};$('#mxS').onchange=()=>{if(!set.beep){set.beep=true;LS.set('set',set);mixPaint()}sfx('count',true)};
 // while the panel is open, a tap elsewhere only closes it (it must not pause or skip)
 $('#run').addEventListener('click',e=>{const m=$('#mix');if(m.classList.contains('hide')||e.target.closest('#mix')||e.target.closest('#mBtn'))return;e.stopPropagation();e.preventDefault();m.classList.add('hide')},true);
 $('#tapBtn').onclick=()=>{if(!R)return;const e=el(),g=R.segs[segAt(e)];if(g.k!=='work'||!g.tap)return;R.taps.push(e-g.s);$('#tapN').textContent=R.taps.length;buzz(40);snd.tap()};
 $('#finBtn').onclick=()=>{if(R&&R.segs[segAt(el())].tap)finish(true)};
-$('#xBtn').onclick=()=>{if(!R)return;const was=R.on;if(was)pp();dialog('<h3>Arrêter la séance ?</h3><p>Ta progression sera perdue.</p>','Arrêter',()=>stop(),'Continuer',()=>{if(was&&R&&!R.on)pp()})};
+$('#xBtn').onclick=()=>{if(!R)return;const was=R.on;if(was)pp();dialog(`<h3>${tr('stopQ')}</h3><p>${tr('stopBody')}</p>`,tr('stopBtn'),()=>stop(),tr('cont'),()=>{if(was&&R&&!R.on)pp()})};
 function stop(){R=null;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide')}
 function finish(manual){
  const e=Math.min(el(),R.total),wk=R.segs.find(s=>s.tap);R.fin=true;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);
- snd.end();if(!cv('done'))say(manual?'Bravo !':'Terminé. Bravo !');buzz([200,100,200,100,400]);
+ snd.end();cv('done');buzz([200,100,200,100,400]);
  const workT=R.segs.filter(s=>s.k==='work').reduce((a,s)=>a+Math.max(0,Math.min(e,s.e)-s.s),0)/1000;
  let big,lab;
- if(wk&&wk.up){big=fmt(Math.floor((e-wk.s)/1000));lab=manual?'Ton temps':'Time cap atteint'}
- else if(wk){big=String(R.taps.length);lab=R.taps.length>1?'rounds':'round'}
- else{big=fmt(Math.round(e/1000));lab='Durée totale'}
- const st=[[fmt(Math.round(e/1000)),'Durée totale'],[fmt(Math.round(workT)),'Temps de travail']];
- const rounds=R.segs.filter(s=>s.k==='work'&&s.e<=e+1).length;if(!wk)st.push([String(rounds),R.m==='custom'?'exercices':'rounds']);else if(wk.up)st.push([String(R.taps.length),'rounds notés']);
- let sp='';if(R.taps.length){let p=0;sp=`<div class="splits">${R.taps.map((t,i)=>{const d=t-p;p=t;return `<div><span>Round ${i+1}</span><span><span class="num">${fmt(Math.floor(t/1000))}</span> <span style="color:var(--mut)">(${fmt(Math.round(d/1000))})</span></span></div>`}).join('')}</div>`}
- $('#doneIn').innerHTML=`<h1>Terminé</h1><div class="t num">${big}</div><div class="l">${lab}</div><div class="stats">${st.map(([b,s])=>`<div><b class="num">${b}</b><span>${s}</span></div>`).join('')}</div>${sp}<div class="btns"><button class="go" id="again">RECOMMENCER</button><button class="btn2" id="back">Retour</button></div>`;
+ if(wk&&wk.up){big=fmt(Math.floor((e-wk.s)/1000));lab=tr(manual?'yourTime':'capHit')}
+ else if(wk){big=String(R.taps.length);lab=tr(R.taps.length>1?'roundN':'round1')}
+ else{big=fmt(Math.round(e/1000));lab=tr('totalT')}
+ const st=[[fmt(Math.round(e/1000)),tr('totalT')],[fmt(Math.round(workT)),tr('workT')]];
+ const rounds=R.segs.filter(s=>s.k==='work'&&s.e<=e+1).length;if(!wk)st.push([String(rounds),tr(R.m==='custom'?'exN':'roundsN')]);else if(wk.up)st.push([String(R.taps.length),tr('roundsLog')]);
+ let sp='';if(R.taps.length){let p=0;sp=`<div class="splits">${R.taps.map((t,i)=>{const d=t-p;p=t;return `<div><span>${tr('split',{i:i+1})}</span><span><span class="num">${fmt(Math.floor(t/1000))}</span> <span style="color:var(--mut)">(${fmt(Math.round(d/1000))})</span></span></div>`}).join('')}</div>`}
+ $('#doneIn').innerHTML=`<h1>${tr('doneH')}</h1><div class="t num">${big}</div><div class="l">${lab}</div><div class="stats">${st.map(([b,s])=>`<div><b class="num">${b}</b><span>${s}</span></div>`).join('')}</div>${sp}<div class="btns"><button class="go" id="again">${tr('again')}</button><button class="btn2" id="back">${tr('back')}</button></div>`;
  $('#run').classList.add('hide');$('#done').classList.remove('hide');sleepOk();
  $('#again').onclick=()=>start();$('#back').onclick=stop;
 }

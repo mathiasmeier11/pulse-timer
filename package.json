@@ -2,7 +2,7 @@
   "name": "pulse-timer",
   "version": "1.0.0",
   "private": true,
-  "description": "Pulse – Tabata & interval timer (PWA + iOS app via Capacitor)",
+  "description": "Pulse Timer – Tabata & interval timer (PWA + iOS app via Capacitor)",
   "scripts": {
     "build": "node scripts/build-web.mjs",
     "ios": "npm run build && npx cap sync ios && npx cap open ios"

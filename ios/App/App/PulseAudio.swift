@@ -27,7 +27,9 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopAll", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "keepAlive", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "duck", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "duck", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "schedule", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "unschedule", returnType: CAPPluginReturnPromise)
     ]
 
     /// When the audio output is idle, iOS (and even more Bluetooth headphones) needs a moment to wake it up:
@@ -41,6 +43,8 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     private var players: [String: AVAudioPlayer] = [:]
     private var silent = false
     private var duckOn = false
+    private var backgroundOn = false
+    private var planned: [DispatchWorkItem] = []
     private var configured = false
     private var sessionActive = false
 
@@ -63,6 +67,14 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func duck(_ call: CAPPluginCall) {
         let hold = max(0.5, min(30, call.getDouble("hold") ?? 2))
         DispatchQueue.main.async {
+            self.duckNow(hold: hold)
+            call.resolve()
+        }
+    }
+
+    private func duckNow(hold: TimeInterval) {
+        guard duckOn else { return }
+        do {
             if !self.ducked {
                 self.ducked = true
                 self.applyCategory()
@@ -71,14 +83,60 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
                     CAPLog.print("PulseAudio: duck failed: \(error)")
                 }
                 self.sessionActive = true
-                if self.keepWanted { self.startKeep() }
+                if self.keepWanted || !self.planned.isEmpty { self.startKeep() }
             }
             self.duckRelease?.cancel()
             let release = DispatchWorkItem { [weak self] in self?.unduck() }
             self.duckRelease = release
             DispatchQueue.main.asyncAfter(deadline: .now() + hold, execute: release)
+        }
+    }
+
+    /// schedule({ items: [{ at: ms, id, volume }], end: ms }): the app goes to the background during a workout.
+    /// WKWebView can't keep time there, so the cues of the rest of the workout are played from here; the inaudible
+    /// keep-alive loop (UIBackgroundModes audio) keeps the app running until the end, then lets it be suspended.
+    @objc func schedule(_ call: CAPPluginCall) {
+        let items = call.getArray("items", JSObject.self) ?? []
+        let end = (call.getDouble("end") ?? 0) / 1000
+        DispatchQueue.main.async {
+            self.cancelPlan()
+            self.keepWanted = false   // the web view turns it back on when the app returns to the foreground
+            self.ensureSession()
+            self.startKeep()
+            for item in items {
+                guard let id = item["id"] as? String, let at = (item["at"] as? NSNumber)?.doubleValue else { continue }
+                let volume = Float((item["volume"] as? NSNumber)?.doubleValue ?? 1)
+                let t = max(0, at / 1000)
+                if self.duckOn {
+                    let d = DispatchWorkItem { [weak self] in self?.duckNow(hold: 2.4) }
+                    self.planned.append(d)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + max(0, t - 0.45), execute: d)
+                }
+                let w = DispatchWorkItem { [weak self] in _ = self?.playNow(id: id, volume: volume) }
+                self.planned.append(w)
+                DispatchQueue.main.asyncAfter(deadline: .now() + t, execute: w)
+            }
+            let stop = DispatchWorkItem { [weak self] in
+                guard let self = self else { return }
+                self.planned.removeAll()
+                if !self.keepWanted { self.keepPlayer?.stop() }
+            }
+            self.planned.append(stop)
+            DispatchQueue.main.asyncAfter(deadline: .now() + end + 4, execute: stop)
+            call.resolve(["count": items.count])
+        }
+    }
+
+    @objc func unschedule(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.cancelPlan()
             call.resolve()
         }
+    }
+
+    private func cancelPlan() {
+        planned.forEach { $0.cancel() }
+        planned.removeAll()
     }
 
     private func unduck() {
@@ -99,17 +157,19 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         sessionActive = false
         activate()
-        if keepWanted { startKeep() }
+        if keepWanted || !planned.isEmpty { startKeep() }
     }
 
     /// configure({ silent: Bool, duck: Bool })
     @objc func configure(_ call: CAPPluginCall) {
         let silent = call.getBool("silent") ?? false
         let duck = call.getBool("duck") ?? false
+        let background = call.getBool("background") ?? false
         DispatchQueue.main.async {
-            if !self.configured || silent != self.silent || duck != self.duckOn {
+            if !self.configured || silent != self.silent || duck != self.duckOn || background != self.backgroundOn {
                 self.silent = silent
                 self.duckOn = duck
+                self.backgroundOn = background
                 self.applyCategory()
                 self.configured = true
             }
@@ -136,10 +196,17 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         let volume = Float(max(0, min(1, call.getDouble("volume") ?? 1)))
         DispatchQueue.main.async {
-            guard let player = self.player(for: id) else {
+            guard let duration = self.playNow(id: id, volume: volume) else {
                 call.reject("Unknown sound \(id)")
                 return
             }
+            call.resolve(["duration": duration])
+        }
+    }
+
+    private func playNow(id: String, volume: Float) -> TimeInterval? {
+        do {
+            guard let player = self.player(for: id) else { return nil }
             self.ensureSession()
             let warm = self.keepPlayer?.isPlaying == true
                 || self.players.values.contains(where: { $0.isPlaying })
@@ -157,7 +224,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
             } else {
                 player.play()
             }
-            call.resolve(["duration": player.duration + delay])
+            return player.duration + delay
         }
     }
 
@@ -229,7 +296,8 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     private func applyCategory() {
         let session = AVAudioSession.sharedInstance()
         do {
-            if duckOn {
+            if duckOn || backgroundOn {
+                // .playback is also what lets the cues go on in the background
                 try session.setCategory(.playback, mode: .default, options: ducked ? [.mixWithOthers, .duckOthers] : [.mixWithOthers])
             } else if silent {
                 // plays even with the Silent switch on

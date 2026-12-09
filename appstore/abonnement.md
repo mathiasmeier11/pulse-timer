@@ -1,8 +1,34 @@
-# Abonnement Pulse Timer : ce que tu dois faire dans App Store Connect
+# Abonnement Pulse Timer : la marche à suivre dans App Store Connect
 
-Modèle : un abonnement annuel à renouvellement automatique (CHF 2.00 par an) avec un **mois d'essai gratuit** (offre de lancement Apple).
-L'app est déjà prête : écran d'abonnement, section « Abonnement » dans les Réglages, restauration des achats, rappel 2 jours avant la fin de l'essai.
-Tant que le produit n'existe pas dans App Store Connect, l'app reste entièrement gratuite : rien n'est bloqué.
+**État de l'app : tout est prêt côté code.**
+- L'écran d'abonnement (`screens/fr-06-abonnement.png`) affiche le prix, l'essai, le renouvellement automatique, Restaurer les achats, les Conditions et la Confidentialité.
+- La section Réglages › Abonnement et le rappel 2 jours avant la fin de l'essai sont faits.
+- L'achat a été testé avec le fichier `Pulse.storekit`, qui simule l'achat sans argent réel.
+- Il ne reste que la partie Apple ci-dessous, à faire dans l'ordre.
+
+## 0. Ordre rapide, avec les liens
+1. Contrat, banque, impôts : https://appstoreconnect.apple.com/business
+2. Small Business Program : https://developer.apple.com/app-store/small-business-program/
+3. Fiche de l'app, si elle n'existe pas encore : https://appstoreconnect.apple.com/apps › **+** › Nouvelle app.
+   - Plateforme iOS, nom « Pulse Timer », langue principale Anglais.
+   - Identifiant de lot `ch.mathiasmeier.pulse`, SKU `pulse-timer`.
+4. Abonnement et essai : dans l'app › Monétisation › Abonnements (sections 3 et 4 ci-dessous). Aide Apple :
+   - https://developer.apple.com/help/app-store-connect/manage-subscriptions/offer-auto-renewable-subscriptions
+   - https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions
+5. Compte de test : https://appstoreconnect.apple.com/access/users/sandbox
+6. Envoyer le build depuis Xcode : Product › Archive › Distribute App › App Store Connect.
+7. Remplir la version 1.0.0 (textes dans `metadata.md`, captures dans `screens/`), lier l'abonnement, puis Soumettre pour vérification.
+
+## Captures d'écran (dossier `appstore/screens/`, 1320 × 2868 = iPhone 6,9 po)
+Apple n'exige que la taille 6,9 po ; il réduit lui-même pour les autres iPhone. Specs : https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications
+- **Fiche App Store**, de 3 à 10 captures par langue. Ordre conseillé :
+  1. `01-accueil`
+  2. `02-effort`
+  3. `03-repos`
+  4. `04-reglages`
+  5. `05-themes`
+- Les fichiers `fr-*` vont dans la fiche française, les `en-*` dans l'anglaise. Pour l'espagnol, l'italien et l'allemand, Apple reprend celles de la langue principale si tu n'en mets pas.
+- **Vérification de l'abonnement** : une seule capture, `fr-06-abonnement.png` ou `en-06-abonnement.png`.
 
 ## 1. Contrats, banque et impôts (une seule fois)
 App Store Connect › **Business** (ou « Accords, taxes et informations bancaires ») :

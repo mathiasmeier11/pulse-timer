@@ -519,7 +519,7 @@ function applyVol(){if(!gS)return;const t=ac.currentTime;gS.gain.setTargetAtTime
 const ld={};
 const raw={},aerr={};
 /* step 1 (any time): download the bytes; step 2 (only once the AudioContext exists, i.e. after a tap): decode */
-function bytes(n){if(!raw[n])raw[n]=fetch('sounds/'+n+'.wav').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).catch(e=>{delete raw[n];throw e});return raw[n]}
+function bytes(n){if(!raw[n])raw[n]=fetch('sounds/'+n+'.wav').then(r=>{if(!r.ok&&r.status!==0)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).catch(e=>{delete raw[n];throw e});return raw[n]}
 function decode(a){return new Promise((ok,ko)=>{let done=false;const fin=(f,v)=>{if(!done){done=true;clearTimeout(t);f(v)}},t=setTimeout(()=>fin(ko,new Error('décodage trop long')),5000);
  try{const r=ac.decodeAudioData(a,b=>fin(ok,b),e=>fin(ko,e||new Error('décodage')));if(r&&r.then)r.then(b=>fin(ok,b),()=>{})}catch(e){fin(ko,e)}})}
 function load(n){if(NA)return Promise.resolve(true);if(buf[n])return Promise.resolve(buf[n]);if(!ac)return bytes(n).then(()=>null,e=>{aerr[n]=e.message;return null});

@@ -1,12 +1,12 @@
 import UIKit
 import AVFoundation
 import Capacitor
-import MediaPlayer
 
 /// Bridge view controller (set in Main.storyboard) that registers the app's own native plugin.
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(PulseAudioPlugin())
+        bridge?.registerPluginInstance(PulseStorePlugin())
     }
 }
 
@@ -27,7 +27,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopAll", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "keepAlive", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "systemVolume", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "duck", returnType: CAPPluginReturnPromise)
     ]
 
     /// When the audio output is idle, iOS (and even more Bluetooth headphones) needs a moment to wake it up:
@@ -40,6 +40,7 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
 
     private var players: [String: AVAudioPlayer] = [:]
     private var silent = false
+    private var duckOn = false
     private var configured = false
     private var sessionActive = false
 
@@ -54,47 +55,61 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
 
     // MARK: - JS API
 
-    /// systemVolume({ value?: 0...1 }) -> { value }
-    /// iOS gives no app access to the volume of another app (Spotify, YouTube Music...): the music slider sets the
-    /// iPhone's overall output volume, through the slider of an MPVolumeView (the only public way). The view is only
-    /// attached while a change is applied, so the system volume indicator keeps working for the hardware buttons.
-    private var volumeView: MPVolumeView?
-    private var volumeDetach: DispatchWorkItem?
-    @objc func systemVolume(_ call: CAPPluginCall) {
-        let value = call.getDouble("value")
+    /// duck({ hold: seconds }): lowers the other apps' audio (Spotify, YouTube Music...) a little before a group of
+    /// cues and brings it back after them. Called ~0.45 s ahead so iOS's own fade is done when the voice starts;
+    /// repeated calls only extend the hold, so "3, 2, 1, go" is one smooth dip instead of four. Never pauses the music.
+    private var ducked = false
+    private var duckRelease: DispatchWorkItem?
+    @objc func duck(_ call: CAPPluginCall) {
+        let hold = max(0.5, min(30, call.getDouble("hold") ?? 2))
         DispatchQueue.main.async {
-            guard let value = value else {
-                call.resolve(["value": AVAudioSession.sharedInstance().outputVolume])
-                return
-            }
-            let target = Float(max(0, min(1, value)))
-            let view = self.volumeView ?? MPVolumeView(frame: CGRect(x: -2000, y: -2000, width: 10, height: 10))
-            self.volumeView = view
-            if view.superview == nil, let host = self.bridge?.viewController?.view {
-                view.alpha = 0.01
-                host.addSubview(view)
-            }
-            self.volumeDetach?.cancel()
-            // the slider appears a moment after the view is attached
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                if let slider = view.subviews.compactMap({ $0 as? UISlider }).first {
-                    slider.setValue(target, animated: false)
-                    slider.sendActions(for: .valueChanged)
+            if !self.ducked {
+                self.ducked = true
+                self.applyCategory()
+                // (re)activating with .duckOthers is what starts the duck
+                do { try AVAudioSession.sharedInstance().setActive(true) } catch {
+                    CAPLog.print("PulseAudio: duck failed: \(error)")
                 }
-                call.resolve(["value": target])
+                self.sessionActive = true
+                if self.keepWanted { self.startKeep() }
             }
-            let detach = DispatchWorkItem { [weak view] in view?.removeFromSuperview() }
-            self.volumeDetach = detach
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: detach)
+            self.duckRelease?.cancel()
+            let release = DispatchWorkItem { [weak self] in self?.unduck() }
+            self.duckRelease = release
+            DispatchQueue.main.asyncAfter(deadline: .now() + hold, execute: release)
+            call.resolve()
         }
     }
 
-    /// configure({ silent: Bool })
+    private func unduck() {
+        guard ducked else { return }
+        // a cue still playing: wait for it rather than cutting it
+        if players.values.contains(where: { $0.isPlaying }) {
+            let again = DispatchWorkItem { [weak self] in self?.unduck() }
+            duckRelease = again
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: again)
+            return
+        }
+        ducked = false
+        applyCategory()
+        // iOS only lifts the duck when the session is deactivated: other apps then fade back in
+        keepPlayer?.stop()
+        do { try AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation]) } catch {
+            CAPLog.print("PulseAudio: unduck failed: \(error)")
+        }
+        sessionActive = false
+        activate()
+        if keepWanted { startKeep() }
+    }
+
+    /// configure({ silent: Bool, duck: Bool })
     @objc func configure(_ call: CAPPluginCall) {
         let silent = call.getBool("silent") ?? false
+        let duck = call.getBool("duck") ?? false
         DispatchQueue.main.async {
-            if !self.configured || silent != self.silent {
+            if !self.configured || silent != self.silent || duck != self.duckOn {
                 self.silent = silent
+                self.duckOn = duck
                 self.applyCategory()
                 self.configured = true
             }
@@ -208,11 +223,15 @@ public class PulseAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         activate()
     }
 
-    /// Both categories mix with other apps: the music is never paused nor lowered.
+    /// Every category mixes with other apps: the music is never paused. With the duck option the session stays in
+    /// .playback (switching category on the fly re-routes the output and swallows sounds), so cues also play
+    /// with the Silent switch on; .duckOthers is only added while cues play.
     private func applyCategory() {
         let session = AVAudioSession.sharedInstance()
         do {
-            if silent {
+            if duckOn {
+                try session.setCategory(.playback, mode: .default, options: ducked ? [.mixWithOthers, .duckOthers] : [.mixWithOthers])
+            } else if silent {
                 // plays even with the Silent switch on
                 try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             } else {

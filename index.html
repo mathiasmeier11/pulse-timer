@@ -211,6 +211,12 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 .dbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dbtn button{height:54px;border-radius:14px;background:var(--s2);font-weight:600}
 .dbtn button.p{background:var(--red);color:#fff}
+.subb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}.btn2.p{background:var(--red);border-color:var(--red);color:#fff}
+.pw{text-align:center;padding-top:22px}.pwlogo svg{width:56px;height:56px}.pw h3{margin:10px 0 8px;font-size:30px;line-height:1.05}
+.pw .pwp{font-size:18px!important;font-weight:700;color:var(--ink)!important;margin:0 0 18px!important}.pwl{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:grid;gap:10px}.pwl li{display:flex;gap:10px;align-items:flex-start;font-size:15px}.pwl svg{width:20px;height:20px;flex:none;color:var(--rest);margin-top:1px}
+.pwt{list-style:none;margin:0 0 18px;padding:14px 16px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;display:grid;gap:10px}.pwt li{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}.pwt b{color:var(--red)}
+.pw .go{height:58px;font-size:22px}.pwf{font-size:12px!important;line-height:1.4;margin:12px 0 6px!important}.pwk{font-size:13px!important;margin:6px 0 12px!important}.pwk a,.pwk button{color:var(--ink);text-decoration:underline;font-size:13px}
+.pwl8{width:100%}.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 100px);transform:translateX(-50%);z-index:90;background:#2a2a31;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -243,7 +249,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
     <div class="mix hide" id="mix" role="dialog" data-i18a="volume">
       <div class="mrow"><button class="mt" data-mx="voice" data-i18a="voice"></button><span data-i18n="voice"></span><input type="range" min="0" max="1" step="0.05" id="mxV" data-i18a="voiceVol"></div>
       <div class="mrow"><button class="mt" data-mx="beep" data-i18a="sounds"></button><span data-i18n="sounds"></span><input type="range" min="0" max="1" step="0.05" id="mxS" data-i18a="soundVol"></div>
-      <div class="mrow hide" id="mxMRow"><span class="mt mu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span data-i18n="music"></span><input type="range" min="0" max="1" step="0.02" id="mxM" data-i18a="musicVol"></div>
     </div>
     <div class="phase" id="phase"></div>
     <div class="ringw"><div class="ring">
@@ -278,13 +283,14 @@ const pad=n=>String(n).padStart(2,'0');
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`}
 function fmtS(s){if(s===Infinity)return '∞';if(s<60)return s+' s';if(s%60===0&&s<3600)return s/60+' min';return fmt(s)}
 
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'',moti:true,vol:.9,vvol:1,lang:'en'},LS.get('set',{}));
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'',moti:true,vol:.9,vvol:1,lang:'en',duck:true},LS.get('set',{}));
 /* 1.0.0: the iPhone speech voice is replaced by the recorded French coach */
-if(set.coach==='fr')set.coach='camille';delete set.duck;
+if(set.coach==='fr')set.coach='camille';
 /* ---------- languages ---------- */
 const LANGS=[['en','English'],['fr','Français'],['es','Español'],['it','Italiano'],['de','Deutsch']];
 const TX={
-en:{settings:"Settings",presets:"Presets",savePlus:"+ Save",session:"Workout settings",install:"To install it: in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen, like a real app.",start:"START",stop:"Stop",volume:"Volume",voice:"Voice",sounds:"Sounds",music:"Music",voiceVol:"Voice volume",soundVol:"Sound volume",musicVol:"Music volume",plusRound:"+1 ROUND",finBtn:"DONE",prev:"Previous",pause:"Pause",next:"Next",
+en:{duckT:"Lower the music during cues",duckS:"Spotify or YouTube Music fades down gently just before each cue and comes back right after. Cues also play in silent mode.",pwIn1M:"In 1 month",pw2Before:"2 days before",subT:"Subscription",pwTitle:"Try Pulse Timer free for 1 month",pwTitleNo:"Keep training with Pulse Timer",pwB1:"All modes: Tabata, EMOM, AMRAP, For Time, circuits",pwB2:"Voice coach in 5 languages, your music keeps playing",pwB3:"No ads, no account, no tracking",pwToday:"Today",pwTodayS:"Full access, free",pwDay:"Day {d}",pwRemindS:"A reminder before your trial ends",pwThenS:"{p} per year, cancel anytime",pwBtnTrial:"Start my free month",pwBtnSub:"Subscribe – {p} per year",pwFine:"1 month free, then {p} per year. Renews automatically unless cancelled at least 24 hours before the end of the current period, in Settings › Apple Account › Subscriptions.",pwFineNo:"{p} per year. Renews automatically unless cancelled at least 24 hours before the end of the current period, in Settings › Apple Account › Subscriptions.",restore:"Restore purchases",terms:"Terms of Use",privacy:"Privacy Policy",later:"Not now",stTrial:"Free trial: {n} days left",stTrialThen:"Then {p} per year from {date}",stEnds:"Ends on {date}, will not renew",stActive:"Active",stRenews:"Renews on {date} for {p}",stNone:"No active subscription",stNoneS:"{p} per year",stNoneTrial:"1 month free, then {p} per year",manage:"Manage subscription",subscribe:"See the offer",pwErr:"The App Store is not reachable. Try again later.",pwPending:"Purchase pending approval.",restoreNone:"No subscription found for this Apple Account.",nTrialT:"Your free month ends in 2 days",nTrialB:"Then {p} per year. You can cancel in Settings › Apple Account › Subscriptions.",
+ settings:"Settings",presets:"Presets",savePlus:"+ Save",session:"Workout settings",install:"To install it: in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen, like a real app.",start:"START",stop:"Stop",volume:"Volume",voice:"Voice",sounds:"Sounds",voiceVol:"Voice volume",soundVol:"Sound volume",plusRound:"+1 ROUND",finBtn:"DONE",prev:"Previous",pause:"Pause",next:"Next",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuit",
  fWork:"Work",fRest:"Rest",fRounds:"Rounds",fCycles:"Cycles",fCycleRest:"Rest between cycles",fPrep:"Get ready",fCool:"Cool-down",fEvery:"Every",fDur:"Duration",fCap:"Time cap (0 = none)",fSets:"Circuit rounds",fSetRest:"Rest between rounds",
  hTabata:"Tabata and intervals: alternate work and rest. The original format is 20 s / 10 s × 8 rounds (4 min). Add cycles to chain several blocks.",
@@ -297,7 +303,7 @@ en:{settings:"Settings",presets:"Presets",savePlus:"+ Save",session:"Workout set
  exercises:"Exercises",exName:"Exercise name",addEx:"+ Add an exercise",kWork:"GO",kRest:"REST",type:"Type",name:"Name",up:"Move up",del:"Delete",less:"Less",more:"More",
  minutes:"Minutes",seconds:"Seconds",number:"Number",ok:"OK",cancel:"Cancel",durationDef:"Duration",
  delQ:"Delete “{n}”?",delBody:"This preset will be removed from this device.",saveTitle:"Save preset",saveBody:"Saves the current {m} settings.",saveName:"Name",savePh:"E.g. Thursday legs",myPreset:"My preset",save:"Save",
- language:"Language",sndT:"Sounds",sndS:"3-2-1 countdown and start signal",coachT:"Voice coach",coachS:"Spoken countdown, start, rest, halfway… Pick a voice: voices for other languages are listed too.",motiT:"Motivation lines",motiS:"Encouragement during the effort, in the coach’s voice.",halfT:"Halfway cue",halfS:"Sound and spoken cue at halfway, for intervals of 20 s or more",silentT:"Play in silent mode",silentN:"Ignores the iPhone’s silent mode. Your music keeps playing.",silentW:"Ignores the iPhone’s silent mode. May pause your music.",notifT:"Lock screen alerts",notifS:"Sound and notification at each phase change while the app is in the background",sndVolT:"Sound volume",voiceVolT:"Voice volume",musicVolT:"Music volume",musicVolS:"iOS does not let an app change Spotify or YouTube Music on their own: this is the iPhone’s overall volume. Voice and sounds are set on top of it.",
+ language:"Language",sndT:"Sounds",sndS:"3-2-1 countdown and start signal",coachT:"Voice coach",coachS:"Spoken countdown, start, rest, halfway… Pick a voice: voices for other languages are listed too.",motiT:"Motivation lines",motiS:"Encouragement during the effort, in the coach’s voice.",halfT:"Halfway cue",halfS:"Sound and spoken cue at halfway, for intervals of 20 s or more",silentT:"Play in silent mode",silentN:"Ignores the iPhone’s silent mode. Your music keeps playing.",silentW:"Ignores the iPhone’s silent mode. May pause your music.",notifT:"Lock screen alerts",notifS:"Sound and notification at each phase change while the app is in the background",sndVolT:"Sound volume",voiceVolT:"Voice volume",
  packRing:"Ring",packDoux:"Soft",packRetro:"Retro",
  pPrep:"Get ready",pWork:"Work",pRest:"Rest",pBlock:"Block break",pCool:"Cool-down",pInterval:"Interval",pRoundRest:"Round break",
  iTour:"Round {r}/{R}",iEx:"Exercise {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Block {c}/{C}",iBlockDone:"Block {c}/{C} done",iFast:"As fast as possible",iMax:"Max rounds",iPrep:"Starting in…",
@@ -307,7 +313,8 @@ en:{settings:"Settings",presets:"Presets",savePlus:"+ Save",session:"Workout set
  nDone:"Finished",nDoneB:"Great job! Workout complete.",
  bTab4:"Tabata × 4 blocks",bBox:"Boxing 3 min",bNoLim:"No limit",bFull:"Full body",bCali:"Calisthenics (sets & reps)",
  xBurpees:"Burpees",xJump:"Jump squats",xClimb:"Mountain climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Pull-ups",xPush:"Push-ups",xRest:"Rest"},
-fr:{settings:"Réglages",presets:"Presets",savePlus:"+ Enregistrer",session:"Réglages de la séance",install:"Pour l’installer : dans Safari, touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>. Elle s’ouvrira en plein écran, comme une vraie app.",start:"DÉMARRER",stop:"Arrêter",volume:"Volume",voice:"Voix",sounds:"Sons",music:"Musique",voiceVol:"Volume de la voix",soundVol:"Volume des sons",musicVol:"Volume de la musique",plusRound:"+1 ROUND",finBtn:"FINI",prev:"Précédent",pause:"Pause",next:"Suivant",
+fr:{duckT:"Baisser la musique pendant les annonces",duckS:"Spotify ou YouTube Music baisse en douceur juste avant chaque annonce et revient juste après. Les annonces sonnent aussi en mode silencieux.",pwIn1M:"Dans 1 mois",pw2Before:"2 jours avant",subT:"Abonnement",pwTitle:"Essaie Pulse Timer gratuitement pendant 1 mois",pwTitleNo:"Continue à t’entraîner avec Pulse Timer",pwB1:"Tous les modes : Tabata, EMOM, AMRAP, For Time, circuits",pwB2:"Coach vocal en 5 langues, ta musique continue",pwB3:"Sans pub, sans compte, sans suivi",pwToday:"Aujourd’hui",pwTodayS:"Accès complet, gratuit",pwDay:"Jour {d}",pwRemindS:"Un rappel avant la fin de l’essai",pwThenS:"{p} par an, annulable à tout moment",pwBtnTrial:"Commencer mon mois gratuit",pwBtnSub:"S’abonner – {p} par an",pwFine:"1 mois gratuit, puis {p} par an. Renouvellement automatique sauf annulation au moins 24 h avant la fin de la période en cours, dans Réglages › Compte Apple › Abonnements.",pwFineNo:"{p} par an. Renouvellement automatique sauf annulation au moins 24 h avant la fin de la période en cours, dans Réglages › Compte Apple › Abonnements.",restore:"Restaurer les achats",terms:"Conditions d’utilisation",privacy:"Confidentialité",later:"Plus tard",stTrial:"Essai gratuit : encore {n} jours",stTrialThen:"Puis {p} par an dès le {date}",stEnds:"Se termine le {date}, sans renouvellement",stActive:"Actif",stRenews:"Renouvellement le {date} pour {p}",stNone:"Aucun abonnement actif",stNoneS:"{p} par an",stNoneTrial:"1 mois gratuit, puis {p} par an",manage:"Gérer l’abonnement",subscribe:"Voir l’offre",pwErr:"L’App Store est injoignable. Réessaie plus tard.",pwPending:"Achat en attente d’approbation.",restoreNone:"Aucun abonnement trouvé pour ce compte Apple.",nTrialT:"Ton mois gratuit se termine dans 2 jours",nTrialB:"Ensuite {p} par an. Tu peux annuler dans Réglages › Compte Apple › Abonnements.",
+ settings:"Réglages",presets:"Presets",savePlus:"+ Enregistrer",session:"Réglages de la séance",install:"Pour l’installer : dans Safari, touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>. Elle s’ouvrira en plein écran, comme une vraie app.",start:"DÉMARRER",stop:"Arrêter",volume:"Volume",voice:"Voix",sounds:"Sons",voiceVol:"Volume de la voix",soundVol:"Volume des sons",plusRound:"+1 ROUND",finBtn:"FINI",prev:"Précédent",pause:"Pause",next:"Suivant",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuit",
  fWork:"Travail",fRest:"Repos",fRounds:"Rounds",fCycles:"Cycles",fCycleRest:"Repos entre cycles",fPrep:"Préparation",fCool:"Retour au calme",fEvery:"Toutes les",fDur:"Durée",fCap:"Time cap (0 = aucun)",fSets:"Tours du circuit",fSetRest:"Repos entre tours",
  hTabata:"Tabata et intervalles : alterne travail et repos. Le format original est 20 s / 10 s × 8 rounds (4 min). Ajoute des cycles pour enchaîner plusieurs blocs.",
@@ -320,7 +327,7 @@ fr:{settings:"Réglages",presets:"Presets",savePlus:"+ Enregistrer",session:"Ré
  exercises:"Exercices",exName:"Nom de l’exercice",addEx:"+ Ajouter un exercice",kWork:"GO",kRest:"REPOS",type:"Type",name:"Nom",up:"Monter",del:"Supprimer",less:"Moins",more:"Plus",
  minutes:"Minutes",seconds:"Secondes",number:"Nombre",ok:"Valider",cancel:"Annuler",durationDef:"Durée",
  delQ:"Supprimer « {n} » ?",delBody:"Ce preset sera effacé de cet appareil.",saveTitle:"Enregistrer le preset",saveBody:"Sauvegarde les réglages actuels du mode {m}.",saveName:"Nom",savePh:"Ex. Jambes du jeudi",myPreset:"Mon preset",save:"Enregistrer",
- language:"Langue",sndT:"Sons",sndS:"Décompte 3-2-1 et signal de départ",coachT:"Coach vocal",coachS:"Décompte, départ, repos, mi-parcours… annoncés à voix haute. Choisis la voix : celles des autres langues sont aussi proposées.",motiT:"Voix de motivation",motiS:"Encouragements pendant l’effort, avec la voix du coach.",halfT:"Annonce à mi-parcours",halfS:"Son et annonce vocale à mi-parcours, pour les intervalles de 20 s et plus",silentT:"Jouer même en mode silencieux",silentN:"Ignore le mode silencieux de l’iPhone. Ta musique continue.",silentW:"Ignore le mode silencieux de l’iPhone. Peut mettre ta musique en pause.",notifT:"Alertes écran verrouillé",notifS:"Son et notification à chaque changement de phase quand l’app est en arrière-plan",sndVolT:"Volume des sons",voiceVolT:"Volume de la voix",musicVolT:"Volume de la musique",musicVolS:"iOS ne permet pas à une app de régler Spotify ou YouTube Music seuls : c’est le volume général de l’iPhone. La voix et les sons se règlent par-dessus.",
+ language:"Langue",sndT:"Sons",sndS:"Décompte 3-2-1 et signal de départ",coachT:"Coach vocal",coachS:"Décompte, départ, repos, mi-parcours… annoncés à voix haute. Choisis la voix : celles des autres langues sont aussi proposées.",motiT:"Voix de motivation",motiS:"Encouragements pendant l’effort, avec la voix du coach.",halfT:"Annonce à mi-parcours",halfS:"Son et annonce vocale à mi-parcours, pour les intervalles de 20 s et plus",silentT:"Jouer même en mode silencieux",silentN:"Ignore le mode silencieux de l’iPhone. Ta musique continue.",silentW:"Ignore le mode silencieux de l’iPhone. Peut mettre ta musique en pause.",notifT:"Alertes écran verrouillé",notifS:"Son et notification à chaque changement de phase quand l’app est en arrière-plan",sndVolT:"Volume des sons",voiceVolT:"Volume de la voix",
  packRing:"Ring",packDoux:"Doux",packRetro:"Rétro",
  pPrep:"Prépare-toi",pWork:"Travail",pRest:"Repos",pBlock:"Pause bloc",pCool:"Retour au calme",pInterval:"Intervalle",pRoundRest:"Pause tour",
  iTour:"Tour {r}/{R}",iEx:"Exercice {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Bloc {c}/{C}",iBlockDone:"Bloc {c}/{C} terminé",iFast:"Le plus vite possible",iMax:"Max de rounds",iPrep:"C’est parti dans…",
@@ -330,7 +337,8 @@ fr:{settings:"Réglages",presets:"Presets",savePlus:"+ Enregistrer",session:"Ré
  nDone:"Terminé",nDoneB:"Bravo ! Séance terminée.",
  bTab4:"Tabata × 4 blocs",bBox:"Boxe 3 min",bNoLim:"Sans limite",bFull:"Full body",bCali:"Callisthénie (séries et répétitions)",
  xBurpees:"Burpees",xJump:"Squats sautés",xClimb:"Mountain climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Tractions",xPush:"Pompes",xRest:"Repos"},
-es:{settings:"Ajustes",presets:"Plantillas",savePlus:"+ Guardar",session:"Ajustes del entrenamiento",install:"Para instalarla: en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, como una app de verdad.",start:"EMPEZAR",stop:"Detener",volume:"Volumen",voice:"Voz",sounds:"Sonidos",music:"Música",voiceVol:"Volumen de la voz",soundVol:"Volumen de los sonidos",musicVol:"Volumen de la música",plusRound:"+1 RONDA",finBtn:"TERMINÉ",prev:"Anterior",pause:"Pausa",next:"Siguiente",
+es:{duckT:"Bajar la música durante los avisos",duckS:"Spotify o YouTube Music baja suavemente justo antes de cada aviso y vuelve justo después. Los avisos también suenan en modo silencio.",pwIn1M:"En 1 mes",pw2Before:"2 días antes",subT:"Suscripción",pwTitle:"Prueba Pulse Timer gratis durante 1 mes",pwTitleNo:"Sigue entrenando con Pulse Timer",pwB1:"Todos los modos: Tabata, EMOM, AMRAP, For Time, circuitos",pwB2:"Entrenador por voz en 5 idiomas, tu música sigue sonando",pwB3:"Sin anuncios, sin cuenta, sin rastreo",pwToday:"Hoy",pwTodayS:"Acceso completo, gratis",pwDay:"Día {d}",pwRemindS:"Un aviso antes de que acabe la prueba",pwThenS:"{p} al año, cancela cuando quieras",pwBtnTrial:"Empezar mi mes gratis",pwBtnSub:"Suscribirse – {p} al año",pwFine:"1 mes gratis y luego {p} al año. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes del final del periodo actual, en Ajustes › Cuenta de Apple › Suscripciones.",pwFineNo:"{p} al año. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes del final del periodo actual, en Ajustes › Cuenta de Apple › Suscripciones.",restore:"Restaurar compras",terms:"Condiciones de uso",privacy:"Privacidad",later:"Ahora no",stTrial:"Prueba gratis: quedan {n} días",stTrialThen:"Después, {p} al año desde el {date}",stEnds:"Termina el {date}, sin renovación",stActive:"Activa",stRenews:"Se renueva el {date} por {p}",stNone:"Ninguna suscripción activa",stNoneS:"{p} al año",stNoneTrial:"1 mes gratis y luego {p} al año",manage:"Gestionar suscripción",subscribe:"Ver la oferta",pwErr:"No se puede conectar con la App Store. Inténtalo más tarde.",pwPending:"Compra pendiente de aprobación.",restoreNone:"No se encontró ninguna suscripción para esta cuenta de Apple.",nTrialT:"Tu mes gratis termina en 2 días",nTrialB:"Después, {p} al año. Puedes cancelar en Ajustes › Cuenta de Apple › Suscripciones.",
+ settings:"Ajustes",presets:"Plantillas",savePlus:"+ Guardar",session:"Ajustes del entrenamiento",install:"Para instalarla: en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, como una app de verdad.",start:"EMPEZAR",stop:"Detener",volume:"Volumen",voice:"Voz",sounds:"Sonidos",voiceVol:"Volumen de la voz",soundVol:"Volumen de los sonidos",plusRound:"+1 RONDA",finBtn:"TERMINÉ",prev:"Anterior",pause:"Pausa",next:"Siguiente",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuito",
  fWork:"Trabajo",fRest:"Descanso",fRounds:"Rondas",fCycles:"Ciclos",fCycleRest:"Descanso entre ciclos",fPrep:"Preparación",fCool:"Vuelta a la calma",fEvery:"Cada",fDur:"Duración",fCap:"Time cap (0 = sin límite)",fSets:"Vueltas al circuito",fSetRest:"Descanso entre vueltas",
  hTabata:"Tabata e intervalos: alterna trabajo y descanso. El formato original es 20 s / 10 s × 8 rondas (4 min). Añade ciclos para encadenar varios bloques.",
@@ -343,7 +351,7 @@ es:{settings:"Ajustes",presets:"Plantillas",savePlus:"+ Guardar",session:"Ajuste
  exercises:"Ejercicios",exName:"Nombre del ejercicio",addEx:"+ Añadir ejercicio",kWork:"GO",kRest:"DESC.",type:"Tipo",name:"Nombre",up:"Subir",del:"Eliminar",less:"Menos",more:"Más",
  minutes:"Minutos",seconds:"Segundos",number:"Número",ok:"Aceptar",cancel:"Cancelar",durationDef:"Duración",
  delQ:"¿Eliminar «{n}»?",delBody:"Esta plantilla se borrará de este dispositivo.",saveTitle:"Guardar plantilla",saveBody:"Guarda los ajustes actuales del modo {m}.",saveName:"Nombre",savePh:"Ej. Piernas del jueves",myPreset:"Mi plantilla",save:"Guardar",
- language:"Idioma",sndT:"Sonidos",sndS:"Cuenta atrás 3-2-1 y señal de inicio",coachT:"Entrenador por voz",coachS:"Cuenta atrás, inicio, descanso, mitad… anunciados en voz alta. Elige la voz: también aparecen las de otros idiomas.",motiT:"Frases de motivación",motiS:"Ánimos durante el esfuerzo, con la voz del entrenador.",halfT:"Aviso a mitad",halfS:"Sonido y aviso por voz a mitad de los intervalos de 20 s o más",silentT:"Sonar en modo silencio",silentN:"Ignora el modo silencio del iPhone. Tu música sigue sonando.",silentW:"Ignora el modo silencio del iPhone. Puede pausar tu música.",notifT:"Avisos con pantalla bloqueada",notifS:"Sonido y notificación en cada cambio de fase cuando la app está en segundo plano",sndVolT:"Volumen de los sonidos",voiceVolT:"Volumen de la voz",musicVolT:"Volumen de la música",musicVolS:"iOS no permite que una app ajuste solo Spotify o YouTube Music: es el volumen general del iPhone. La voz y los sonidos se ajustan por encima.",
+ language:"Idioma",sndT:"Sonidos",sndS:"Cuenta atrás 3-2-1 y señal de inicio",coachT:"Entrenador por voz",coachS:"Cuenta atrás, inicio, descanso, mitad… anunciados en voz alta. Elige la voz: también aparecen las de otros idiomas.",motiT:"Frases de motivación",motiS:"Ánimos durante el esfuerzo, con la voz del entrenador.",halfT:"Aviso a mitad",halfS:"Sonido y aviso por voz a mitad de los intervalos de 20 s o más",silentT:"Sonar en modo silencio",silentN:"Ignora el modo silencio del iPhone. Tu música sigue sonando.",silentW:"Ignora el modo silencio del iPhone. Puede pausar tu música.",notifT:"Avisos con pantalla bloqueada",notifS:"Sonido y notificación en cada cambio de fase cuando la app está en segundo plano",sndVolT:"Volumen de los sonidos",voiceVolT:"Volumen de la voz",
  packRing:"Ring",packDoux:"Suave",packRetro:"Retro",
  pPrep:"Prepárate",pWork:"Trabajo",pRest:"Descanso",pBlock:"Pausa entre bloques",pCool:"Vuelta a la calma",pInterval:"Intervalo",pRoundRest:"Pausa entre vueltas",
  iTour:"Vuelta {r}/{R}",iEx:"Ejercicio {i}/{I}",iRound:"Ronda {r}/{R}",iBlock:"Bloque {c}/{C}",iBlockDone:"Bloque {c}/{C} terminado",iFast:"Lo más rápido posible",iMax:"Máximo de rondas",iPrep:"Empezamos en…",
@@ -353,7 +361,8 @@ es:{settings:"Ajustes",presets:"Plantillas",savePlus:"+ Guardar",session:"Ajuste
  nDone:"Terminado",nDoneB:"¡Bien hecho! Entrenamiento completado.",
  bTab4:"Tabata × 4 bloques",bBox:"Boxeo 3 min",bNoLim:"Sin límite",bFull:"Cuerpo completo",bCali:"Calistenia (series y repeticiones)",
  xBurpees:"Burpees",xJump:"Sentadillas con salto",xClimb:"Escaladores",xMuscle:"Muscle-ups",xDips:"Fondos",xPull:"Dominadas",xPush:"Flexiones",xRest:"Descanso"},
-it:{settings:"Impostazioni",presets:"Preset",savePlus:"+ Salva",session:"Impostazioni dell’allenamento",install:"Per installarla: in Safari, tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>. Si aprirà a schermo intero, come una vera app.",start:"INIZIA",stop:"Interrompi",volume:"Volume",voice:"Voce",sounds:"Suoni",music:"Musica",voiceVol:"Volume della voce",soundVol:"Volume dei suoni",musicVol:"Volume della musica",plusRound:"+1 ROUND",finBtn:"FINITO",prev:"Precedente",pause:"Pausa",next:"Successivo",
+it:{duckT:"Abbassa la musica durante gli annunci",duckS:"Spotify o YouTube Music si abbassa dolcemente poco prima di ogni annuncio e torna subito dopo. Gli annunci suonano anche in modalità silenziosa.",pwIn1M:"Tra 1 mese",pw2Before:"2 giorni prima",subT:"Abbonamento",pwTitle:"Prova Pulse Timer gratis per 1 mese",pwTitleNo:"Continua ad allenarti con Pulse Timer",pwB1:"Tutte le modalità: Tabata, EMOM, AMRAP, For Time, circuiti",pwB2:"Coach vocale in 5 lingue, la tua musica continua",pwB3:"Niente pubblicità, account o tracciamento",pwToday:"Oggi",pwTodayS:"Accesso completo, gratis",pwDay:"Giorno {d}",pwRemindS:"Un promemoria prima della fine della prova",pwThenS:"{p} all’anno, disdici quando vuoi",pwBtnTrial:"Inizia il mese gratuito",pwBtnSub:"Abbonati – {p} all’anno",pwFine:"1 mese gratis, poi {p} all’anno. Si rinnova automaticamente se non disdici almeno 24 ore prima della fine del periodo in corso, in Impostazioni › Account Apple › Abbonamenti.",pwFineNo:"{p} all’anno. Si rinnova automaticamente se non disdici almeno 24 ore prima della fine del periodo in corso, in Impostazioni › Account Apple › Abbonamenti.",restore:"Ripristina acquisti",terms:"Condizioni d’uso",privacy:"Privacy",later:"Non ora",stTrial:"Prova gratuita: mancano {n} giorni",stTrialThen:"Poi {p} all’anno dal {date}",stEnds:"Termina il {date}, senza rinnovo",stActive:"Attivo",stRenews:"Si rinnova il {date} a {p}",stNone:"Nessun abbonamento attivo",stNoneS:"{p} all’anno",stNoneTrial:"1 mese gratis, poi {p} all’anno",manage:"Gestisci abbonamento",subscribe:"Vedi l’offerta",pwErr:"L’App Store non è raggiungibile. Riprova più tardi.",pwPending:"Acquisto in attesa di approvazione.",restoreNone:"Nessun abbonamento trovato per questo Account Apple.",nTrialT:"Il tuo mese gratuito finisce tra 2 giorni",nTrialB:"Poi {p} all’anno. Puoi disdire in Impostazioni › Account Apple › Abbonamenti.",
+ settings:"Impostazioni",presets:"Preset",savePlus:"+ Salva",session:"Impostazioni dell’allenamento",install:"Per installarla: in Safari, tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>. Si aprirà a schermo intero, come una vera app.",start:"INIZIA",stop:"Interrompi",volume:"Volume",voice:"Voce",sounds:"Suoni",voiceVol:"Volume della voce",soundVol:"Volume dei suoni",plusRound:"+1 ROUND",finBtn:"FINITO",prev:"Precedente",pause:"Pausa",next:"Successivo",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuito",
  fWork:"Lavoro",fRest:"Recupero",fRounds:"Round",fCycles:"Cicli",fCycleRest:"Recupero tra i cicli",fPrep:"Preparazione",fCool:"Defaticamento",fEvery:"Ogni",fDur:"Durata",fCap:"Time cap (0 = nessuno)",fSets:"Giri del circuito",fSetRest:"Recupero tra i giri",
  hTabata:"Tabata e intervalli: alterna lavoro e recupero. Il formato originale è 20 s / 10 s × 8 round (4 min). Aggiungi cicli per concatenare più blocchi.",
@@ -366,7 +375,7 @@ it:{settings:"Impostazioni",presets:"Preset",savePlus:"+ Salva",session:"Imposta
  exercises:"Esercizi",exName:"Nome dell’esercizio",addEx:"+ Aggiungi esercizio",kWork:"GO",kRest:"REC.",type:"Tipo",name:"Nome",up:"Sposta su",del:"Elimina",less:"Meno",more:"Più",
  minutes:"Minuti",seconds:"Secondi",number:"Numero",ok:"Conferma",cancel:"Annulla",durationDef:"Durata",
  delQ:"Eliminare «{n}»?",delBody:"Questo preset verrà eliminato da questo dispositivo.",saveTitle:"Salva preset",saveBody:"Salva le impostazioni attuali della modalità {m}.",saveName:"Nome",savePh:"Es. Gambe del giovedì",myPreset:"Il mio preset",save:"Salva",
- language:"Lingua",sndT:"Suoni",sndS:"Conto alla rovescia 3-2-1 e segnale di partenza",coachT:"Coach vocale",coachS:"Conto alla rovescia, via, recupero, metà… annunciati a voce. Scegli la voce: ci sono anche quelle delle altre lingue.",motiT:"Frasi motivazionali",motiS:"Incoraggiamenti durante lo sforzo, con la voce del coach.",halfT:"Avviso a metà",halfS:"Suono e avviso vocale a metà, per intervalli da 20 s in su",silentT:"Suona anche in modalità silenziosa",silentN:"Ignora la modalità silenziosa dell’iPhone. La tua musica continua.",silentW:"Ignora la modalità silenziosa dell’iPhone. Può mettere in pausa la tua musica.",notifT:"Avvisi a schermo bloccato",notifS:"Suono e notifica a ogni cambio di fase quando l’app è in background",sndVolT:"Volume dei suoni",voiceVolT:"Volume della voce",musicVolT:"Volume della musica",musicVolS:"iOS non permette a un’app di regolare solo Spotify o YouTube Music: è il volume generale dell’iPhone. Voce e suoni si regolano sopra.",
+ language:"Lingua",sndT:"Suoni",sndS:"Conto alla rovescia 3-2-1 e segnale di partenza",coachT:"Coach vocale",coachS:"Conto alla rovescia, via, recupero, metà… annunciati a voce. Scegli la voce: ci sono anche quelle delle altre lingue.",motiT:"Frasi motivazionali",motiS:"Incoraggiamenti durante lo sforzo, con la voce del coach.",halfT:"Avviso a metà",halfS:"Suono e avviso vocale a metà, per intervalli da 20 s in su",silentT:"Suona anche in modalità silenziosa",silentN:"Ignora la modalità silenziosa dell’iPhone. La tua musica continua.",silentW:"Ignora la modalità silenziosa dell’iPhone. Può mettere in pausa la tua musica.",notifT:"Avvisi a schermo bloccato",notifS:"Suono e notifica a ogni cambio di fase quando l’app è in background",sndVolT:"Volume dei suoni",voiceVolT:"Volume della voce",
  packRing:"Ring",packDoux:"Morbido",packRetro:"Retrò",
  pPrep:"Preparati",pWork:"Lavoro",pRest:"Recupero",pBlock:"Pausa tra blocchi",pCool:"Defaticamento",pInterval:"Intervallo",pRoundRest:"Pausa tra i giri",
  iTour:"Giro {r}/{R}",iEx:"Esercizio {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Blocco {c}/{C}",iBlockDone:"Blocco {c}/{C} completato",iFast:"Il più veloce possibile",iMax:"Massimo dei round",iPrep:"Si parte tra…",
@@ -376,7 +385,8 @@ it:{settings:"Impostazioni",presets:"Preset",savePlus:"+ Salva",session:"Imposta
  nDone:"Finito",nDoneB:"Bravo! Allenamento completato.",
  bTab4:"Tabata × 4 blocchi",bBox:"Boxe 3 min",bNoLim:"Senza limite",bFull:"Total body",bCali:"Calisthenics (serie e ripetizioni)",
  xBurpees:"Burpees",xJump:"Squat jump",xClimb:"Mountain climber",xMuscle:"Muscle-up",xDips:"Dip alle parallele",xPull:"Trazioni",xPush:"Flessioni",xRest:"Recupero"},
-de:{settings:"Einstellungen",presets:"Vorlagen",savePlus:"+ Speichern",session:"Trainingseinstellungen",install:"Zum Installieren: Tippe in Safari auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>. Die App öffnet sich im Vollbild wie eine echte App.",start:"START",stop:"Beenden",volume:"Lautstärke",voice:"Stimme",sounds:"Töne",music:"Musik",voiceVol:"Lautstärke der Stimme",soundVol:"Lautstärke der Töne",musicVol:"Musiklautstärke",plusRound:"+1 RUNDE",finBtn:"FERTIG",prev:"Zurück",pause:"Pause",next:"Weiter",
+de:{duckT:"Musik bei Ansagen leiser",duckS:"Spotify oder YouTube Music wird kurz vor jeder Ansage sanft leiser und danach wieder lauter. Ansagen sind auch im Stumm-Modus zu hören.",pwIn1M:"In 1 Monat",pw2Before:"2 Tage vorher",subT:"Abo",pwTitle:"Teste Pulse Timer 1 Monat kostenlos",pwTitleNo:"Trainiere weiter mit Pulse Timer",pwB1:"Alle Modi: Tabata, EMOM, AMRAP, For Time, Zirkel",pwB2:"Sprach-Coach in 5 Sprachen, deine Musik läuft weiter",pwB3:"Keine Werbung, kein Konto, kein Tracking",pwToday:"Heute",pwTodayS:"Voller Zugang, kostenlos",pwDay:"Tag {d}",pwRemindS:"Eine Erinnerung vor Ende des Tests",pwThenS:"{p} pro Jahr, jederzeit kündbar",pwBtnTrial:"Gratismonat starten",pwBtnSub:"Abonnieren – {p} pro Jahr",pwFine:"1 Monat kostenlos, danach {p} pro Jahr. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst: Einstellungen › Apple Account › Abonnements.",pwFineNo:"{p} pro Jahr. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst: Einstellungen › Apple Account › Abonnements.",restore:"Käufe wiederherstellen",terms:"Nutzungsbedingungen",privacy:"Datenschutz",later:"Später",stTrial:"Gratis-Test: noch {n} Tage",stTrialThen:"Danach {p} pro Jahr ab {date}",stEnds:"Endet am {date}, ohne Verlängerung",stActive:"Aktiv",stRenews:"Verlängert sich am {date} für {p}",stNone:"Kein aktives Abo",stNoneS:"{p} pro Jahr",stNoneTrial:"1 Monat kostenlos, danach {p} pro Jahr",manage:"Abo verwalten",subscribe:"Angebot ansehen",pwErr:"Der App Store ist nicht erreichbar. Versuch es später noch einmal.",pwPending:"Kauf wartet auf Genehmigung.",restoreNone:"Kein Abo für diesen Apple Account gefunden.",nTrialT:"Dein Gratismonat endet in 2 Tagen",nTrialB:"Danach {p} pro Jahr. Kündigen kannst du unter Einstellungen › Apple Account › Abonnements.",
+ settings:"Einstellungen",presets:"Vorlagen",savePlus:"+ Speichern",session:"Trainingseinstellungen",install:"Zum Installieren: Tippe in Safari auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>. Die App öffnet sich im Vollbild wie eine echte App.",start:"START",stop:"Beenden",volume:"Lautstärke",voice:"Stimme",sounds:"Töne",voiceVol:"Lautstärke der Stimme",soundVol:"Lautstärke der Töne",plusRound:"+1 RUNDE",finBtn:"FERTIG",prev:"Zurück",pause:"Pause",next:"Weiter",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Zirkel",
  fWork:"Belastung",fRest:"Pause",fRounds:"Runden",fCycles:"Zyklen",fCycleRest:"Pause zwischen Zyklen",fPrep:"Vorbereitung",fCool:"Cool-down",fEvery:"Alle",fDur:"Dauer",fCap:"Time Cap (0 = keins)",fSets:"Zirkeldurchgänge",fSetRest:"Pause zwischen Durchgängen",
  hTabata:"Tabata und Intervalle: Belastung und Pause wechseln sich ab. Das Originalformat ist 20 s / 10 s × 8 Runden (4 min). Füge Zyklen hinzu, um mehrere Blöcke aneinanderzureihen.",
@@ -389,7 +399,7 @@ de:{settings:"Einstellungen",presets:"Vorlagen",savePlus:"+ Speichern",session:"
  exercises:"Übungen",exName:"Name der Übung",addEx:"+ Übung hinzufügen",kWork:"GO",kRest:"PAUSE",type:"Typ",name:"Name",up:"Nach oben",del:"Löschen",less:"Weniger",more:"Mehr",
  minutes:"Minuten",seconds:"Sekunden",number:"Anzahl",ok:"Übernehmen",cancel:"Abbrechen",durationDef:"Dauer",
  delQ:"„{n}“ löschen?",delBody:"Diese Vorlage wird von diesem Gerät gelöscht.",saveTitle:"Vorlage speichern",saveBody:"Speichert die aktuellen Einstellungen für {m}.",saveName:"Name",savePh:"z. B. Beine am Donnerstag",myPreset:"Meine Vorlage",save:"Speichern",
- language:"Sprache",sndT:"Töne",sndS:"3-2-1-Countdown und Startsignal",coachT:"Sprach-Coach",coachS:"Countdown, Start, Pause, Halbzeit … werden angesagt. Wähle die Stimme: Stimmen anderer Sprachen stehen auch zur Wahl.",motiT:"Motivationssprüche",motiS:"Anfeuerung während der Belastung, mit der Stimme des Coaches.",halfT:"Halbzeit-Ansage",halfS:"Ton und Ansage zur Halbzeit, bei Intervallen ab 20 s",silentT:"Auch im Stumm-Modus abspielen",silentN:"Ignoriert den Stumm-Modus des iPhones. Deine Musik läuft weiter.",silentW:"Ignoriert den Stumm-Modus des iPhones. Kann deine Musik pausieren.",notifT:"Hinweise auf dem Sperrbildschirm",notifS:"Ton und Mitteilung bei jedem Phasenwechsel, wenn die App im Hintergrund ist",sndVolT:"Lautstärke der Töne",voiceVolT:"Lautstärke der Stimme",musicVolT:"Musiklautstärke",musicVolS:"iOS erlaubt keiner App, nur Spotify oder YouTube Music zu regeln: Das ist die Gesamtlautstärke des iPhones. Stimme und Töne werden zusätzlich eingestellt.",
+ language:"Sprache",sndT:"Töne",sndS:"3-2-1-Countdown und Startsignal",coachT:"Sprach-Coach",coachS:"Countdown, Start, Pause, Halbzeit … werden angesagt. Wähle die Stimme: Stimmen anderer Sprachen stehen auch zur Wahl.",motiT:"Motivationssprüche",motiS:"Anfeuerung während der Belastung, mit der Stimme des Coaches.",halfT:"Halbzeit-Ansage",halfS:"Ton und Ansage zur Halbzeit, bei Intervallen ab 20 s",silentT:"Auch im Stumm-Modus abspielen",silentN:"Ignoriert den Stumm-Modus des iPhones. Deine Musik läuft weiter.",silentW:"Ignoriert den Stumm-Modus des iPhones. Kann deine Musik pausieren.",notifT:"Hinweise auf dem Sperrbildschirm",notifS:"Ton und Mitteilung bei jedem Phasenwechsel, wenn die App im Hintergrund ist",sndVolT:"Lautstärke der Töne",voiceVolT:"Lautstärke der Stimme",
  packRing:"Ring",packDoux:"Sanft",packRetro:"Retro",
  pPrep:"Mach dich bereit",pWork:"Belastung",pRest:"Pause",pBlock:"Blockpause",pCool:"Cool-down",pInterval:"Intervall",pRoundRest:"Pause",
  iTour:"Durchgang {r}/{R}",iEx:"Übung {i}/{I}",iRound:"Runde {r}/{R}",iBlock:"Block {c}/{C}",iBlockDone:"Block {c}/{C} geschafft",iFast:"So schnell wie möglich",iMax:"Max. Runden",iPrep:"Los geht’s in …",
@@ -570,20 +580,20 @@ function settings(){
  ${SG('coach',coachList())}
  ${TG('moti',tr('motiT'),tr('motiS'))}
  ${TG('half',tr('halfT'),tr('halfS'))}
- ${TG('silent',tr('silentT'),tr(NA?'silentN':'silentW'))}
+ ${NA?TG('duck',tr('duckT'),tr('duckS')):''}
+ ${NA&&set.duck?'':TG('silent',tr('silentT'),tr(NA?'silentN':'silentW'))}
  ${NATIVE?TG('notif',tr('notifT'),tr('notifS')):''}
- ${NA?`<div class="tg"><div>${tr('musicVolT')}<small>${tr('musicVolS')}</small></div></div><input type="range" min="0" max="1" step="0.02" value="0.5" id="mvol" aria-label="${esc(tr('musicVol'))}">`:''}
  <div class="tg"><div>${tr('sndVolT')}</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="${esc(tr('sndVolT'))}">
  <div class="tg"><div>${tr('voiceVolT')}</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="${esc(tr('voiceVolT'))}">
+ ${subBox()}
  <p class="legal">Pulse Timer ${VERSION}</p></div></div>`;
  if(sc)$('.sh').scrollTop=sc;
- $('#ov').onclick=e=>{const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;if(k==='lang'){setLang(sb.dataset.v);return}set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
- const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
+ $('#ov').onclick=e=>{const sa=e.target.closest('[data-sub]');if(sa){subAction(sa.dataset.sub);return}const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;if(k==='lang'){setLang(sb.dataset.v);return}set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
+ const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='duck'){applySession();settings();return}if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
  $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set);applyVol()};
  $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
  $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};
  $('#vvol').onchange=()=>{unlockAudio();cv('go',true)};
- if(NA)musicSlider($('#mvol'));
 }
 /* language: UI, built-in presets, and the coach follows when it speaks another language */
 function setLang(l){if(!TX[l]||l===set.lang)return;
@@ -592,9 +602,6 @@ function setLang(l){if(!TX[l]||l===set.lang)return;
  DEF.custom=defCustom();BUILTIN=neu;
  if(coachLang()!==l){const v=VOICES.find(v=>v[2]===l);if(v)set.coach=v[0]}
  LS.set('set',set);save();renderAll();preload();settings()}
-/* music = the iPhone's overall volume (iOS gives no access to another app's own volume) */
-function musicSlider(el){if(!el)return;nat('PulseAudio','systemVolume').then(r=>{if(r&&r.value!=null)el.value=r.value});
- let tm=0,last=null;el.oninput=e=>{last=+e.target.value;if(!tm)tm=setTimeout(()=>{tm=0;nat('PulseAudio','systemVolume',{value:last})},60)}}
 
 /* ---------- home events ---------- */
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;cfg.mode=b.dataset.m;save();renderAll();window.scrollTo({top:0})};
@@ -623,7 +630,7 @@ let NA=false,naLoaded=0;
 if(NATIVE)try{CAP.nativePromise('PulseAudio','preload',{ids:[]}).then(()=>{NA=true;applySession()},()=>{})}catch(e){}
 const nowS=()=>NA?performance.now()/1000:ac?ac.currentTime:0;
 /* only touch the iOS audio session when the type really changes: every change re-routes the output and swallows the next sound */
-function applySession(){if(NA){nat('PulseAudio','configure',{silent:!!set.silent});return}try{const t=set.silent?'playback':'ambient';if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
+function applySession(){if(NA){nat('PulseAudio','configure',{silent:!!set.silent,duck:!!set.duck});return}try{const t=set.silent?'playback':'ambient';if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
 function unlockAudio(){
  applySession();
  setTimeout(preload,0);
@@ -722,6 +729,58 @@ function bgSchedule(){
 function bgCancel(){if(!NATIVE)return;if(nIds.length)nat('LocalNotifications','cancel',{notifications:nIds});nIds=[];nat('LocalNotifications','removeAllDeliveredNotifications')}
 function askNotif(){if(NATIVE&&set.notif&&!LS.get('nAsked',false)){LS.set('nAsked',true);nat('LocalNotifications','requestPermissions')}}
 
+/* ---------- subscription (iOS app only): 1 month free, then yearly ----------
+   StoreKit 2 runs in the native PulseStore plugin. While the product cannot be loaded (web version, App Store
+   unreachable, product not created yet), nothing is locked. */
+const TERMS_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',PRIVACY_URL='https://mathiasmeier11.github.io/pulse-timer/privacy.html';
+let STORE=LS.get('store',{available:false,active:false});
+const locked=()=>NATIVE&&STORE.available&&!STORE.active;
+const fmtDate=ms=>new Date(ms).toLocaleDateString(set.lang,{day:'numeric',month:'long',year:'numeric'});
+const daysLeft=()=>STORE.expires?Math.max(0,Math.ceil((STORE.expires-Date.now())/864e5)):0;
+function storeSet(r){if(!r||r.available==null)return;STORE=r;LS.set('store',{available:r.available,active:r.active,inTrial:r.inTrial,willRenew:r.willRenew,expires:r.expires,price:r.price,trialEligible:r.trialEligible});trialReminder();
+ const s=$('#subBox');if(s)s.outerHTML=subBox()}
+function storeInfo(){if(!NATIVE)return Promise.resolve(null);return nat('PulseStore','info').then(r=>{storeSet(r);return r})}
+/* local reminder 2 days before a free trial turns into a paid year (only if notifications are allowed) */
+async function trialReminder(){if(!NATIVE)return;nat('LocalNotifications','cancel',{notifications:[{id:900}]});
+ if(!(STORE.active&&STORE.inTrial&&STORE.willRenew&&STORE.expires))return;const at=STORE.expires-2*864e5;if(at<Date.now()+6e4)return;
+ const p=await nat('LocalNotifications','checkPermissions');if(!p||p.display!=='granted')return;
+ nat('LocalNotifications','schedule',{notifications:[{id:900,title:tr('nTrialT'),body:tr('nTrialB',{p:STORE.price}),schedule:{at:new Date(at)}}]})}
+function subBox(){
+ if(!NATIVE||!STORE.available)return '<div id="subBox"></div>';
+ let h,sm='',btns='';
+ if(STORE.active&&STORE.inTrial){h=tr('stTrial',{n:daysLeft()});sm=STORE.willRenew?tr('stTrialThen',{p:STORE.price,date:fmtDate(STORE.expires)}):tr('stEnds',{date:fmtDate(STORE.expires)})}
+ else if(STORE.active){h=tr('stActive');sm=STORE.expires?(STORE.willRenew?tr('stRenews',{date:fmtDate(STORE.expires),p:STORE.price}):tr('stEnds',{date:fmtDate(STORE.expires)})):''}
+ else{h=tr('stNone');sm=tr(STORE.trialEligible?'stNoneTrial':'stNoneS',{p:STORE.price})}
+ btns=STORE.active?`<button class="btn2" data-sub="manage">${tr('manage')}</button>`:`<button class="btn2 p" data-sub="offer">${tr('subscribe')}</button>`;
+ return `<div id="subBox"><div class="tg"><div>${tr('subT')} · ${esc(h)}<small>${esc(sm)}</small></div></div><div class="subb">${btns}<button class="btn2" data-sub="restore">${tr('restore')}</button></div></div>`}
+async function subAction(a){
+ if(a==='offer'){closeOv();paywall();return}
+ if(a==='manage'){storeSet(await nat('PulseStore','manage'));return}
+ if(a==='restore'){const r=await nat('PulseStore','restore');if(!r){toast(tr('pwErr'));return}storeSet(r);if(!r.active)toast(tr('restoreNone'));else if($('#pw'))closeOv()}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+async function paywall(){
+ if(!NATIVE)return;LS.set('pwSeen',true);
+ const trial=STORE.trialEligible,p=STORE.price||'';
+ const np=await nat('LocalNotifications','checkPermissions'),remind=np&&np.display==='granted';
+ $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh pw" id="pw" role="dialog" aria-modal="true">
+ <div class="pwlogo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#2a2a31" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ff2d3f" stroke-width="4" stroke-linecap="round"/><path d="M13 11l7 5-7 5z" fill="#fff"/></svg></div>
+ <h3>${tr(trial?'pwTitle':'pwTitleNo')}</h3>
+ <p class="pwp">${esc(tr(trial?'stNoneTrial':'stNoneS',{p}))}</p>
+ <ul class="pwl">${['pwB1','pwB2','pwB3'].map(k=>`<li>${chk}<span>${tr(k)}</span></li>`).join('')}</ul>
+ ${trial?`<ol class="pwt"><li><b>${tr('pwToday')}</b><span>${tr('pwTodayS')}</span></li>${remind?`<li><b>${tr('pw2Before')}</b><span>${tr('pwRemindS')}</span></li>`:''}<li><b>${tr('pwIn1M')}</b><span>${esc(tr('pwThenS',{p}))}</span></li></ol>`:''}
+ <button class="go" id="pwBuy">${esc(tr(trial?'pwBtnTrial':'pwBtnSub',{p}))}</button>
+ <p class="pwf">${esc(tr(trial?'pwFine':'pwFineNo',{p}))}</p>
+ <p class="pwk"><button data-sub="restore">${tr('restore')}</button> · <a href="${TERMS_URL}" target="_blank" rel="noopener">${tr('terms')}</a> · <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${tr('privacy')}</a></p>
+ <button class="btn2 pwl8" id="pwLater">${tr('later')}</button></div></div>`;
+ $('#ov').onclick=e=>{const b=e.target.closest('[data-sub]');if(b){subAction(b.dataset.sub);return}if(e.target.id==='ov'||e.target.id==='pwLater')closeOv()};
+ $('#pwBuy').onclick=async()=>{const b=$('#pwBuy');b.disabled=true;b.style.opacity=.6;
+  const r=await nat('PulseStore','purchase');b.disabled=false;b.style.opacity='';
+  if(!r){toast(tr('pwErr'));return}storeSet(r);if(r.result==='pending')toast(tr('pwPending'));if(r.active)closeOv()}}
+if(NATIVE){storeInfo().then(()=>{if(locked()&&!LS.get('pwSeen',false))setTimeout(()=>{if(!$('#ovl').innerHTML&&!R)paywall()},600)});
+ try{CAP.addListener&&CAP.addListener('PulseStore','change',storeSet)}catch(e){}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')storeInfo()})}
+
 /* ---------- engine ---------- */
 let R=null,raf=0,iv=0;
 const now=()=>Date.now();
@@ -729,6 +788,7 @@ const el=()=>R.base+(R.on?now()-R.t0:0);
 const ico={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>',
  on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
 function start(){
+ if(locked()){paywall();return}
  unlockAudio();
  const m=cfg.mode,segs=build(m,cfg[m]);if(!segs.length)return;
  const last=segs[segs.length-1];
@@ -758,18 +818,33 @@ function paintSeg(i){
 const isLast=g=>g.k==='work'&&g.R>1&&g.r===g.R&&(!g.C||g.c===g.C)&&!g.cust;
 function cue(g,i){
  const run=document.getElementById('run');run.classList.remove('flash');void run.offsetWidth;run.classList.add('flash');
- buzz(g.k==='work'?[200]:[80,60,80]);
+ buzz(g.k==='work'?[200]:[80,60,80]);duck(2);
  if(g.k==='work'){snd.go();if(g.cust){cv('nextup');setTimeout(()=>say(g.lbl),650)}else cv(isLast(g)?'lastround':R.m==='emom'&&g.r>1?'next':'go')}
  else if(g.k==='rest'){snd.rest();if(g.cust&&!isRestName(g.lbl))say(g.lbl);else cv('break')}
  else if(g.k==='crest'){snd.rest();cv('blockrest')}
  else if(g.k==='cool'){snd.rest();cv('cool')}
  else if(g.k==='prep')cv('ready');
 }
+/* music ducking: ask iOS to lower the other apps ~0.45 s before a cue, so its fade is over when the voice starts.
+   "3, 2, 1, go" is one dip (held through the next phase's first cue); the native side releases it after the hold. */
+const DUCK_LEAD=450;
+function duck(hold){if(NA&&set.duck&&(set.voice||set.beep))nat('PulseAudio','duck',{hold})}
+function isCueSec(g,v){const d=g.d;if(d===Infinity||v<=3)return false;
+ if(d>=180&&v===60)return true;
+ if(g.k==='work'){if(set.half&&d>=20&&v===Math.floor(d/2))return true;if(d>=30&&v===10)return true;if(d>=120&&v%60===0&&v>60&&v<d)return true;
+  if(set.moti&&set.voice&&d>=15&&(v===5||v===Math.round(d*.75)||(d>=60&&v%20===0&&v%60!==0&&v<d-3&&v>6)))return true}
+ return g.k==='rest'&&set.moti&&set.voice&&d>=8&&v===d-2}
+function duckAhead(i,g,inS){if(!NA||!set.duck||!R.on)return;
+ if(!g.up){const rem=g.d*1000-inS,v=Math.ceil(rem/1000)-1;if(v<0||rem-v*1000>DUCK_LEAD)return;const key=i+':'+v;if(R.dk===key)return;
+  if(v===3&&g.d>=5){R.dk=key;duck(4.8)}else if(v===0&&g.d<5){R.dk=key;duck(2.2)}else if(isCueSec(g,v)){R.dk=key;duck(2.4)}}
+ else{const v=Math.floor((inS+DUCK_LEAD)/1000);if(v<=Math.floor(inS/1000)||v<=0)return;const key=i+':'+v;if(R.dk===key)return;
+  if(v%30===0||(g.d!==Infinity&&g.d-v===60)){R.dk=key;duck(2.4)}}}
 function tick(){
  if(!R||R.fin)return;
  const t=now(),e=el(),fresh=t-R.lastTick<1500;R.lastTick=t;
  if(e>=R.total)return finish(false);
  const i=segAt(e),g=R.segs[i],inS=e-g.s,dms=g.d*1000;
+ duckAhead(i,g,inS);
  if(i!==R.idx){const first=R.idx===-1;R.idx=i;paintSeg(i);R.lastS=null;if((fresh||first)&&R.on)cue(g,i)}
  const s=g.up?Math.floor(inS/1000):Math.ceil((dms-inS)/1000);
  if(s!==R.lastS){
@@ -807,8 +882,8 @@ $('#nextBtn').onclick=()=>{if(!R)return;const i=segAt(el());if(i>=R.segs.length-
 /* speaker panel during a workout: separate voice / sound volume and mute */
 function mixPaint(){const off=!set.beep&&!set.voice;$('#mBtn').innerHTML=off?ico.off:ico.on;$('#mBtn').classList.toggle('dim',off);
  document.querySelectorAll('#mix [data-mx]').forEach(b=>{const on=!!set[b.dataset.mx];b.innerHTML=on?ico.on:ico.off;b.setAttribute('aria-pressed',on);b.closest('.mrow').classList.toggle('off',!on)});
- $('#mxV').value=set.vvol;$('#mxS').value=set.vol;$('#mxMRow').classList.toggle('hide',!NA)}
-$('#mBtn').onclick=e=>{e.stopPropagation();if(!R)return;unlockAudio();mixPaint();$('#mix').classList.toggle('hide');if(NA&&!$('#mix').classList.contains('hide'))musicSlider($('#mxM'))};
+ $('#mxV').value=set.vvol;$('#mxS').value=set.vol}
+$('#mBtn').onclick=e=>{e.stopPropagation();if(!R)return;unlockAudio();mixPaint();$('#mix').classList.toggle('hide')};
 $('#mix').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-mx]');if(!b)return;const k=b.dataset.mx;set[k]=!set[k];LS.set('set',set);
  if(!set.voice){try{speechSynthesis.cancel()}catch(e){}stopVoices();}mixPaint();if(set[k])k==='voice'?cv('go',true):sfx('count',true)};
 $('#mxV').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};$('#mxV').onchange=()=>{if(!set.voice){set.voice=true;LS.set('set',set);mixPaint()}cv('go',true)};
@@ -821,7 +896,7 @@ $('#xBtn').onclick=()=>{if(!R)return;const was=R.on;if(was)pp();dialog(`<h3>${tr
 function stop(){R=null;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide')}
 function finish(manual){
  const e=Math.min(el(),R.total),wk=R.segs.find(s=>s.tap);R.fin=true;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);
- snd.end();cv('done');buzz([200,100,200,100,400]);
+ duck(2.5);snd.end();cv('done');buzz([200,100,200,100,400]);
  const workT=R.segs.filter(s=>s.k==='work').reduce((a,s)=>a+Math.max(0,Math.min(e,s.e)-s.s),0)/1000;
  let big,lab;
  if(wk&&wk.up){big=fmt(Math.floor((e-wk.s)/1000));lab=tr(manual?'yourTime':'capHit')}

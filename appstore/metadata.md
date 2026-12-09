@@ -64,7 +64,9 @@ Pulse Timer is an interval training timer (Tabata, EMOM, AMRAP, For Time, custom
 Native iOS features used:
 - Haptic feedback (Taptic Engine) on every phase change and round tap.
 - Screen kept awake during a workout (idle timer disabled).
-- Local notifications with custom sounds scheduled for every upcoming phase change, so the user is still cued when the phone is locked or the app is in the background. Tap DÉMARRER, then lock the phone to test.
+- Background audio (UIBackgroundModes: audio): during a running workout, the audible countdown beeps and coach voice cues keep playing when the user switches to another app (e.g. their music app) or locks the phone. Audio mixes with other apps and only ducks them briefly during cues. Background audio stops when the workout ends. To test: tap START, then lock the phone or open another app.
+- Local notifications for every upcoming phase change (visual banners while background audio plays the cues).
+- Yearly auto-renewable subscription with a 1-month free trial (StoreKit 2); Settings › Subscription has Restore Purchases.
 - Bundled recorded coach voice clips and sound packs played offline; no speech synthesis or network access.
 All data stays on device; the app works fully offline.
 ```

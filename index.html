@@ -25,8 +25,25 @@ TYPE   : Barlow Condensed 800 pour les chiffres, Inter pour le reste. LAYOUT : u
 @font-face{font-family:BC;src:url(fonts/bc700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:BC;src:url(fonts/bc800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#09090b;--s1:#131316;--s2:#1c1c21;--line:#2a2a31;--ink:#f6f6f7;--mut:#8d8d98;--red:#ff2d3f;--red2:#b5001a;--rest:#1fe0a4;--prep:#ffb21e;--cool:#5aa9ff;
+:root,[data-theme=pulse]{color-scheme:dark;--bg:#09090b;--s1:#131316;--s2:#1c1c21;--line:#2a2a31;--ink:#f6f6f7;--ink2:#cfcfd6;--mut:#8d8d98;--red:#ff2d3f;--red2:#b5001a;--work:#ff2d3f;--rest:#1fe0a4;--prep:#ffb21e;--cool:#5aa9ff;
+--onAcc:#fff;--sheet:#141417;--sw0:#3a3a44;--bw:1px;--rXL:24px;--rL:20px;--rM:15px;--rS:12px;--rP:999px;--rSh:26px;
+--hero:radial-gradient(120% 140% at 100% 0%,rgba(255,45,63,.28),transparent 55%),linear-gradient(160deg,#18181c,#0e0e11);
+--goBg:linear-gradient(180deg,#ff4253,#e0102a);--goSh:0 14px 40px -10px rgba(255,45,63,.75),inset 0 1px 0 rgba(255,255,255,.3);--accSh:0 6px 24px -6px rgba(255,45,63,.6);--cardSh:none;--doneGlow:rgba(255,45,63,.35);--ov:rgba(0,0,0,.6);--hfont:BC;
+
 --sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);--sar:env(safe-area-inset-right)}
+/* themes: more than colours, also corners, borders, shadows and surfaces */
+[data-theme=ice]{--bg:#050d18;--s1:#0c1a2b;--s2:#132539;--line:#1d3550;--ink:#eef6ff;--ink2:#bcd2ea;--mut:#7c95b0;--red:#22d3ee;--red2:#0e7490;--onAcc:#03222b;--sheet:#0a1626;--sw0:#27405c;
+ --rXL:30px;--rL:26px;--rM:20px;--rS:16px;--rSh:32px;--hero:radial-gradient(120% 140% at 100% 0%,rgba(34,211,238,.25),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(99,102,241,.18),transparent 60%),linear-gradient(160deg,#0d1d31,#07111e);
+ --goBg:linear-gradient(135deg,#5eead4,#22d3ee 45%,#6366f1);--goSh:0 16px 44px -12px rgba(34,211,238,.7),inset 0 1px 0 rgba(255,255,255,.4);--accSh:0 8px 26px -8px rgba(34,211,238,.7);--cardSh:0 10px 30px -18px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.04);--doneGlow:rgba(34,211,238,.3)}
+[data-theme=chalk]{color-scheme:light;--bg:#f2f0eb;--s1:#ffffff;--s2:#ebe8e1;--line:#dedad1;--ink:#17171b;--ink2:#3d3d44;--mut:#6d6c73;--red:#ff5a1f;--red2:#c2410c;--onAcc:#fff;--sheet:#f8f7f3;--sw0:#d4d0c6;
+ --rXL:16px;--rL:14px;--rM:11px;--rS:9px;--rSh:18px;--hero:linear-gradient(160deg,#ffffff,#f7f5f0);
+ --goBg:#17171b;--goSh:0 8px 20px -10px rgba(0,0,0,.45);--accSh:none;--cardSh:0 1px 2px rgba(0,0,0,.05),0 4px 14px -8px rgba(0,0,0,.12);--doneGlow:rgba(255,90,31,.18);--ov:rgba(20,20,20,.35)}
+[data-theme=arcade]{--bg:#000;--s1:#0c0c0c;--s2:#1a1a1a;--line:#3d3d3d;--ink:#fafafa;--ink2:#d4d4d4;--mut:#9a9a9a;--red:#ffd60a;--red2:#b39500;--onAcc:#000;--sheet:#080808;--sw0:#3d3d3d;--bw:2px;
+ --rXL:4px;--rL:4px;--rM:3px;--rS:2px;--rP:3px;--rSh:6px;--hero:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px),#0c0c0c;
+ --goBg:#ffd60a;--goSh:5px 5px 0 #fafafa;--accSh:3px 3px 0 #fafafa;--cardSh:4px 4px 0 #262626;--doneGlow:rgba(255,214,10,.25)}
+[data-theme=arcade] .sec h2,[data-theme=arcade] .tab,[data-theme=arcade] .chip,[data-theme=arcade] .gh,[data-theme=arcade] .sh h3{text-transform:uppercase;letter-spacing:.07em}
+[data-theme=arcade] .go:active,[data-theme=arcade] .tab:active{transform:translate(3px,3px);box-shadow:none}
+[data-theme=chalk] .ov .sh{box-shadow:0 -10px 40px rgba(0,0,0,.12)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -41,21 +58,21 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .top{display:flex;align-items:center;justify-content:space-between;height:44px}
 .logo{display:flex;align-items:center;gap:10px;font:800 28px/1 BC,sans-serif;letter-spacing:.02em}
 .logo svg{width:30px;height:30px}
-.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--s1);border:1px solid var(--line)}
+.ib{width:44px;height:44px;border-radius:var(--rM);display:grid;place-items:center;background:var(--s1);border:var(--bw) solid var(--line)}
 .ib svg{width:22px;height:22px}
 .tabs{display:flex;gap:6px;margin:16px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;height:40px;padding:0 16px;border-radius:999px;background:var(--s1);border:1px solid var(--line);font-weight:600;font-size:15px;color:var(--mut)}
-.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 24px -6px rgba(255,45,63,.6)}
-.hero{margin-top:18px;padding:20px 20px 18px;border-radius:24px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,45,63,.28),transparent 55%),linear-gradient(160deg,#18181c,#0e0e11);border:1px solid var(--line);position:relative;overflow:hidden}
+.tab{flex:none;height:40px;padding:0 16px;border-radius:var(--rP);background:var(--s1);border:var(--bw) solid var(--line);font-weight:600;font-size:15px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--onAcc);box-shadow:var(--accSh)}
+.hero{margin-top:18px;padding:20px 20px 18px;border-radius:var(--rXL);background:var(--hero);border:var(--bw) solid var(--line);position:relative;overflow:hidden;box-shadow:var(--cardSh)}
 .hero .k{font-size:13px;color:var(--mut);font-weight:500}
 .hero .big{font:800 clamp(64px,22vw,104px)/.9 BC,sans-serif;margin:6px 0 4px;letter-spacing:-.02em}
-.hero .sub{font-size:15px;color:#cfcfd6;font-weight:500}
+.hero .sub{font-size:15px;color:var(--ink2);font-weight:500}
 .hero .pre{font-size:13px;color:var(--mut);margin-top:2px}
 .tl{display:flex;gap:2px;height:14px;margin-top:16px;border-radius:7px;overflow:hidden}
 .tl i{display:block;min-width:2px;border-radius:2px}
-.tl .work{background:var(--red)}.tl .rest{background:var(--rest)}.tl .prep{background:var(--prep)}.tl .cool{background:var(--cool)}.tl .crest{background:#0f8f69}
-.tl .inf{background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#7a0010 8px 16px);flex:1}
+.tl .work{background:var(--work)}.tl .rest{background:var(--rest)}.tl .prep{background:var(--prep)}.tl .cool{background:var(--cool)}.tl .crest{background:#0f8f69}
+.tl .inf{background:repeating-linear-gradient(-45deg,var(--work) 0 8px,#7a0010 8px 16px);flex:1}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--mut)}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}
@@ -63,45 +80,46 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .link{font-size:14px;font-weight:600;color:var(--red);height:36px;padding:0 4px}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
-.chip.on{border-color:var(--red);background:rgba(255,45,63,.12);color:#fff}
+.chip{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:var(--rS);background:var(--s1);border:var(--bw) solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.chip.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--ink)}
 .chip .x{width:22px;height:22px;margin-right:-6px;border-radius:7px;display:grid;place-items:center;color:var(--mut);background:var(--s2)}
 .chip .u{width:6px;height:6px;border-radius:50%;background:var(--red)}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.row{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 10px 8px 16px;border-top:1px solid var(--line)}
+.card{background:var(--s1);border:var(--bw) solid var(--line);border-radius:var(--rL);overflow:hidden;box-shadow:var(--cardSh)}
+.row{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 10px 8px 16px;border-top:var(--bw) solid var(--line)}
 .row:first-child{border-top:0}
 .row .lab{flex:1;font-weight:500;font-size:16px;display:flex;align-items:center;gap:10px}
 .dot{width:10px;height:10px;border-radius:3px;flex:none;background:var(--c,var(--mut))}
 .stp{display:flex;align-items:center;gap:4px}
-.stp button.pm{width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-size:24px;font-weight:500;line-height:1}
-.stp button.pm:active{background:var(--red);color:#fff}
-.val{min-width:76px;height:44px;text-align:center;font:700 28px/44px BC,sans-serif;border-radius:10px}
+.stp button.pm{width:44px;height:44px;border-radius:var(--rS);background:var(--s2);display:grid;place-items:center;font-size:24px;font-weight:500;line-height:1}
+.stp button.pm:active{background:var(--red);color:var(--onAcc)}
+.val{min-width:76px;height:44px;text-align:center;font:700 28px/44px BC,sans-serif;border-radius:var(--rS)}
 .val:active{background:var(--s2)}
-.item{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:10px 10px 10px 12px;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:10px 10px 10px 12px;border-top:var(--bw) solid var(--line)}
 .item:first-child{border-top:0}
-.kind{width:48px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 11px/1 Inter;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.item input{width:100%;height:44px;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:0 12px}
+.kind{width:48px;height:44px;border-radius:var(--rS);display:grid;place-items:center;font:700 11px/1 Inter;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.item input{width:100%;height:44px;background:var(--s2);border:1px solid transparent;border-radius:var(--rS);padding:0 12px}
 .item input:focus{border-color:var(--red);outline:0}
 .item .acts{display:flex;gap:4px}
-.item .sm{width:36px;height:44px;border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.item .sm{width:36px;height:44px;border-radius:var(--rS);display:grid;place-items:center;color:var(--mut)}
 .item .stp{grid-column:2/4;justify-content:flex-end}
-.add{width:100%;height:56px;border-top:1px solid var(--line);color:var(--red);font-weight:600}
+.add{width:100%;height:56px;border-top:var(--bw) solid var(--line);color:var(--red);font-weight:600}
 .hint{margin:14px 2px 0;font-size:13px;color:var(--mut);line-height:1.45}
-.install{margin-top:16px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--s1);border:1px dashed #3a3a44;font-size:14px;color:#cfcfd6}
-.install b{color:#fff}
+.install{margin-top:16px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:var(--rM);background:var(--s1);border:1px dashed var(--sw0);font-size:14px;color:var(--ink2)}
+.install b{color:var(--ink)}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:16px max(18px,var(--sar)) calc(var(--sab) + 14px) max(18px,var(--sal));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
-.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:604px;margin:0 auto;height:66px;border-radius:20px;background:linear-gradient(180deg,#ff4253,#e0102a);color:#fff;font:800 28px/1 BC,sans-serif;letter-spacing:.04em;box-shadow:0 14px 40px -10px rgba(255,45,63,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:604px;margin:0 auto;height:66px;border-radius:var(--rL);background:var(--goBg);color:var(--onAcc);font:800 28px/1 BC,sans-serif;letter-spacing:.04em;box-shadow:var(--goSh)}
+[data-theme=chalk] .go{color:#fff}
 .go:active{transform:scale(.98)}
 .go svg{width:22px;height:22px}
 
 /* ---------- RUN ---------- */
-.mix{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 74px);z-index:30;background:rgba(28,28,33,.97);border:1px solid var(--line);border-radius:20px;padding:6px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
-.mrow{display:flex;align-items:center;gap:12px;min-height:58px}.mrow+.mrow{border-top:1px solid var(--line)}.mrow>span:not(.mt){width:64px;font-weight:600}.mt.mu{background:var(--s2);color:var(--ink)}.mrow input{flex:1;accent-color:var(--red)}
-.mt{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--red);color:#fff;flex:none}.mt svg{width:22px;height:22px}
+.mix{color:#f6f6f7;position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 74px);z-index:30;background:rgba(28,28,33,.97);border:var(--bw) solid var(--line);border-radius:var(--rL);padding:6px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.mrow{display:flex;align-items:center;gap:12px;min-height:58px}.mrow+.mrow{border-top:var(--bw) solid var(--line)}.mrow>span:not(.mt){width:64px;font-weight:600}.mt.mu{background:var(--s2);color:var(--ink)}.mrow input{flex:1;accent-color:var(--red)}
+.mt{width:42px;height:42px;border-radius:var(--rS);display:grid;place-items:center;background:var(--red);color:var(--onAcc);flex:none}.mt svg{width:22px;height:22px}
 .mrow.off .mt{background:var(--s1);color:var(--mut)}.mrow.off span,.mrow.off input{opacity:.45}#mBtn.dim{opacity:.6}
-#run{position:fixed;inset:0;z-index:20;overflow:hidden;--c:var(--red);background:var(--bg);transition:background-color .35s}
+#run{position:fixed;inset:0;z-index:20;overflow:hidden;color-scheme:dark;color:#f6f6f7;--c:var(--work);background:var(--bg);transition:background-color .35s}
 #run::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--c) 38%,transparent),transparent 70%);transition:background .35s;pointer-events:none}
-#run[data-k=work]{--c:var(--red);background:#1a0306}
+#run[data-k=work]{--c:var(--work);background:#1a0306}
 #run[data-k=rest]{--c:var(--rest);background:#03140f}
 #run[data-k=crest]{--c:var(--rest);background:#03140f}
 #run[data-k=prep]{--c:var(--prep);background:#161003}
@@ -140,7 +158,7 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 .cb.main svg{width:36px;height:36px}
 .cb:active{transform:scale(.94)}
 .tapz{display:flex;gap:10px}
-.tapb{flex:1;height:60px;border-radius:18px;border:2px solid var(--c);color:#fff;font:800 24px/1 BC,sans-serif;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.tapb{flex:1;height:60px;border-radius:var(--rL);border:2px solid var(--c);color:#fff;font:800 24px/1 BC,sans-serif;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--c) 14%,transparent)}
 .tapb .n{background:var(--c);color:#000;border-radius:8px;padding:4px 8px;font-size:20px}
 .tapb.fin{flex:0 0 33%;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
 .tapb:active{transform:scale(.97)}
@@ -167,56 +185,85 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 }
 
 /* ---------- DONE ---------- */
-#done{position:fixed;inset:0;z-index:30;background:radial-gradient(90% 60% at 50% 0%,rgba(255,45,63,.35),transparent 60%),var(--bg);overflow:auto;padding:calc(var(--sat) + 40px) max(22px,var(--sar)) calc(var(--sab) + 24px) max(22px,var(--sal))}
+#done{position:fixed;inset:0;z-index:30;background:radial-gradient(90% 60% at 50% 0%,var(--doneGlow),transparent 60%),var(--bg);overflow:auto;padding:calc(var(--sat) + 40px) max(22px,var(--sar)) calc(var(--sab) + 24px) max(22px,var(--sal))}
 #done .in{max-width:520px;margin:0 auto;text-align:center}
 #done h1{margin:0;font:800 64px/1 BC,sans-serif;letter-spacing:.02em;color:var(--red);text-transform:uppercase}
 #done .t{font:800 clamp(80px,28vw,140px)/1 BC,sans-serif;margin:12px 0 0}
 #done .l{color:var(--mut);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
-.stats div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 10px}
+.stats div{background:var(--s1);border:var(--bw) solid var(--line);border-radius:var(--rM);padding:14px 10px}
 .stats b{display:block;font:700 34px/1 BC,sans-serif}
 .stats span{font-size:12px;color:var(--mut)}
-.splits{text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:20px}
-.splits div{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--line);font-size:15px}
+.splits{text-align:left;background:var(--s1);border:var(--bw) solid var(--line);border-radius:var(--rM);margin-bottom:20px}
+.splits div{display:flex;justify-content:space-between;padding:10px 16px;border-top:var(--bw) solid var(--line);font-size:15px}
 .splits div:first-child{border-top:0}
 .splits .num{font-size:20px;font-weight:700}
 .btns{display:grid;gap:10px}
-.btn2{height:56px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-weight:600}
+.btn2{height:56px;border-radius:var(--rM);background:var(--s1);border:var(--bw) solid var(--line);font-weight:600}
 
 /* ---------- SHEETS / DIALOGS ---------- */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;animation:fi .2s}
+.ov{position:fixed;inset:0;z-index:50;background:var(--ov);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;animation:fi .2s}
 @keyframes fi{from{opacity:0}}
-.sh{width:100%;max-width:560px;background:#141417;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 20px calc(var(--sab) + 20px);max-height:88vh;overflow:auto;animation:su .25s cubic-bezier(.2,.9,.3,1)}
+.sh{width:100%;max-width:560px;background:var(--sheet);border:var(--bw) solid var(--line);border-bottom:0;border-radius:var(--rSh) var(--rSh) 0 0;padding:10px 20px calc(var(--sab) + 20px);max-height:88vh;overflow:auto;animation:su .25s cubic-bezier(.2,.9,.3,1)}
 @keyframes su{from{transform:translateY(40%)}}
-.sh .grab{width:40px;height:5px;border-radius:3px;background:#3a3a44;margin:0 auto 14px}
-.shh{position:sticky;top:-10px;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#141417;margin:-10px -20px 0;padding:16px 20px 12px;border-bottom:1px solid var(--line)}.shh h3{margin:0!important}
-.okb{height:40px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.sh .grab{width:40px;height:5px;border-radius:3px;background:var(--sw0);margin:0 auto 14px}
+.shh{position:sticky;top:-10px;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--sheet);margin:-10px -20px 0;padding:16px 20px 12px;border-bottom:var(--bw) solid var(--line)}.shh h3{margin:0!important}
+.okb{height:40px;padding:0 20px;border-radius:var(--rP);background:var(--red);color:var(--onAcc);font-weight:700;font-size:16px}
 .sh h3{margin:6px 0 14px;font:700 26px/1 BC,sans-serif}
 .sh p{color:var(--mut);font-size:14px;margin:6px 0 14px}
 
-.seg{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px}.seg button{flex:1 1 28%;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font:inherit;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px}.seg button{flex:1 1 28%;min-height:40px;border-radius:var(--rS);border:var(--bw) solid var(--line);background:var(--s1);color:var(--mut);font:inherit;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onAcc)}
 .legal{margin:14px 0 0;text-align:center;font-size:13px;color:var(--mut)}.legal a{color:inherit}
-.tg{display:flex;align-items:center;gap:14px;min-height:60px;border-top:1px solid var(--line)}
+.tg{display:flex;align-items:center;gap:14px;min-height:60px;border-top:var(--bw) solid var(--line)}
 .tg:first-of-type{border-top:0}
 .tg div{flex:1}.tg small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
-.sw{position:relative;width:52px;height:32px;border-radius:16px;background:#3a3a44;flex:none;transition:background .2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw{position:relative;width:50px;height:30px;border-radius:var(--rP);background:var(--sw0);flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:var(--rP);background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:var(--red)}.sw[aria-checked=true]::after{transform:translateX(20px)}
 input[type=range]{width:100%;accent-color:var(--red);height:44px}
+[data-theme=chalk] #run{--bg:#111114;--ink:#f6f6f7;--ink2:#cfcfd6;--mut:#8d8d98;--s1:#131316;--s2:#1c1c21;--line:#2a2a31;--sw0:#3a3a44}
+.st{padding-top:0;overflow-x:hidden;overscroll-behavior:contain}.st .pg{overflow:hidden;margin:0 -4px;padding:0 4px}.st .shh{margin-bottom:14px}
+.shh .bk{background:none;border:0;color:var(--red);font:inherit;font-size:16px;font-weight:600;padding:6px 0;min-width:0;white-space:nowrap}
+.shh h4{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:17px;font-weight:700;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.grp{background:var(--s1);border:var(--bw) solid var(--line);border-radius:var(--rM);overflow:hidden;margin:0 0 14px;box-shadow:var(--cardSh)}
+.li{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;margin:0;background:none;border:0;border-top:var(--bw) solid var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.grp>.li:first-child{border-top:0}
+button.li:active{background:var(--s2)}
+.li .t{flex:1;min-width:0}.li small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3;margin-top:2px}
+.li .v{color:var(--mut);font-size:15px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .sw{flex:none}
+.chev{width:15px;height:15px;color:var(--mut);flex:none;opacity:.7}
+.ck{width:20px;height:20px;color:var(--red);flex:none}
+.ic{width:30px;height:30px;border-radius:calc(var(--rS) * .7);background:var(--ic);color:#fff;display:grid;place-items:center;flex:none}.ic svg{width:18px;height:18px}
+.li.sl{cursor:default}.li.sl .t{flex:0 0 auto;min-width:58px}.li.sl input{flex:1;height:34px;margin:0}
+.gh{font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:18px 8px 6px}
+.sh .gf{font-size:12.5px;margin:-8px 8px 14px}
+.pg.in{animation:pin .24s cubic-bezier(.2,.9,.3,1)}.pg.out{animation:pout .24s cubic-bezier(.2,.9,.3,1)}
+@keyframes pin{from{transform:translateX(36px);opacity:0}}@keyframes pout{from{transform:translateX(-36px);opacity:0}}
+.thg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thc{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:var(--rL);padding:9px;color:var(--ink);font:inherit;text-align:left;box-shadow:var(--cardSh);cursor:pointer}
+.thc[aria-pressed=true]{border-color:var(--red)}
+.thc[aria-pressed=true]::after{content:"✓";position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:var(--rP);background:var(--red);color:var(--onAcc);font-size:13px;font-weight:800;display:grid;place-items:center}
+.thp{display:block;position:relative;height:84px;border-radius:var(--rM);background:var(--hero);border:var(--bw) solid var(--line);overflow:hidden;margin-bottom:9px}
+.thp i{position:absolute;left:10px;display:block}
+.thp .b{top:12px;width:44%;height:9px;border-radius:var(--rP);background:var(--ink);opacity:.9}
+.thp .c{top:27px;width:28%;height:7px;border-radius:var(--rP);background:var(--mut)}
+.thp .a{right:10px;bottom:10px;height:24px;border-radius:var(--rP);background:var(--goBg);box-shadow:var(--accSh)}
+.thn{display:block;font-weight:700;font-size:15px;padding:0 3px 2px}
 .fld{display:flex;gap:10px;align-items:flex-end;margin:8px 0 18px}
 .fld label{flex:1;font-size:13px;color:var(--mut)}
-.fld input{display:block;width:100%;height:60px;margin-top:6px;border-radius:14px;background:var(--s2);border:1px solid var(--line);text-align:center;font:700 32px/1 BC,sans-serif}
+.fld input{display:block;width:100%;height:60px;margin-top:6px;border-radius:var(--rM);background:var(--s2);border:var(--bw) solid var(--line);text-align:center;font:700 32px/1 BC,sans-serif}
 .fld input.txt{font:500 18px Inter;text-align:left;padding:0 14px}
 .fld .colon{font:700 32px/60px BC;color:var(--mut)}
 .dbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dbtn button{height:54px;border-radius:14px;background:var(--s2);font-weight:600}
-.dbtn button.p{background:var(--red);color:#fff}
-.subb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}.btn2.p{background:var(--red);border-color:var(--red);color:#fff}
+.dbtn button{height:54px;border-radius:var(--rM);background:var(--s2);font-weight:600}
+.dbtn button.p{background:var(--red);color:var(--onAcc)}
+.subb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}.btn2.p{background:var(--red);border-color:var(--red);color:var(--onAcc)}
 .pw{text-align:center;padding-top:22px}.pwlogo svg{width:56px;height:56px}.pw h3{margin:10px 0 8px;font-size:30px;line-height:1.05}
 .pw .pwp{font-size:18px!important;font-weight:700;color:var(--ink)!important;margin:0 0 18px!important}.pwl{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:grid;gap:10px}.pwl li{display:flex;gap:10px;align-items:flex-start;font-size:15px}.pwl svg{width:20px;height:20px;flex:none;color:var(--rest);margin-top:1px}
-.pwt{list-style:none;margin:0 0 18px;padding:14px 16px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;display:grid;gap:10px}.pwt li{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}.pwt b{color:var(--red)}
+.pwt{list-style:none;margin:0 0 18px;padding:14px 16px;text-align:left;background:var(--s1);border:var(--bw) solid var(--line);border-radius:var(--rM);display:grid;gap:10px}.pwt li{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}.pwt b{color:var(--red)}
 .pw .go{height:58px;font-size:22px}.pwf{font-size:12px!important;line-height:1.4;margin:12px 0 6px!important}.pwk{font-size:13px!important;margin:6px 0 12px!important}.pwk a,.pwk button{color:var(--ink);text-decoration:underline;font-size:13px}
-.pwl8{width:100%}.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 100px);transform:translateX(-50%);z-index:90;background:#2a2a31;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.pwl8{width:100%}.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 100px);transform:translateX(-50%);z-index:90;background:#2a2a31;color:#fff;padding:12px 18px;border-radius:var(--rM);font-size:14px;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -283,13 +330,13 @@ const pad=n=>String(n).padStart(2,'0');
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`}
 function fmtS(s){if(s===Infinity)return '∞';if(s<60)return s+' s';if(s%60===0&&s<3600)return s/60+' min';return fmt(s)}
 
-const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'',moti:true,vol:.9,vvol:1,lang:'en',duck:true,bg:true},LS.get('set',{}));
+const set=Object.assign({beep:true,voice:true,half:false,silent:false,notif:true,pack:'ring',coach:'',moti:true,vol:.9,vvol:1,lang:'en',duck:true,bg:true,theme:'pulse'},LS.get('set',{}));
 /* 1.0.0: the iPhone speech voice is replaced by the recorded French coach */
 if(set.coach==='fr')set.coach='camille';
 /* ---------- languages ---------- */
 const LANGS=[['en','English'],['fr','Français'],['es','Español'],['it','Italiano'],['de','Deutsch']];
 const TX={
-en:{bgT:"Keep going in the background",bgS:"During a workout, sounds and voice keep playing when you switch to another app or lock the screen.",duckT:"Lower the music during cues",duckS:"Spotify or YouTube Music fades down gently just before each cue and comes back right after. Cues also play in silent mode.",pwIn1M:"In 1 month",pw2Before:"2 days before",subT:"Subscription",pwTitle:"Try Pulse Timer free for 1 month",pwTitleNo:"Keep training with Pulse Timer",pwB1:"All modes: Tabata, EMOM, AMRAP, For Time, circuits",pwB2:"Voice coach in 5 languages, your music keeps playing",pwB3:"No ads, no account, no tracking",pwToday:"Today",pwTodayS:"Full access, free",pwDay:"Day {d}",pwRemindS:"A reminder before your trial ends",pwThenS:"{p} per year, cancel anytime",pwBtnTrial:"Start my free month",pwBtnSub:"Subscribe – {p} per year",pwFine:"1 month free, then {p} per year. Renews automatically unless cancelled at least 24 hours before the end of the current period, in Settings › Apple Account › Subscriptions.",pwFineNo:"{p} per year. Renews automatically unless cancelled at least 24 hours before the end of the current period, in Settings › Apple Account › Subscriptions.",restore:"Restore purchases",terms:"Terms of Use",privacy:"Privacy Policy",later:"Not now",stTrial:"Free trial: {n} days left",stTrialThen:"Then {p} per year from {date}",stEnds:"Ends on {date}, will not renew",stActive:"Active",stRenews:"Renews on {date} for {p}",stNone:"No active subscription",stNoneS:"{p} per year",stNoneTrial:"1 month free, then {p} per year",manage:"Manage subscription",subscribe:"See the offer",pwErr:"The App Store is not reachable. Try again later.",pwPending:"Purchase pending approval.",restoreNone:"No subscription found for this Apple Account.",nTrialT:"Your free month ends in 2 days",nTrialB:"Then {p} per year. You can cancel in Settings › Apple Account › Subscriptions.",
+en:{volH:"Volume",thTheme:"Theme",thIce:"Ice",thChalk:"Chalk",gAudio:"Audio",gWorkout:"During the workout",gMore:"Extra cues",off:"Off",packsH:"Sound pack",coachS:"Spoken countdown, start, rest, halfway… The voices of your language come first.",bgT:"Keep going in the background",bgS:"During a workout, sounds and voice keep playing when you switch to another app or lock the screen.",duckT:"Lower the music during cues",duckS:"Spotify or YouTube Music fades down gently just before each cue and comes back right after. Cues also play in silent mode.",pwIn1M:"In 1 month",pw2Before:"2 days before",subT:"Subscription",pwTitle:"Try Pulse Timer free for 1 month",pwTitleNo:"Keep training with Pulse Timer",pwB1:"All modes: Tabata, EMOM, AMRAP, For Time, circuits",pwB2:"Voice coach in 5 languages, your music keeps playing",pwB3:"No ads, no account, no tracking",pwToday:"Today",pwTodayS:"Full access, free",pwDay:"Day {d}",pwRemindS:"A reminder before your trial ends",pwThenS:"{p} per year, cancel anytime",pwBtnTrial:"Start my free month",pwBtnSub:"Subscribe – {p} per year",pwFine:"1 month free, then {p} per year. Renews automatically unless cancelled at least 24 hours before the end of the current period, in Settings › Apple Account › Subscriptions.",pwFineNo:"{p} per year. Renews automatically unless cancelled at least 24 hours before the end of the current period, in Settings › Apple Account › Subscriptions.",restore:"Restore purchases",terms:"Terms of Use",privacy:"Privacy Policy",later:"Not now",stTrial:"Free trial: {n} days left",stTrialThen:"Then {p} per year from {date}",stEnds:"Ends on {date}, will not renew",stActive:"Active",stRenews:"Renews on {date} for {p}",stNone:"No active subscription",stNoneS:"{p} per year",stNoneTrial:"1 month free, then {p} per year",manage:"Manage subscription",subscribe:"See the offer",pwErr:"The App Store is not reachable. Try again later.",pwPending:"Purchase pending approval.",restoreNone:"No subscription found for this Apple Account.",nTrialT:"Your free month ends in 2 days",nTrialB:"Then {p} per year. You can cancel in Settings › Apple Account › Subscriptions.",
  settings:"Settings",presets:"Presets",savePlus:"+ Save",session:"Workout settings",install:"To install it: in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen, like a real app.",start:"START",stop:"Stop",volume:"Volume",voice:"Voice",sounds:"Sounds",voiceVol:"Voice volume",soundVol:"Sound volume",plusRound:"+1 ROUND",finBtn:"DONE",prev:"Previous",pause:"Pause",next:"Next",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuit",
  fWork:"Work",fRest:"Rest",fRounds:"Rounds",fCycles:"Cycles",fCycleRest:"Rest between cycles",fPrep:"Get ready",fCool:"Cool-down",fEvery:"Every",fDur:"Duration",fCap:"Time cap (0 = none)",fSets:"Circuit rounds",fSetRest:"Rest between rounds",
@@ -303,7 +350,7 @@ en:{bgT:"Keep going in the background",bgS:"During a workout, sounds and voice k
  exercises:"Exercises",exName:"Exercise name",addEx:"+ Add an exercise",kWork:"GO",kRest:"REST",type:"Type",name:"Name",up:"Move up",del:"Delete",less:"Less",more:"More",
  minutes:"Minutes",seconds:"Seconds",number:"Number",ok:"OK",cancel:"Cancel",durationDef:"Duration",
  delQ:"Delete “{n}”?",delBody:"This preset will be removed from this device.",saveTitle:"Save preset",saveBody:"Saves the current {m} settings.",saveName:"Name",savePh:"E.g. Thursday legs",myPreset:"My preset",save:"Save",
- language:"Language",sndT:"Sounds",sndS:"3-2-1 countdown and start signal",coachT:"Voice coach",coachS:"Spoken countdown, start, rest, halfway… Pick a voice: voices for other languages are listed too.",motiT:"Motivation lines",motiS:"Encouragement during the effort, in the coach’s voice.",halfT:"Halfway cue",halfS:"Sound and spoken cue at halfway, for intervals of 20 s or more",silentT:"Play in silent mode",silentN:"Ignores the iPhone’s silent mode. Your music keeps playing.",silentW:"Ignores the iPhone’s silent mode. May pause your music.",notifT:"Lock screen alerts",notifS:"Sound and notification at each phase change while the app is in the background",sndVolT:"Sound volume",voiceVolT:"Voice volume",
+ language:"Language",sndT:"Sounds",sndS:"3-2-1 countdown and start signal",coachT:"Voice coach",motiT:"Motivation lines",motiS:"Encouragement during the effort, in the coach’s voice.",halfT:"Halfway cue",halfS:"Sound and spoken cue at halfway, for intervals of 20 s or more",silentT:"Play in silent mode",silentN:"Ignores the iPhone’s silent mode. Your music keeps playing.",silentW:"Ignores the iPhone’s silent mode. May pause your music.",notifT:"Lock screen alerts",notifS:"Sound and notification at each phase change while the app is in the background",sndVolT:"Sound volume",voiceVolT:"Voice volume",
  packRing:"Ring",packDoux:"Soft",packRetro:"Retro",
  pPrep:"Get ready",pWork:"Work",pRest:"Rest",pBlock:"Block break",pCool:"Cool-down",pInterval:"Interval",pRoundRest:"Round break",
  iTour:"Round {r}/{R}",iEx:"Exercise {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Block {c}/{C}",iBlockDone:"Block {c}/{C} done",iFast:"As fast as possible",iMax:"Max rounds",iPrep:"Starting in…",
@@ -313,7 +360,7 @@ en:{bgT:"Keep going in the background",bgS:"During a workout, sounds and voice k
  nDone:"Finished",nDoneB:"Great job! Workout complete.",
  bTab4:"Tabata × 4 blocks",bBox:"Boxing 3 min",bNoLim:"No limit",bFull:"Full body",bCali:"Calisthenics (sets & reps)",
  xBurpees:"Burpees",xJump:"Jump squats",xClimb:"Mountain climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Pull-ups",xPush:"Push-ups",xRest:"Rest"},
-fr:{bgT:"Continuer en arrière-plan",bgS:"Pendant une séance, les sons et la voix continuent quand tu passes sur une autre app ou verrouilles l’écran.",duckT:"Baisser la musique pendant les annonces",duckS:"Spotify ou YouTube Music baisse en douceur juste avant chaque annonce et revient juste après. Les annonces sonnent aussi en mode silencieux.",pwIn1M:"Dans 1 mois",pw2Before:"2 jours avant",subT:"Abonnement",pwTitle:"Essaie Pulse Timer gratuitement pendant 1 mois",pwTitleNo:"Continue à t’entraîner avec Pulse Timer",pwB1:"Tous les modes : Tabata, EMOM, AMRAP, For Time, circuits",pwB2:"Coach vocal en 5 langues, ta musique continue",pwB3:"Sans pub, sans compte, sans suivi",pwToday:"Aujourd’hui",pwTodayS:"Accès complet, gratuit",pwDay:"Jour {d}",pwRemindS:"Un rappel avant la fin de l’essai",pwThenS:"{p} par an, annulable à tout moment",pwBtnTrial:"Commencer mon mois gratuit",pwBtnSub:"S’abonner – {p} par an",pwFine:"1 mois gratuit, puis {p} par an. Renouvellement automatique sauf annulation au moins 24 h avant la fin de la période en cours, dans Réglages › Compte Apple › Abonnements.",pwFineNo:"{p} par an. Renouvellement automatique sauf annulation au moins 24 h avant la fin de la période en cours, dans Réglages › Compte Apple › Abonnements.",restore:"Restaurer les achats",terms:"Conditions d’utilisation",privacy:"Confidentialité",later:"Plus tard",stTrial:"Essai gratuit : encore {n} jours",stTrialThen:"Puis {p} par an dès le {date}",stEnds:"Se termine le {date}, sans renouvellement",stActive:"Actif",stRenews:"Renouvellement le {date} pour {p}",stNone:"Aucun abonnement actif",stNoneS:"{p} par an",stNoneTrial:"1 mois gratuit, puis {p} par an",manage:"Gérer l’abonnement",subscribe:"Voir l’offre",pwErr:"L’App Store est injoignable. Réessaie plus tard.",pwPending:"Achat en attente d’approbation.",restoreNone:"Aucun abonnement trouvé pour ce compte Apple.",nTrialT:"Ton mois gratuit se termine dans 2 jours",nTrialB:"Ensuite {p} par an. Tu peux annuler dans Réglages › Compte Apple › Abonnements.",
+fr:{volH:"Volume",thTheme:"Thème",thIce:"Glace",thChalk:"Craie",gAudio:"Audio",gWorkout:"Pendant la séance",gMore:"Annonces en plus",off:"Désactivé",packsH:"Pack de sons",coachS:"Décompte, départ, repos, mi-parcours… annoncés à voix haute. Les voix de ta langue sont en premier.",bgT:"Continuer en arrière-plan",bgS:"Pendant une séance, les sons et la voix continuent quand tu passes sur une autre app ou verrouilles l’écran.",duckT:"Baisser la musique pendant les annonces",duckS:"Spotify ou YouTube Music baisse en douceur juste avant chaque annonce et revient juste après. Les annonces sonnent aussi en mode silencieux.",pwIn1M:"Dans 1 mois",pw2Before:"2 jours avant",subT:"Abonnement",pwTitle:"Essaie Pulse Timer gratuitement pendant 1 mois",pwTitleNo:"Continue à t’entraîner avec Pulse Timer",pwB1:"Tous les modes : Tabata, EMOM, AMRAP, For Time, circuits",pwB2:"Coach vocal en 5 langues, ta musique continue",pwB3:"Sans pub, sans compte, sans suivi",pwToday:"Aujourd’hui",pwTodayS:"Accès complet, gratuit",pwDay:"Jour {d}",pwRemindS:"Un rappel avant la fin de l’essai",pwThenS:"{p} par an, annulable à tout moment",pwBtnTrial:"Commencer mon mois gratuit",pwBtnSub:"S’abonner – {p} par an",pwFine:"1 mois gratuit, puis {p} par an. Renouvellement automatique sauf annulation au moins 24 h avant la fin de la période en cours, dans Réglages › Compte Apple › Abonnements.",pwFineNo:"{p} par an. Renouvellement automatique sauf annulation au moins 24 h avant la fin de la période en cours, dans Réglages › Compte Apple › Abonnements.",restore:"Restaurer les achats",terms:"Conditions d’utilisation",privacy:"Confidentialité",later:"Plus tard",stTrial:"Essai gratuit : encore {n} jours",stTrialThen:"Puis {p} par an dès le {date}",stEnds:"Se termine le {date}, sans renouvellement",stActive:"Actif",stRenews:"Renouvellement le {date} pour {p}",stNone:"Aucun abonnement actif",stNoneS:"{p} par an",stNoneTrial:"1 mois gratuit, puis {p} par an",manage:"Gérer l’abonnement",subscribe:"Voir l’offre",pwErr:"L’App Store est injoignable. Réessaie plus tard.",pwPending:"Achat en attente d’approbation.",restoreNone:"Aucun abonnement trouvé pour ce compte Apple.",nTrialT:"Ton mois gratuit se termine dans 2 jours",nTrialB:"Ensuite {p} par an. Tu peux annuler dans Réglages › Compte Apple › Abonnements.",
  settings:"Réglages",presets:"Presets",savePlus:"+ Enregistrer",session:"Réglages de la séance",install:"Pour l’installer : dans Safari, touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>. Elle s’ouvrira en plein écran, comme une vraie app.",start:"DÉMARRER",stop:"Arrêter",volume:"Volume",voice:"Voix",sounds:"Sons",voiceVol:"Volume de la voix",soundVol:"Volume des sons",plusRound:"+1 ROUND",finBtn:"FINI",prev:"Précédent",pause:"Pause",next:"Suivant",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuit",
  fWork:"Travail",fRest:"Repos",fRounds:"Rounds",fCycles:"Cycles",fCycleRest:"Repos entre cycles",fPrep:"Préparation",fCool:"Retour au calme",fEvery:"Toutes les",fDur:"Durée",fCap:"Time cap (0 = aucun)",fSets:"Tours du circuit",fSetRest:"Repos entre tours",
@@ -327,7 +374,7 @@ fr:{bgT:"Continuer en arrière-plan",bgS:"Pendant une séance, les sons et la vo
  exercises:"Exercices",exName:"Nom de l’exercice",addEx:"+ Ajouter un exercice",kWork:"GO",kRest:"REPOS",type:"Type",name:"Nom",up:"Monter",del:"Supprimer",less:"Moins",more:"Plus",
  minutes:"Minutes",seconds:"Secondes",number:"Nombre",ok:"Valider",cancel:"Annuler",durationDef:"Durée",
  delQ:"Supprimer « {n} » ?",delBody:"Ce preset sera effacé de cet appareil.",saveTitle:"Enregistrer le preset",saveBody:"Sauvegarde les réglages actuels du mode {m}.",saveName:"Nom",savePh:"Ex. Jambes du jeudi",myPreset:"Mon preset",save:"Enregistrer",
- language:"Langue",sndT:"Sons",sndS:"Décompte 3-2-1 et signal de départ",coachT:"Coach vocal",coachS:"Décompte, départ, repos, mi-parcours… annoncés à voix haute. Choisis la voix : celles des autres langues sont aussi proposées.",motiT:"Voix de motivation",motiS:"Encouragements pendant l’effort, avec la voix du coach.",halfT:"Annonce à mi-parcours",halfS:"Son et annonce vocale à mi-parcours, pour les intervalles de 20 s et plus",silentT:"Jouer même en mode silencieux",silentN:"Ignore le mode silencieux de l’iPhone. Ta musique continue.",silentW:"Ignore le mode silencieux de l’iPhone. Peut mettre ta musique en pause.",notifT:"Alertes écran verrouillé",notifS:"Son et notification à chaque changement de phase quand l’app est en arrière-plan",sndVolT:"Volume des sons",voiceVolT:"Volume de la voix",
+ language:"Langue",sndT:"Sons",sndS:"Décompte 3-2-1 et signal de départ",coachT:"Coach vocal",motiT:"Voix de motivation",motiS:"Encouragements pendant l’effort, avec la voix du coach.",halfT:"Annonce à mi-parcours",halfS:"Son et annonce vocale à mi-parcours, pour les intervalles de 20 s et plus",silentT:"Jouer même en mode silencieux",silentN:"Ignore le mode silencieux de l’iPhone. Ta musique continue.",silentW:"Ignore le mode silencieux de l’iPhone. Peut mettre ta musique en pause.",notifT:"Alertes écran verrouillé",notifS:"Son et notification à chaque changement de phase quand l’app est en arrière-plan",sndVolT:"Volume des sons",voiceVolT:"Volume de la voix",
  packRing:"Ring",packDoux:"Doux",packRetro:"Rétro",
  pPrep:"Prépare-toi",pWork:"Travail",pRest:"Repos",pBlock:"Pause bloc",pCool:"Retour au calme",pInterval:"Intervalle",pRoundRest:"Pause tour",
  iTour:"Tour {r}/{R}",iEx:"Exercice {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Bloc {c}/{C}",iBlockDone:"Bloc {c}/{C} terminé",iFast:"Le plus vite possible",iMax:"Max de rounds",iPrep:"C’est parti dans…",
@@ -337,7 +384,7 @@ fr:{bgT:"Continuer en arrière-plan",bgS:"Pendant une séance, les sons et la vo
  nDone:"Terminé",nDoneB:"Bravo ! Séance terminée.",
  bTab4:"Tabata × 4 blocs",bBox:"Boxe 3 min",bNoLim:"Sans limite",bFull:"Full body",bCali:"Callisthénie (séries et répétitions)",
  xBurpees:"Burpees",xJump:"Squats sautés",xClimb:"Mountain climbers",xMuscle:"Muscle-ups",xDips:"Dips",xPull:"Tractions",xPush:"Pompes",xRest:"Repos"},
-es:{bgT:"Seguir en segundo plano",bgS:"Durante el entrenamiento, los sonidos y la voz siguen sonando cuando cambias de app o bloqueas la pantalla.",duckT:"Bajar la música durante los avisos",duckS:"Spotify o YouTube Music baja suavemente justo antes de cada aviso y vuelve justo después. Los avisos también suenan en modo silencio.",pwIn1M:"En 1 mes",pw2Before:"2 días antes",subT:"Suscripción",pwTitle:"Prueba Pulse Timer gratis durante 1 mes",pwTitleNo:"Sigue entrenando con Pulse Timer",pwB1:"Todos los modos: Tabata, EMOM, AMRAP, For Time, circuitos",pwB2:"Entrenador por voz en 5 idiomas, tu música sigue sonando",pwB3:"Sin anuncios, sin cuenta, sin rastreo",pwToday:"Hoy",pwTodayS:"Acceso completo, gratis",pwDay:"Día {d}",pwRemindS:"Un aviso antes de que acabe la prueba",pwThenS:"{p} al año, cancela cuando quieras",pwBtnTrial:"Empezar mi mes gratis",pwBtnSub:"Suscribirse – {p} al año",pwFine:"1 mes gratis y luego {p} al año. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes del final del periodo actual, en Ajustes › Cuenta de Apple › Suscripciones.",pwFineNo:"{p} al año. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes del final del periodo actual, en Ajustes › Cuenta de Apple › Suscripciones.",restore:"Restaurar compras",terms:"Condiciones de uso",privacy:"Privacidad",later:"Ahora no",stTrial:"Prueba gratis: quedan {n} días",stTrialThen:"Después, {p} al año desde el {date}",stEnds:"Termina el {date}, sin renovación",stActive:"Activa",stRenews:"Se renueva el {date} por {p}",stNone:"Ninguna suscripción activa",stNoneS:"{p} al año",stNoneTrial:"1 mes gratis y luego {p} al año",manage:"Gestionar suscripción",subscribe:"Ver la oferta",pwErr:"No se puede conectar con la App Store. Inténtalo más tarde.",pwPending:"Compra pendiente de aprobación.",restoreNone:"No se encontró ninguna suscripción para esta cuenta de Apple.",nTrialT:"Tu mes gratis termina en 2 días",nTrialB:"Después, {p} al año. Puedes cancelar en Ajustes › Cuenta de Apple › Suscripciones.",
+es:{volH:"Volumen",thTheme:"Tema",thIce:"Hielo",thChalk:"Tiza",gAudio:"Audio",gWorkout:"Durante el entrenamiento",gMore:"Avisos extra",off:"Desactivado",packsH:"Paquete de sonidos",coachS:"Cuenta atrás, inicio, descanso, mitad… anunciados en voz alta. Las voces de tu idioma aparecen primero.",bgT:"Seguir en segundo plano",bgS:"Durante el entrenamiento, los sonidos y la voz siguen sonando cuando cambias de app o bloqueas la pantalla.",duckT:"Bajar la música durante los avisos",duckS:"Spotify o YouTube Music baja suavemente justo antes de cada aviso y vuelve justo después. Los avisos también suenan en modo silencio.",pwIn1M:"En 1 mes",pw2Before:"2 días antes",subT:"Suscripción",pwTitle:"Prueba Pulse Timer gratis durante 1 mes",pwTitleNo:"Sigue entrenando con Pulse Timer",pwB1:"Todos los modos: Tabata, EMOM, AMRAP, For Time, circuitos",pwB2:"Entrenador por voz en 5 idiomas, tu música sigue sonando",pwB3:"Sin anuncios, sin cuenta, sin rastreo",pwToday:"Hoy",pwTodayS:"Acceso completo, gratis",pwDay:"Día {d}",pwRemindS:"Un aviso antes de que acabe la prueba",pwThenS:"{p} al año, cancela cuando quieras",pwBtnTrial:"Empezar mi mes gratis",pwBtnSub:"Suscribirse – {p} al año",pwFine:"1 mes gratis y luego {p} al año. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes del final del periodo actual, en Ajustes › Cuenta de Apple › Suscripciones.",pwFineNo:"{p} al año. Se renueva automáticamente salvo que lo canceles al menos 24 horas antes del final del periodo actual, en Ajustes › Cuenta de Apple › Suscripciones.",restore:"Restaurar compras",terms:"Condiciones de uso",privacy:"Privacidad",later:"Ahora no",stTrial:"Prueba gratis: quedan {n} días",stTrialThen:"Después, {p} al año desde el {date}",stEnds:"Termina el {date}, sin renovación",stActive:"Activa",stRenews:"Se renueva el {date} por {p}",stNone:"Ninguna suscripción activa",stNoneS:"{p} al año",stNoneTrial:"1 mes gratis y luego {p} al año",manage:"Gestionar suscripción",subscribe:"Ver la oferta",pwErr:"No se puede conectar con la App Store. Inténtalo más tarde.",pwPending:"Compra pendiente de aprobación.",restoreNone:"No se encontró ninguna suscripción para esta cuenta de Apple.",nTrialT:"Tu mes gratis termina en 2 días",nTrialB:"Después, {p} al año. Puedes cancelar en Ajustes › Cuenta de Apple › Suscripciones.",
  settings:"Ajustes",presets:"Plantillas",savePlus:"+ Guardar",session:"Ajustes del entrenamiento",install:"Para instalarla: en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, como una app de verdad.",start:"EMPEZAR",stop:"Detener",volume:"Volumen",voice:"Voz",sounds:"Sonidos",voiceVol:"Volumen de la voz",soundVol:"Volumen de los sonidos",plusRound:"+1 RONDA",finBtn:"TERMINÉ",prev:"Anterior",pause:"Pausa",next:"Siguiente",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuito",
  fWork:"Trabajo",fRest:"Descanso",fRounds:"Rondas",fCycles:"Ciclos",fCycleRest:"Descanso entre ciclos",fPrep:"Preparación",fCool:"Vuelta a la calma",fEvery:"Cada",fDur:"Duración",fCap:"Time cap (0 = sin límite)",fSets:"Vueltas al circuito",fSetRest:"Descanso entre vueltas",
@@ -351,7 +398,7 @@ es:{bgT:"Seguir en segundo plano",bgS:"Durante el entrenamiento, los sonidos y l
  exercises:"Ejercicios",exName:"Nombre del ejercicio",addEx:"+ Añadir ejercicio",kWork:"GO",kRest:"DESC.",type:"Tipo",name:"Nombre",up:"Subir",del:"Eliminar",less:"Menos",more:"Más",
  minutes:"Minutos",seconds:"Segundos",number:"Número",ok:"Aceptar",cancel:"Cancelar",durationDef:"Duración",
  delQ:"¿Eliminar «{n}»?",delBody:"Esta plantilla se borrará de este dispositivo.",saveTitle:"Guardar plantilla",saveBody:"Guarda los ajustes actuales del modo {m}.",saveName:"Nombre",savePh:"Ej. Piernas del jueves",myPreset:"Mi plantilla",save:"Guardar",
- language:"Idioma",sndT:"Sonidos",sndS:"Cuenta atrás 3-2-1 y señal de inicio",coachT:"Entrenador por voz",coachS:"Cuenta atrás, inicio, descanso, mitad… anunciados en voz alta. Elige la voz: también aparecen las de otros idiomas.",motiT:"Frases de motivación",motiS:"Ánimos durante el esfuerzo, con la voz del entrenador.",halfT:"Aviso a mitad",halfS:"Sonido y aviso por voz a mitad de los intervalos de 20 s o más",silentT:"Sonar en modo silencio",silentN:"Ignora el modo silencio del iPhone. Tu música sigue sonando.",silentW:"Ignora el modo silencio del iPhone. Puede pausar tu música.",notifT:"Avisos con pantalla bloqueada",notifS:"Sonido y notificación en cada cambio de fase cuando la app está en segundo plano",sndVolT:"Volumen de los sonidos",voiceVolT:"Volumen de la voz",
+ language:"Idioma",sndT:"Sonidos",sndS:"Cuenta atrás 3-2-1 y señal de inicio",coachT:"Entrenador por voz",motiT:"Frases de motivación",motiS:"Ánimos durante el esfuerzo, con la voz del entrenador.",halfT:"Aviso a mitad",halfS:"Sonido y aviso por voz a mitad de los intervalos de 20 s o más",silentT:"Sonar en modo silencio",silentN:"Ignora el modo silencio del iPhone. Tu música sigue sonando.",silentW:"Ignora el modo silencio del iPhone. Puede pausar tu música.",notifT:"Avisos con pantalla bloqueada",notifS:"Sonido y notificación en cada cambio de fase cuando la app está en segundo plano",sndVolT:"Volumen de los sonidos",voiceVolT:"Volumen de la voz",
  packRing:"Ring",packDoux:"Suave",packRetro:"Retro",
  pPrep:"Prepárate",pWork:"Trabajo",pRest:"Descanso",pBlock:"Pausa entre bloques",pCool:"Vuelta a la calma",pInterval:"Intervalo",pRoundRest:"Pausa entre vueltas",
  iTour:"Vuelta {r}/{R}",iEx:"Ejercicio {i}/{I}",iRound:"Ronda {r}/{R}",iBlock:"Bloque {c}/{C}",iBlockDone:"Bloque {c}/{C} terminado",iFast:"Lo más rápido posible",iMax:"Máximo de rondas",iPrep:"Empezamos en…",
@@ -361,7 +408,7 @@ es:{bgT:"Seguir en segundo plano",bgS:"Durante el entrenamiento, los sonidos y l
  nDone:"Terminado",nDoneB:"¡Bien hecho! Entrenamiento completado.",
  bTab4:"Tabata × 4 bloques",bBox:"Boxeo 3 min",bNoLim:"Sin límite",bFull:"Cuerpo completo",bCali:"Calistenia (series y repeticiones)",
  xBurpees:"Burpees",xJump:"Sentadillas con salto",xClimb:"Escaladores",xMuscle:"Muscle-ups",xDips:"Fondos",xPull:"Dominadas",xPush:"Flexiones",xRest:"Descanso"},
-it:{bgT:"Continua in background",bgS:"Durante l’allenamento, suoni e voce continuano quando passi a un’altra app o blocchi lo schermo.",duckT:"Abbassa la musica durante gli annunci",duckS:"Spotify o YouTube Music si abbassa dolcemente poco prima di ogni annuncio e torna subito dopo. Gli annunci suonano anche in modalità silenziosa.",pwIn1M:"Tra 1 mese",pw2Before:"2 giorni prima",subT:"Abbonamento",pwTitle:"Prova Pulse Timer gratis per 1 mese",pwTitleNo:"Continua ad allenarti con Pulse Timer",pwB1:"Tutte le modalità: Tabata, EMOM, AMRAP, For Time, circuiti",pwB2:"Coach vocale in 5 lingue, la tua musica continua",pwB3:"Niente pubblicità, account o tracciamento",pwToday:"Oggi",pwTodayS:"Accesso completo, gratis",pwDay:"Giorno {d}",pwRemindS:"Un promemoria prima della fine della prova",pwThenS:"{p} all’anno, disdici quando vuoi",pwBtnTrial:"Inizia il mese gratuito",pwBtnSub:"Abbonati – {p} all’anno",pwFine:"1 mese gratis, poi {p} all’anno. Si rinnova automaticamente se non disdici almeno 24 ore prima della fine del periodo in corso, in Impostazioni › Account Apple › Abbonamenti.",pwFineNo:"{p} all’anno. Si rinnova automaticamente se non disdici almeno 24 ore prima della fine del periodo in corso, in Impostazioni › Account Apple › Abbonamenti.",restore:"Ripristina acquisti",terms:"Condizioni d’uso",privacy:"Privacy",later:"Non ora",stTrial:"Prova gratuita: mancano {n} giorni",stTrialThen:"Poi {p} all’anno dal {date}",stEnds:"Termina il {date}, senza rinnovo",stActive:"Attivo",stRenews:"Si rinnova il {date} a {p}",stNone:"Nessun abbonamento attivo",stNoneS:"{p} all’anno",stNoneTrial:"1 mese gratis, poi {p} all’anno",manage:"Gestisci abbonamento",subscribe:"Vedi l’offerta",pwErr:"L’App Store non è raggiungibile. Riprova più tardi.",pwPending:"Acquisto in attesa di approvazione.",restoreNone:"Nessun abbonamento trovato per questo Account Apple.",nTrialT:"Il tuo mese gratuito finisce tra 2 giorni",nTrialB:"Poi {p} all’anno. Puoi disdire in Impostazioni › Account Apple › Abbonamenti.",
+it:{volH:"Volume",thTheme:"Tema",thIce:"Ghiaccio",thChalk:"Gesso",gAudio:"Audio",gWorkout:"Durante l’allenamento",gMore:"Annunci extra",off:"Disattivato",packsH:"Pacchetto di suoni",coachS:"Conto alla rovescia, via, recupero, metà… annunciati a voce. Le voci della tua lingua sono in cima.",bgT:"Continua in background",bgS:"Durante l’allenamento, suoni e voce continuano quando passi a un’altra app o blocchi lo schermo.",duckT:"Abbassa la musica durante gli annunci",duckS:"Spotify o YouTube Music si abbassa dolcemente poco prima di ogni annuncio e torna subito dopo. Gli annunci suonano anche in modalità silenziosa.",pwIn1M:"Tra 1 mese",pw2Before:"2 giorni prima",subT:"Abbonamento",pwTitle:"Prova Pulse Timer gratis per 1 mese",pwTitleNo:"Continua ad allenarti con Pulse Timer",pwB1:"Tutte le modalità: Tabata, EMOM, AMRAP, For Time, circuiti",pwB2:"Coach vocale in 5 lingue, la tua musica continua",pwB3:"Niente pubblicità, account o tracciamento",pwToday:"Oggi",pwTodayS:"Accesso completo, gratis",pwDay:"Giorno {d}",pwRemindS:"Un promemoria prima della fine della prova",pwThenS:"{p} all’anno, disdici quando vuoi",pwBtnTrial:"Inizia il mese gratuito",pwBtnSub:"Abbonati – {p} all’anno",pwFine:"1 mese gratis, poi {p} all’anno. Si rinnova automaticamente se non disdici almeno 24 ore prima della fine del periodo in corso, in Impostazioni › Account Apple › Abbonamenti.",pwFineNo:"{p} all’anno. Si rinnova automaticamente se non disdici almeno 24 ore prima della fine del periodo in corso, in Impostazioni › Account Apple › Abbonamenti.",restore:"Ripristina acquisti",terms:"Condizioni d’uso",privacy:"Privacy",later:"Non ora",stTrial:"Prova gratuita: mancano {n} giorni",stTrialThen:"Poi {p} all’anno dal {date}",stEnds:"Termina il {date}, senza rinnovo",stActive:"Attivo",stRenews:"Si rinnova il {date} a {p}",stNone:"Nessun abbonamento attivo",stNoneS:"{p} all’anno",stNoneTrial:"1 mese gratis, poi {p} all’anno",manage:"Gestisci abbonamento",subscribe:"Vedi l’offerta",pwErr:"L’App Store non è raggiungibile. Riprova più tardi.",pwPending:"Acquisto in attesa di approvazione.",restoreNone:"Nessun abbonamento trovato per questo Account Apple.",nTrialT:"Il tuo mese gratuito finisce tra 2 giorni",nTrialB:"Poi {p} all’anno. Puoi disdire in Impostazioni › Account Apple › Abbonamenti.",
  settings:"Impostazioni",presets:"Preset",savePlus:"+ Salva",session:"Impostazioni dell’allenamento",install:"Per installarla: in Safari, tocca <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>. Si aprirà a schermo intero, come una vera app.",start:"INIZIA",stop:"Interrompi",volume:"Volume",voice:"Voce",sounds:"Suoni",voiceVol:"Volume della voce",soundVol:"Volume dei suoni",plusRound:"+1 ROUND",finBtn:"FINITO",prev:"Precedente",pause:"Pausa",next:"Successivo",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Circuito",
  fWork:"Lavoro",fRest:"Recupero",fRounds:"Round",fCycles:"Cicli",fCycleRest:"Recupero tra i cicli",fPrep:"Preparazione",fCool:"Defaticamento",fEvery:"Ogni",fDur:"Durata",fCap:"Time cap (0 = nessuno)",fSets:"Giri del circuito",fSetRest:"Recupero tra i giri",
@@ -375,7 +422,7 @@ it:{bgT:"Continua in background",bgS:"Durante l’allenamento, suoni e voce cont
  exercises:"Esercizi",exName:"Nome dell’esercizio",addEx:"+ Aggiungi esercizio",kWork:"GO",kRest:"REC.",type:"Tipo",name:"Nome",up:"Sposta su",del:"Elimina",less:"Meno",more:"Più",
  minutes:"Minuti",seconds:"Secondi",number:"Numero",ok:"Conferma",cancel:"Annulla",durationDef:"Durata",
  delQ:"Eliminare «{n}»?",delBody:"Questo preset verrà eliminato da questo dispositivo.",saveTitle:"Salva preset",saveBody:"Salva le impostazioni attuali della modalità {m}.",saveName:"Nome",savePh:"Es. Gambe del giovedì",myPreset:"Il mio preset",save:"Salva",
- language:"Lingua",sndT:"Suoni",sndS:"Conto alla rovescia 3-2-1 e segnale di partenza",coachT:"Coach vocale",coachS:"Conto alla rovescia, via, recupero, metà… annunciati a voce. Scegli la voce: ci sono anche quelle delle altre lingue.",motiT:"Frasi motivazionali",motiS:"Incoraggiamenti durante lo sforzo, con la voce del coach.",halfT:"Avviso a metà",halfS:"Suono e avviso vocale a metà, per intervalli da 20 s in su",silentT:"Suona anche in modalità silenziosa",silentN:"Ignora la modalità silenziosa dell’iPhone. La tua musica continua.",silentW:"Ignora la modalità silenziosa dell’iPhone. Può mettere in pausa la tua musica.",notifT:"Avvisi a schermo bloccato",notifS:"Suono e notifica a ogni cambio di fase quando l’app è in background",sndVolT:"Volume dei suoni",voiceVolT:"Volume della voce",
+ language:"Lingua",sndT:"Suoni",sndS:"Conto alla rovescia 3-2-1 e segnale di partenza",coachT:"Coach vocale",motiT:"Frasi motivazionali",motiS:"Incoraggiamenti durante lo sforzo, con la voce del coach.",halfT:"Avviso a metà",halfS:"Suono e avviso vocale a metà, per intervalli da 20 s in su",silentT:"Suona anche in modalità silenziosa",silentN:"Ignora la modalità silenziosa dell’iPhone. La tua musica continua.",silentW:"Ignora la modalità silenziosa dell’iPhone. Può mettere in pausa la tua musica.",notifT:"Avvisi a schermo bloccato",notifS:"Suono e notifica a ogni cambio di fase quando l’app è in background",sndVolT:"Volume dei suoni",voiceVolT:"Volume della voce",
  packRing:"Ring",packDoux:"Morbido",packRetro:"Retrò",
  pPrep:"Preparati",pWork:"Lavoro",pRest:"Recupero",pBlock:"Pausa tra blocchi",pCool:"Defaticamento",pInterval:"Intervallo",pRoundRest:"Pausa tra i giri",
  iTour:"Giro {r}/{R}",iEx:"Esercizio {i}/{I}",iRound:"Round {r}/{R}",iBlock:"Blocco {c}/{C}",iBlockDone:"Blocco {c}/{C} completato",iFast:"Il più veloce possibile",iMax:"Massimo dei round",iPrep:"Si parte tra…",
@@ -385,7 +432,7 @@ it:{bgT:"Continua in background",bgS:"Durante l’allenamento, suoni e voce cont
  nDone:"Finito",nDoneB:"Bravo! Allenamento completato.",
  bTab4:"Tabata × 4 blocchi",bBox:"Boxe 3 min",bNoLim:"Senza limite",bFull:"Total body",bCali:"Calisthenics (serie e ripetizioni)",
  xBurpees:"Burpees",xJump:"Squat jump",xClimb:"Mountain climber",xMuscle:"Muscle-up",xDips:"Dip alle parallele",xPull:"Trazioni",xPush:"Flessioni",xRest:"Recupero"},
-de:{bgT:"Im Hintergrund weiterlaufen",bgS:"Während des Trainings laufen Töne und Stimme weiter, wenn du in eine andere App wechselst oder den Bildschirm sperrst.",duckT:"Musik bei Ansagen leiser",duckS:"Spotify oder YouTube Music wird kurz vor jeder Ansage sanft leiser und danach wieder lauter. Ansagen sind auch im Stumm-Modus zu hören.",pwIn1M:"In 1 Monat",pw2Before:"2 Tage vorher",subT:"Abo",pwTitle:"Teste Pulse Timer 1 Monat kostenlos",pwTitleNo:"Trainiere weiter mit Pulse Timer",pwB1:"Alle Modi: Tabata, EMOM, AMRAP, For Time, Zirkel",pwB2:"Sprach-Coach in 5 Sprachen, deine Musik läuft weiter",pwB3:"Keine Werbung, kein Konto, kein Tracking",pwToday:"Heute",pwTodayS:"Voller Zugang, kostenlos",pwDay:"Tag {d}",pwRemindS:"Eine Erinnerung vor Ende des Tests",pwThenS:"{p} pro Jahr, jederzeit kündbar",pwBtnTrial:"Gratismonat starten",pwBtnSub:"Abonnieren – {p} pro Jahr",pwFine:"1 Monat kostenlos, danach {p} pro Jahr. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst: Einstellungen › Apple Account › Abonnements.",pwFineNo:"{p} pro Jahr. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst: Einstellungen › Apple Account › Abonnements.",restore:"Käufe wiederherstellen",terms:"Nutzungsbedingungen",privacy:"Datenschutz",later:"Später",stTrial:"Gratis-Test: noch {n} Tage",stTrialThen:"Danach {p} pro Jahr ab {date}",stEnds:"Endet am {date}, ohne Verlängerung",stActive:"Aktiv",stRenews:"Verlängert sich am {date} für {p}",stNone:"Kein aktives Abo",stNoneS:"{p} pro Jahr",stNoneTrial:"1 Monat kostenlos, danach {p} pro Jahr",manage:"Abo verwalten",subscribe:"Angebot ansehen",pwErr:"Der App Store ist nicht erreichbar. Versuch es später noch einmal.",pwPending:"Kauf wartet auf Genehmigung.",restoreNone:"Kein Abo für diesen Apple Account gefunden.",nTrialT:"Dein Gratismonat endet in 2 Tagen",nTrialB:"Danach {p} pro Jahr. Kündigen kannst du unter Einstellungen › Apple Account › Abonnements.",
+de:{volH:"Lautst\u00e4rke",thTheme:"Design",thIce:"Eis",thChalk:"Kreide",gAudio:"Audio",gWorkout:"Während des Trainings",gMore:"Zusätzliche Ansagen",off:"Aus",packsH:"Soundpaket",coachS:"Countdown, Start, Pause, Halbzeit … werden angesagt. Die Stimmen deiner Sprache stehen oben.",bgT:"Im Hintergrund weiterlaufen",bgS:"Während des Trainings laufen Töne und Stimme weiter, wenn du in eine andere App wechselst oder den Bildschirm sperrst.",duckT:"Musik bei Ansagen leiser",duckS:"Spotify oder YouTube Music wird kurz vor jeder Ansage sanft leiser und danach wieder lauter. Ansagen sind auch im Stumm-Modus zu hören.",pwIn1M:"In 1 Monat",pw2Before:"2 Tage vorher",subT:"Abo",pwTitle:"Teste Pulse Timer 1 Monat kostenlos",pwTitleNo:"Trainiere weiter mit Pulse Timer",pwB1:"Alle Modi: Tabata, EMOM, AMRAP, For Time, Zirkel",pwB2:"Sprach-Coach in 5 Sprachen, deine Musik läuft weiter",pwB3:"Keine Werbung, kein Konto, kein Tracking",pwToday:"Heute",pwTodayS:"Voller Zugang, kostenlos",pwDay:"Tag {d}",pwRemindS:"Eine Erinnerung vor Ende des Tests",pwThenS:"{p} pro Jahr, jederzeit kündbar",pwBtnTrial:"Gratismonat starten",pwBtnSub:"Abonnieren – {p} pro Jahr",pwFine:"1 Monat kostenlos, danach {p} pro Jahr. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst: Einstellungen › Apple Account › Abonnements.",pwFineNo:"{p} pro Jahr. Verlängert sich automatisch, wenn du nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst: Einstellungen › Apple Account › Abonnements.",restore:"Käufe wiederherstellen",terms:"Nutzungsbedingungen",privacy:"Datenschutz",later:"Später",stTrial:"Gratis-Test: noch {n} Tage",stTrialThen:"Danach {p} pro Jahr ab {date}",stEnds:"Endet am {date}, ohne Verlängerung",stActive:"Aktiv",stRenews:"Verlängert sich am {date} für {p}",stNone:"Kein aktives Abo",stNoneS:"{p} pro Jahr",stNoneTrial:"1 Monat kostenlos, danach {p} pro Jahr",manage:"Abo verwalten",subscribe:"Angebot ansehen",pwErr:"Der App Store ist nicht erreichbar. Versuch es später noch einmal.",pwPending:"Kauf wartet auf Genehmigung.",restoreNone:"Kein Abo für diesen Apple Account gefunden.",nTrialT:"Dein Gratismonat endet in 2 Tagen",nTrialB:"Danach {p} pro Jahr. Kündigen kannst du unter Einstellungen › Apple Account › Abonnements.",
  settings:"Einstellungen",presets:"Vorlagen",savePlus:"+ Speichern",session:"Trainingseinstellungen",install:"Zum Installieren: Tippe in Safari auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>. Die App öffnet sich im Vollbild wie eine echte App.",start:"START",stop:"Beenden",volume:"Lautstärke",voice:"Stimme",sounds:"Töne",voiceVol:"Lautstärke der Stimme",soundVol:"Lautstärke der Töne",plusRound:"+1 RUNDE",finBtn:"FERTIG",prev:"Zurück",pause:"Pause",next:"Weiter",
  mTabata:"Tabata",mEmom:"EMOM",mAmrap:"AMRAP",mFortime:"For Time",mCustom:"Zirkel",
  fWork:"Belastung",fRest:"Pause",fRounds:"Runden",fCycles:"Zyklen",fCycleRest:"Pause zwischen Zyklen",fPrep:"Vorbereitung",fCool:"Cool-down",fEvery:"Alle",fDur:"Dauer",fCap:"Time Cap (0 = keins)",fSets:"Zirkeldurchgänge",fSetRest:"Pause zwischen Durchgängen",
@@ -399,7 +446,7 @@ de:{bgT:"Im Hintergrund weiterlaufen",bgS:"Während des Trainings laufen Töne u
  exercises:"Übungen",exName:"Name der Übung",addEx:"+ Übung hinzufügen",kWork:"GO",kRest:"PAUSE",type:"Typ",name:"Name",up:"Nach oben",del:"Löschen",less:"Weniger",more:"Mehr",
  minutes:"Minuten",seconds:"Sekunden",number:"Anzahl",ok:"Übernehmen",cancel:"Abbrechen",durationDef:"Dauer",
  delQ:"„{n}“ löschen?",delBody:"Diese Vorlage wird von diesem Gerät gelöscht.",saveTitle:"Vorlage speichern",saveBody:"Speichert die aktuellen Einstellungen für {m}.",saveName:"Name",savePh:"z. B. Beine am Donnerstag",myPreset:"Meine Vorlage",save:"Speichern",
- language:"Sprache",sndT:"Töne",sndS:"3-2-1-Countdown und Startsignal",coachT:"Sprach-Coach",coachS:"Countdown, Start, Pause, Halbzeit … werden angesagt. Wähle die Stimme: Stimmen anderer Sprachen stehen auch zur Wahl.",motiT:"Motivationssprüche",motiS:"Anfeuerung während der Belastung, mit der Stimme des Coaches.",halfT:"Halbzeit-Ansage",halfS:"Ton und Ansage zur Halbzeit, bei Intervallen ab 20 s",silentT:"Auch im Stumm-Modus abspielen",silentN:"Ignoriert den Stumm-Modus des iPhones. Deine Musik läuft weiter.",silentW:"Ignoriert den Stumm-Modus des iPhones. Kann deine Musik pausieren.",notifT:"Hinweise auf dem Sperrbildschirm",notifS:"Ton und Mitteilung bei jedem Phasenwechsel, wenn die App im Hintergrund ist",sndVolT:"Lautstärke der Töne",voiceVolT:"Lautstärke der Stimme",
+ language:"Sprache",sndT:"Töne",sndS:"3-2-1-Countdown und Startsignal",coachT:"Sprach-Coach",motiT:"Motivationssprüche",motiS:"Anfeuerung während der Belastung, mit der Stimme des Coaches.",halfT:"Halbzeit-Ansage",halfS:"Ton und Ansage zur Halbzeit, bei Intervallen ab 20 s",silentT:"Auch im Stumm-Modus abspielen",silentN:"Ignoriert den Stumm-Modus des iPhones. Deine Musik läuft weiter.",silentW:"Ignoriert den Stumm-Modus des iPhones. Kann deine Musik pausieren.",notifT:"Hinweise auf dem Sperrbildschirm",notifS:"Ton und Mitteilung bei jedem Phasenwechsel, wenn die App im Hintergrund ist",sndVolT:"Lautstärke der Töne",voiceVolT:"Lautstärke der Stimme",
  packRing:"Ring",packDoux:"Sanft",packRetro:"Retro",
  pPrep:"Mach dich bereit",pWork:"Belastung",pRest:"Pause",pBlock:"Blockpause",pCool:"Cool-down",pInterval:"Intervall",pRoundRest:"Pause",
  iTour:"Durchgang {r}/{R}",iEx:"Übung {i}/{I}",iRound:"Runde {r}/{R}",iBlock:"Block {c}/{C}",iBlockDone:"Block {c}/{C} geschafft",iFast:"So schnell wie möglich",iMax:"Max. Runden",iPrep:"Los geht’s in …",
@@ -435,7 +482,7 @@ let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
 const MODES=[['tabata','mTabata'],['emom','mEmom'],['amrap','mAmrap'],['fortime','mFortime'],['custom','mCustom']];
-const KC={work:'var(--red)',rest:'var(--rest)',crest:'#0f8f69',prep:'var(--prep)',cool:'var(--cool)'};
+const KC={work:'var(--work)',rest:'var(--rest)',crest:'#0f8f69',prep:'var(--prep)',cool:'var(--cool)'};
 const FIELDS={
  tabata:[['work','fWork','t',5,3600,'work'],['rest','fRest','t',0,3600,'rest'],['rounds','fRounds','n',1,99],['cycles','fCycles','n',1,30],['cycleRest','fCycleRest','t',0,3600,'crest'],['prep','fPrep','t',0,300,'prep'],['cool','fCool','t',0,3600,'cool']],
  emom:[['every','fEvery','t',10,3600,'work'],['rounds','fRounds','n',1,120],['prep','fPrep','t',0,300,'prep']],
@@ -525,7 +572,7 @@ function renderFields(){
  }else $('#items').innerHTML='';
  $('#mhint').textContent=tr(HINT[m]);
 }
-function renderAll(){applyLang();renderTabs();renderHero();renderChips();renderFields()}
+function renderAll(){applyTheme();applyLang();renderTabs();renderHero();renderChips();renderFields()}
 function refresh(){save();renderHero();renderChips()}
 
 /* ---------- value editing ---------- */
@@ -567,34 +614,68 @@ async function demo(what){unlockAudio();stopDemo();const id=Date.now();demo.id=i
  if(what==='voice'){
   ['three','two','one','go'].forEach((k,i)=>at(i*700,()=>V(k)))}
  else{at(0,()=>S('count'));at(600,()=>S('count'));at(1200,()=>S('go'))}}
-function settings(){
- const SG=(k,o)=>`<div class="seg" data-sg="${k}">${o.map(([v,t])=>`<button data-v="${v}" aria-pressed="${set[k]===v}">${esc(t)}</button>`).join('')}</div>`;
- const TG=(k,t,s)=>`<div class="tg"><div>${t}${s?`<small>${s}</small>`:''}</div><button class="sw" role="switch" aria-checked="${set[k]}" data-t="${k}" aria-label="${esc(t)}"></button></div>`;
- const sc=$('.sh')?$('.sh').scrollTop:0;
- $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true"><div class="shh"><h3>${tr('settings')}</h3><button class="okb" id="dOk">OK</button></div>
- <div class="tg"><div>${tr('language')}</div></div>
- ${SG('lang',LANGS)}
- ${TG('beep',tr('sndT'),tr('sndS'))}
- ${SG('pack',PACKS.map(([v,k])=>[v,tr(k)]))}
- ${TG('voice',tr('coachT'),tr('coachS'))}
- ${SG('coach',coachList())}
- ${TG('moti',tr('motiT'),tr('motiS'))}
- ${TG('half',tr('halfT'),tr('halfS'))}
- ${NA?TG('bg',tr('bgT'),tr('bgS')):''}
- ${NA?TG('duck',tr('duckT'),tr('duckS')):''}
- ${NA&&(set.duck||set.bg)?'':TG('silent',tr('silentT'),tr(NA?'silentN':'silentW'))}
- ${NATIVE?TG('notif',tr('notifT'),tr('notifS')):''}
- <div class="tg"><div>${tr('sndVolT')}</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="${esc(tr('sndVolT'))}">
- <div class="tg"><div>${tr('voiceVolT')}</div></div><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="${esc(tr('voiceVolT'))}">
- ${subBox()}
- <p class="legal">Pulse Timer ${VERSION}</p></div></div>`;
+/* ---------- settings: an iOS-style list, details on sub-pages ---------- */
+const THEMES=[['pulse','Pulse'],['ice','thIce'],['chalk','thChalk'],['arcade','Arcade']];
+function applyTheme(){const t=THEMES.some(x=>x[0]===set.theme)?set.theme:'pulse';document.documentElement.dataset.theme=t;
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#09090b'}
+const IC={
+ lang:'<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/>',
+ theme:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.7C21 5.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ coach:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ snd:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ bg:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 9l3 3-3 3M13 15h3"/>',
+ sub:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+ vol:'<path d="M4 9v6h4l5 4V5L8 9z"/>'};
+const ico2=(k,c)=>`<span class="ic" style="--ic:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></span>`;
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const SW=(k,t,sub)=>`<div class="li"><div class="t">${t}${sub?`<small>${sub}</small>`:''}</div><button class="sw" role="switch" aria-checked="${!!set[k]}" data-t="${k}" aria-label="${esc(t)}"></button></div>`;
+const NAV=(pg,icon,c,t,v)=>`<button class="li" data-pg="${pg}">${ico2(icon,c)}<span class="t">${t}</span><span class="v">${esc(v||'')}</span>${chev}</button>`;
+const PICK=(k,v,t,sub)=>`<button class="li" data-pick="${k}" data-v="${v}" aria-pressed="${set[k]===v}"><span class="t">${t}${sub?`<small>${sub}</small>`:''}</span>${set[k]===v?CK:''}</button>`;
+function subLine(){if(!STORE.available)return '';if(STORE.active&&STORE.inTrial)return tr('stTrial',{n:daysLeft()});return STORE.active?tr('stActive'):tr('stNone')}
+function page(pg){
+ if(pg==='lang')return `<div class="grp">${LANGS.map(([v,n])=>PICK('lang',v,n)).join('')}</div>`;
+ if(pg==='theme')return `<div class="thg">${THEMES.map(([v,n])=>`<button class="thc" data-theme="${v}" data-pick="theme" data-v="${v}" aria-pressed="${set.theme===v}"><span class="thp"><i class="a"></i><i class="b"></i><i class="c"></i></span><span class="thn">${esc(tr(n))}</span></button>`).join('')}</div>`;
+ if(pg==='coach'){const by=[...LANGS.filter(l=>l[0]===set.lang),...LANGS.filter(l=>l[0]!==set.lang)];
+  return `<div class="grp">${SW('voice',tr('coachT'))}</div><p class="gf">${tr('coachS')}</p>`+
+   by.map(([l,n])=>`<div class="gh">${n}</div><div class="grp">${VOICES.filter(v=>v[2]===l).map(v=>PICK('coach',v[0],v[1])).join('')}</div>`).join('')+
+   `<div class="gh">${tr('gMore')}</div><div class="grp">${SW('moti',tr('motiT'),tr('motiS'))}${SW('half',tr('halfT'),tr('halfS'))}</div>`}
+ if(pg==='snd')return `<div class="grp">${SW('beep',tr('sndT'),tr('sndS'))}</div><div class="gh">${tr('packsH')}</div><div class="grp">${PACKS.map(([v,k])=>PICK('pack',v,tr(k))).join('')}</div>`;
+ if(pg==='bg')return `<div class="grp">${NA?SW('bg',tr('bgT'),tr('bgS'))+SW('duck',tr('duckT'),tr('duckS')):''}${NA&&(set.duck||set.bg)?'':SW('silent',tr('silentT'),tr(NA?'silentN':'silentW'))}${NATIVE?SW('notif',tr('notifT'),tr('notifS')):''}</div>`;
+ if(pg==='sub')return subBox();
+ // root
+ const cn=(VOICES.find(v=>v[0]===set.coach)||['',''])[1],pk=tr((PACKS.find(p=>p[0]===set.pack)||['','packRing'])[1]);
+ return `<div class="grp">${NAV('lang','lang','#3b82f6',tr('language'),(LANGS.find(l=>l[0]===set.lang)||[])[1])}${NAV('theme','theme','#a855f7',tr('thTheme'),tr((THEMES.find(x=>x[0]===set.theme)||THEMES[0])[1]))}</div>
+ <div class="gh">${tr('gAudio')}</div>
+ <div class="grp">${NAV('coach','coach','#f43f5e',tr('coachT'),set.voice?cn:tr('off'))}${NAV('snd','snd','#f59e0b',tr('sndT'),set.beep?pk:tr('off'))}</div>
+ <div class="gh">${tr('volH')}</div><div class="grp">
+  <label class="li sl">${ico2('coach','#64748b')}<span class="t">${tr('voice')}</span><input type="range" min="0" max="1" step="0.05" value="${set.vvol}" id="vvol" aria-label="${esc(tr('voiceVolT'))}"></label>
+  <label class="li sl">${ico2('vol','#64748b')}<span class="t">${tr('sounds')}</span><input type="range" min="0" max="1" step="0.05" value="${set.vol}" id="vol" aria-label="${esc(tr('sndVolT'))}"></label></div>
+ <div class="grp">${NAV('bg','bg','#10b981',tr('gWorkout'),'')}${NATIVE&&STORE.available?NAV('sub','sub','#eab308',tr('subT'),subLine()):''}</div>
+ <p class="legal">Pulse Timer ${VERSION}</p>`}
+const PGT={lang:'language',theme:'thTheme',coach:'coachT',snd:'sndT',bg:'gWorkout',sub:'subT'};
+function settings(pg='root',dir=0){
+ if(typeof pg!=='string'||!(pg in PGT))pg='root';if(typeof dir!=='number')dir=0;
+ const sc=dir?0:($('.sh')?$('.sh').scrollTop:0);
+ $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh st" role="dialog" aria-modal="true"><div class="shh">${pg==='root'?`<h3>${tr('settings')}</h3>`:`<button class="bk" data-pg="root">‹ ${tr('settings')}</button><h4>${tr(PGT[pg])}</h4>`}<button class="okb" id="dOk">OK</button></div>
+ <div class="pg${dir>0?' in':dir<0?' out':''}">${page(pg)}</div></div></div>`;
  if(sc)$('.sh').scrollTop=sc;
- $('#ov').onclick=e=>{const sa=e.target.closest('[data-sub]');if(sa){subAction(sa.dataset.sub);return}const sb=e.target.closest('.seg button');if(sb){const k=sb.parentNode.dataset.sg;if(k==='lang'){setLang(sb.dataset.v);return}set[k]=sb.dataset.v;LS.set('set',set);sb.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb));demo(k==='coach'?'voice':'sounds');return}
- const t=e.target.closest('[data-t]');if(t){set[t.dataset.t]=!set[t.dataset.t];t.setAttribute('aria-checked',set[t.dataset.t]);LS.set('set',set);if(t.dataset.t==='silent')applySession();if(t.dataset.t==='duck'||t.dataset.t==='bg'){applySession();settings();return}if(t.dataset.t==='beep'&&set.beep)demo('sounds');if(t.dataset.t==='voice'&&set.voice)demo('voice');if(t.dataset.t==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}if(t.dataset.t==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}}if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
- $('#vol').oninput=e=>{set.vol=+e.target.value;LS.set('set',set);applyVol()};
- $('#vol').onchange=()=>{unlockAudio();sfx('count',true)};
- $('#vvol').oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};
- $('#vvol').onchange=()=>{unlockAudio();cv('go',true)};
+ $('#ov').onclick=e=>{const sa=e.target.closest('[data-sub]');if(sa){subAction(sa.dataset.sub);return}
+  const nv=e.target.closest('[data-pg]');if(nv){settings(nv.dataset.pg,nv.dataset.pg==='root'?-1:1);return}
+  const pk=e.target.closest('[data-pick]');if(pk){const k=pk.dataset.pick,v=pk.dataset.v;
+   if(k==='lang'){setLang(v);settings('lang');return}
+   set[k]=v;LS.set('set',set);if(k==='theme')applyTheme();settings(pg);
+   if(k==='coach'){set.voice=true;LS.set('set',set);settings(pg);demo('voice')}if(k==='pack'){set.beep=true;LS.set('set',set);settings(pg);demo('sounds')}return}
+  const t=e.target.closest('[data-t]');if(t){const k=t.dataset.t;set[k]=!set[k];t.setAttribute('aria-checked',set[k]);LS.set('set',set);
+   if(k==='silent'||k==='duck'||k==='bg'){applySession();if(k!=='silent')settings(pg)}
+   if(k==='beep'&&set.beep)demo('sounds');if(k==='voice'&&set.voice)demo('voice');
+   if(k==='moti'&&set.moti){unlockAudio();preload();setTimeout(()=>mv(['greatjob','keepitup']),400)}
+   if(k==='notif'&&set.notif){LS.set('nAsked',false);askNotif()}return}
+  if(e.target.id==='ov'||e.target.id==='dOk')closeOv()};
+ const vo=$('#vol'),vv=$('#vvol');
+ if(vo){vo.oninput=e=>{set.vol=+e.target.value;LS.set('set',set);applyVol()};vo.onchange=()=>{unlockAudio();sfx('count',true)}}
+ if(vv){vv.oninput=e=>{set.vvol=+e.target.value;LS.set('set',set);applyVol()};vv.onchange=()=>{unlockAudio();cv('go',true)}}
 }
 /* language: UI, built-in presets, and the coach follows when it speaks another language */
 function setLang(l){if(!TX[l]||l===set.lang)return;
@@ -619,7 +700,7 @@ $('#items').onclick=e=>{const c=cfg.custom,t=e.target;let b;
  else return;
  renderFields();refresh()};
 $('#items').oninput=e=>{const i=e.target.dataset.name;if(i!=null){cfg.custom.items[+i].n=e.target.value;save()}};
-$('#setBtn').onclick=settings;
+$('#setBtn').onclick=()=>settings();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!NATIVE&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone)$('#inst').classList.remove('hide');
 

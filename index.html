@@ -264,6 +264,45 @@ button.li:active{background:var(--s2)}
 .pwt{list-style:none;margin:0 0 18px;padding:14px 16px;text-align:left;background:var(--s1);border:var(--bw) solid var(--line);border-radius:var(--rM);display:grid;gap:10px}.pwt li{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:14px}.pwt b{color:var(--red)}
 .pw .go{height:58px;font-size:22px}.pwf{font-size:12px!important;line-height:1.4;margin:12px 0 6px!important}.pwk{font-size:13px!important;margin:6px 0 12px!important}.pwk a,.pwk button{color:var(--ink);text-decoration:underline;font-size:13px}
 .pwl8{width:100%}.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 100px);transform:translateX(-50%);z-index:90;background:#2a2a31;color:#fff;padding:12px 18px;border-radius:var(--rM);font-size:14px;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* ---------- iPad / large screens: everything grows to fill the screen ---------- */
+@media (min-width:700px) and (min-height:700px){
+ #home,.dock,#done,.ov .sh,.toast{zoom:1.25}
+ #home{max-width:none;padding-left:max(32px,var(--sal));padding-right:max(32px,var(--sar))}
+ .tabs,.chips{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}
+ .go{max-width:560px;height:72px}
+ .hero .big{font-size:clamp(96px,16vw,150px)}
+ #done .in{max-width:640px}
+ .sh{max-width:640px}
+ /* run screen: scaled explicitly (no zoom) so the ring can use the real screen size */
+ .rw{padding:calc(var(--sat) + 20px) max(36px,var(--sar)) calc(var(--sab) + 28px) max(36px,var(--sal));gap:16px}
+ .ib{width:56px;height:56px}.ib svg{width:26px;height:26px}
+ .rinfo .r1{font-size:34px}.rinfo .r2{font-size:18px}
+ .phase{font-size:clamp(64px,8vw,112px);padding:20px 12px;margin:-20px 0}
+ .ring{width:min(88vw,100%,60vh)}
+ .next{font-size:22px;padding:0 8px}
+ .bar{height:10px;border-radius:5px}
+ .ctr{gap:40px;padding-top:10px}
+ .cb{width:96px;height:96px}.cb svg{width:38px;height:38px}
+ .cb.main{width:132px;height:132px}.cb.main svg{width:54px;height:54px}
+ .tapz{gap:16px}
+ .tapb{height:92px;font-size:38px;border-width:3px}.tapb .n{font-size:32px;padding:6px 12px;border-radius:12px}
+ .mix{left:auto;right:max(36px,var(--sar));width:420px;top:calc(env(safe-area-inset-top) + 92px)}
+}
+@media (min-width:1000px) and (min-height:1000px){
+ #home,.dock,#done,.ov .sh,.toast{zoom:1.4}
+}
+/* iPad landscape: home in two columns, the clock on the left at full height, info and controls on the right */
+@media (orientation:landscape) and (min-width:900px) and (min-height:700px){
+ .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 32px;align-items:start}
+ .hgrid .hero{min-height:260px;display:flex;flex-direction:column;justify-content:center}
+ .rw{grid-template-columns:minmax(0,1fr) minmax(340px,36%);grid-template-rows:auto 1fr auto auto auto auto 1fr auto;column-gap:48px;row-gap:18px}
+ .ringw{grid-column:1;grid-row:1/-1;container-type:size;width:100%;height:100%}
+ .ring{width:min(100cqw,100cqh)}
+ .rtop,.phase,.next,.tapz,.ctr,.bar{grid-column:2}
+ .rtop{grid-row:1}.phase{grid-row:3;font-size:clamp(56px,6vw,96px)}.next{grid-row:4;flex-direction:column;gap:4px;text-align:center}
+ .tapz{grid-row:5;flex-direction:column}.tapb.fin{flex:none}
+ .ctr{grid-row:6}.bar{grid-row:8}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -275,13 +314,16 @@ button.li:active{background:var(--s2)}
     <button class="ib" id="setBtn" data-i18a="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="hgrid"><div class="hcol">
   <section class="hero" id="hero"></section>
   <div class="sec"><h2 data-i18n="presets"></h2><button class="link" id="saveBtn" data-i18n="savePlus"></button></div>
   <div class="chips" id="chips"></div>
+  </div><div class="hcol">
   <div class="sec"><h2 data-i18n="session"></h2></div>
   <div class="card" id="fields"></div>
   <div id="items"></div>
   <p class="hint" id="mhint"></p>
+  </div></div>
   <div class="install hide" id="inst"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2d3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><div data-i18h="install"></div></div>
 </main>
 <div class="dock" id="dock"><button class="go" id="goBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="start"></span></button></div>
@@ -325,7 +367,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- native app (iOS via Capacitor); no-ops on the web ---------- */
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()&&CAP.nativePromise);
 function nat(p,m,o){if(!NATIVE)return Promise.resolve(null);try{return CAP.nativePromise(p,m,o||{}).catch(()=>null)}catch(e){return Promise.resolve(null)}}
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const pad=n=>String(n).padStart(2,'0');
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`}
 function fmtS(s){if(s===Infinity)return '∞';if(s<60)return s+' s';if(s%60===0&&s<3600)return s/60+' min';return fmt(s)}

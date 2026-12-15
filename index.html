@@ -204,8 +204,9 @@ input{font:inherit;font-size:16px;color:var(--ink);-webkit-user-select:text;user
 /* ---------- SHEETS / DIALOGS ---------- */
 .ov{position:fixed;inset:0;z-index:50;background:var(--ov);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;animation:fi .2s}
 @keyframes fi{from{opacity:0}}
-.sh{width:100%;max-width:560px;background:var(--sheet);border:var(--bw) solid var(--line);border-bottom:0;border-radius:var(--rSh) var(--rSh) 0 0;padding:10px 20px calc(var(--sab) + 20px);max-height:88vh;overflow:auto;animation:su .25s cubic-bezier(.2,.9,.3,1)}
+.sh{width:100%;max-width:560px;background:var(--sheet);border:var(--bw) solid var(--line);border-bottom:0;border-radius:var(--rSh) var(--rSh) 0 0;padding:10px 20px calc(var(--sab) + 20px);max-height:88%;overflow:auto;animation:su .25s cubic-bezier(.2,.9,.3,1)}
 @keyframes su{from{transform:translateY(40%)}}
+.ov.kb .sh{padding-bottom:20px;box-shadow:0 120px 0 0 var(--sheet)}
 .sh .grab{width:40px;height:5px;border-radius:3px;background:var(--sw0);margin:0 auto 14px}
 .shh{position:sticky;top:-10px;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--sheet);margin:-10px -20px 0;padding:16px 20px 12px;border-bottom:var(--bw) solid var(--line)}.shh h3{margin:0!important}
 .okb{height:40px;padding:0 20px;border-radius:var(--rP);background:var(--red);color:var(--onAcc);font-weight:700;font-size:16px}
@@ -639,7 +640,12 @@ function editValue(id){const F=fieldOf(id),v=F.get();
 }
 
 /* ---------- overlay helpers ---------- */
-function closeOv(){$('#ovl').innerHTML=''}
+let ovY=null;
+function closeOv(){$('#ovl').innerHTML='';if(ovY!=null){const y=ovY;ovY=null;setTimeout(()=>scrollTo(0,y),50)}}
+/* keep sheets above the on-screen keyboard: the overlay follows the visible part of the screen */
+function kbFit(){const o=$('#ov'),v=window.visualViewport;if(!o||!v)return;const k=Math.round(innerHeight-v.height)>40;o.style.top=k?v.offsetTop+'px':'';o.style.height=k?v.height+'px':'';o.style.bottom=k?'auto':'';o.classList.toggle('kb',k)}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbFit);visualViewport.addEventListener('scroll',kbFit)}
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.ov')){if(ovY==null)ovY=scrollY;setTimeout(()=>{kbFit();e.target.scrollIntoView({block:'nearest'})},350)}});
 function dialog(html,ok,onOk,cancel=tr('cancel'),onCancel){
  $('#ovl').innerHTML=`<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true">${html}<div class="dbtn"><button id="dNo">${cancel}</button><button class="p" id="dOk">${ok}</button></div></div></div>`;
  $('#dOk').onclick=()=>{onOk&&onOk();closeOv()};$('#dNo').onclick=()=>{closeOv();onCancel&&onCancel()};

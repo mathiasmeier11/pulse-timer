@@ -2,11 +2,12 @@ import UIKit
 import AVFoundation
 import Capacitor
 
-/// Bridge view controller (set in Main.storyboard) that registers the app's own native plugin.
+/// Bridge view controller (set in Main.storyboard) that registers the app's own native plugins.
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(PulseAudioPlugin())
         bridge?.registerPluginInstance(PulseStorePlugin())
+        bridge?.registerPluginInstance(PulseWatchPlugin())
     }
 }
 

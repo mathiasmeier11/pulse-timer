@@ -187,7 +187,11 @@ func builtins() -> [Preset] {
         (L("bNoLim"), .fortime, ModeConfig(v: ["prep": 10, "cap": 0])),
         (L("bFull"), .custom, ModeConfig.defaults(.custom)),
         (L("bCali"), .custom, ModeConfig(v: ["prep": 10, "sets": 3, "setRest": 60], items: ModeConfig.items([
-            ("xMuscle", 60), ("xRest", 60), ("xDips", 60), ("xRest", 60), ("xPull", 60), ("xRest", 60), ("xPush", 60)])))
+            ("xMuscle", 60), ("xRest", 60), ("xDips", 60), ("xRest", 60), ("xPull", 60), ("xRest", 60), ("xPush", 60)]))),
+        (L("bFlex"), .custom, ModeConfig(v: ["prep": 10, "sets": 1, "setRest": 60], items: ModeConfig.items([
+            ("xHamLieL", 45), ("xRest", 15), ("xHamLieR", 45), ("xRest", 15), ("xHamLieL", 45), ("xRest", 15), ("xHamLieR", 45), ("xRest", 15),
+            ("xFold", 45), ("xRest", 15), ("xFold", 45), ("xRest", 15), ("xHamStL", 45), ("xRest", 15), ("xHamStR", 45), ("xRest", 15),
+            ("xGoodM", 40), ("xRest", 15), ("xGoodM", 40)])))
     ]
     return list.enumerated().map { Preset(id: "b\($0.offset)", name: $0.element.0, mode: $0.element.1, cfg: $0.element.2) }
 }

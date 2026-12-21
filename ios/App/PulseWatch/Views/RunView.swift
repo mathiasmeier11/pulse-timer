@@ -31,7 +31,7 @@ struct RunView: View {
         return VStack(spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
                 Text(d.seg.lbl.uppercased()).font(.system(.footnote, design: .rounded).weight(.heavy))
-                    .foregroundStyle(color).lineLimit(1)
+                    .foregroundStyle(color).lineLimit(2).minimumScaleFactor(0.7)
                 Spacer(minLength: 4)
                 heart
             }

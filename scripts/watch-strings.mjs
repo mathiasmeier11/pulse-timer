@@ -6,8 +6,9 @@ const h = readFileSync(new URL('../index.html', import.meta.url), 'utf8').split(
 const a = h.findIndex(l => l.startsWith('const TX={')), b = h.findIndex((l, i) => i > a && l.startsWith('const tr='));
 const TX = eval('(' + h.slice(a, b).join('\n').replace(/^const TX=/, '').replace(/;\s*$/, '') + ')');
 const FROM_WEB = ['mTabata', 'mEmom', 'mAmrap', 'mFortime', 'mCustom', 'pPrep', 'pWork', 'pRest', 'pBlock', 'pCool', 'pInterval',
-  'pRoundRest', 'bTab4', 'bBox', 'bNoLim', 'bFull', 'bCali', 'xBurpees', 'xJump', 'xClimb', 'xMuscle', 'xDips', 'xPull', 'xPush',
-  'xRest', 'fWork', 'fRest', 'fRounds', 'fCycles', 'fCycleRest', 'fPrep', 'fCool', 'fEvery', 'fDur', 'fCap', 'fSets', 'fSetRest',
+  'pRoundRest', 'bTab4', 'bBox', 'bNoLim', 'bFull', 'bCali', 'bFlex', 'xBurpees', 'xJump', 'xClimb', 'xMuscle', 'xDips', 'xPull', 'xPush',
+  'xRest', 'xHamLieL', 'xHamLieR', 'xFold', 'xHamStL', 'xHamStR', 'xGoodM',
+  'fWork', 'fRest', 'fRounds', 'fCycles', 'fCycleRest', 'fPrep', 'fCool', 'fEvery', 'fDur', 'fCap', 'fSets', 'fSetRest',
   'doneH', 'yourTime', 'capHit', 'roundN', 'round1', 'totalT', 'workT', 'roundsN', 'exN', 'roundsLog', 'split', 'iRound', 'iBlock',
   'iTour', 'iEx', 'iFast', 'iMax', 'iPrep', 'iBlockDone', 'left', 'myPreset', 'stopQ', 'stopBtn', 'cont', 'subTabata', 'subBlocks',
   'subEmom', 'subAmrap', 'subCap', 'subNoCap', 'subCustom', 'exercises', 'ok', 'finBtn', 'pwTitle', 'pwTitleNo', 'pwBtnTrial',

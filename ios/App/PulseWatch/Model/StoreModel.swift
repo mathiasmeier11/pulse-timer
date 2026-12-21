@@ -18,6 +18,12 @@ final class StoreModel: ObservableObject {
 
     var locked: Bool { available && !active }
 
+    #if DEBUG
+    /// Builds installed from the Mac (Debug) are unlocked: the App Store subscription does not exist for them.
+    /// Launch argument -paywall brings the paywall back for testing. Release builds do not contain this.
+    private static var devUnlocked: Bool { !ProcessInfo.processInfo.arguments.contains { $0 == "-paywall" || $0 == "paywall" } }
+    #endif
+
     init() {
         updates = Task { [weak self] in
             for await result in Transaction.updates {
@@ -45,6 +51,9 @@ final class StoreModel: ObservableObject {
             if let exp = t.expirationDate, exp < Date() { continue }
             on = true
         }
+        #if DEBUG
+        if Self.devUnlocked { on = true }
+        #endif
         active = on
     }
 

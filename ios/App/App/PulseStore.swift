@@ -43,6 +43,12 @@ public class PulseStorePlugin: CAPPlugin, CAPBridgedPlugin {
         return product
     }
 
+    #if DEBUG
+    /// Builds installed from the Mac (Debug) are unlocked: the App Store subscription does not exist for them.
+    /// Launch argument -paywall brings the paywall back for testing. Release builds do not contain this.
+    private static var devUnlocked: Bool { !ProcessInfo.processInfo.arguments.contains { $0 == "-paywall" } }
+    #endif
+
     /// { available, price, period, trialEligible, trialDays, active, inTrial, willRenew, expires (ms) }
     private func state() async -> [String: Any] {
         var out: [String: Any] = ["available": false, "active": false, "inTrial": false, "willRenew": false, "trialEligible": false]
@@ -74,6 +80,9 @@ public class PulseStorePlugin: CAPPlugin, CAPBridgedPlugin {
             out["inTrial"] = t.offerType == .introductory
             if let exp = t.expirationDate { out["expires"] = exp.timeIntervalSince1970 * 1000 }
         }
+        #if DEBUG
+        if Self.devUnlocked { out["active"] = true }
+        #endif
         return out
     }
 

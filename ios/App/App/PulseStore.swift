@@ -46,6 +46,10 @@ public class PulseStorePlugin: CAPPlugin, CAPBridgedPlugin {
     /// { available, price, period, trialEligible, trialDays, active, inTrial, willRenew, expires (ms) }
     private func state() async -> [String: Any] {
         var out: [String: Any] = ["available": false, "active": false, "inTrial": false, "willRenew": false, "trialEligible": false]
+        #if PERSONAL_BUILD
+        // Nothing is locked while the product is not available.
+        return out
+        #else
         if let p = await loadProduct() {
             out["available"] = true
             out["price"] = p.displayPrice
@@ -75,6 +79,7 @@ public class PulseStorePlugin: CAPPlugin, CAPBridgedPlugin {
             if let exp = t.expirationDate { out["expires"] = exp.timeIntervalSince1970 * 1000 }
         }
         return out
+        #endif
     }
 
     @objc func info(_ call: CAPPluginCall) {

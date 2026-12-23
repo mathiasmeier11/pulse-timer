@@ -29,6 +29,7 @@ final class StoreModel: ObservableObject {
     }
 
     func refresh() async {
+        #if !PERSONAL_BUILD
         if product == nil { product = try? await Product.products(for: [Self.productId]).first }
         if let p = product {
             available = true
@@ -46,6 +47,7 @@ final class StoreModel: ObservableObject {
             on = true
         }
         active = on
+        #endif
     }
 
     func purchase() async {

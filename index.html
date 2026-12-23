@@ -372,7 +372,7 @@ const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlat
 function nat(p,m,o){if(!NATIVE)return Promise.resolve(null);try{return CAP.nativePromise(p,m,o||{}).catch(()=>null)}catch(e){return Promise.resolve(null)}}
 /* Apple Watch app: workout settings, presets and settings are sent to the watch (PulseWatch plugin), at most every 0.5 s */
 function watchSync(){if(!NATIVE)return;clearTimeout(watchSync.t);watchSync.t=setTimeout(()=>nat('PulseWatch','sync',{cfg:LS.get('cfg',{}),presets:LS.get('presets',[]),set:LS.get('set',{})}),500)}
-const VERSION='1.2.0';
+const VERSION='1.2.1';
 const pad=n=>String(n).padStart(2,'0');
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`}
 function fmtS(s){if(s===Infinity)return '∞';if(s<60)return s+' s';if(s%60===0&&s<3600)return s/60+' min';return fmt(s)}

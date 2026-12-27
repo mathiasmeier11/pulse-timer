@@ -37,10 +37,12 @@ struct RunView: View {
                 heart
             }
             if let track { StepLine(track: track, color: color) }
-            if d.seg.tap { tapBody(d, color) } else { ring(d, color, a, track == nil ? b : "") }   // the line already says which step
+            if d.seg.tap { tapBody(d, color) } else { ring(d, color, track == nil || d.seg.cust ? a : b, track == nil ? b : "") }   // the line already says which step
             controls(d)
         }
         .padding(.horizontal, 4)
+        .padding(.bottom, 8)
+        .ignoresSafeArea(edges: .bottom)
         .background { Theme.phaseBackground(d.seg.k).ignoresSafeArea().opacity(engine.running ? 1 : 0.5) }
     }
 
@@ -58,7 +60,7 @@ struct RunView: View {
                         .font(.system(size: side * (d.main.count > 4 ? 0.27 : d.main.count > 2 ? 0.32 : 0.46), weight: .bold, design: .rounded).monospacedDigit())
                         .foregroundStyle(d.countdown ? color : .white)
                         .minimumScaleFactor(0.5).lineLimit(1)
-                    Text(a).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    if !a.isEmpty { Text(a).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6) }
                     if !b.isEmpty { Text(b).font(.caption2).foregroundStyle(.white.opacity(0.65)).lineLimit(1).minimumScaleFactor(0.7) }
                 }
                 .padding(.horizontal, 14)

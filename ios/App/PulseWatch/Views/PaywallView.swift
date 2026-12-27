@@ -44,6 +44,7 @@ struct PaywallView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(L("later")) { controller.paywall = false }
+                    .foregroundStyle(Theme.onAction)   // dark on the pale tint
             }
         }
         .onAppear { store.message = nil }

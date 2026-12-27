@@ -3,7 +3,7 @@
 import {readFileSync} from 'node:fs';
 const lines = readFileSync(new URL('../../index.html', import.meta.url), 'utf8').split('\n');
 const from = lines.findIndex(l => l.startsWith('const DEF={'));
-const to = lines.findIndex(l => l.startsWith('/* ---------- home render'));
+const to = lines.findIndex(l => l.startsWith('/* ---------- sessions: where'));
 const code = lines.slice(from, to).join('\n')
   .replace(/^const saved=LS\.get\('cfg',\{\}\);$/m, 'const saved={};')
   .replace(/^let user=LS\.get\('presets',\[\]\);$/m, 'let user=[];')

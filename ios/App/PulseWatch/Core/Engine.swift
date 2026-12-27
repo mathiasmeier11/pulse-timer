@@ -160,11 +160,13 @@ final class Engine: ObservableObject {
         if !quiet { onCue?(.done) }
         let wk = segs.first { $0.tap }
         let workT = segs.filter { $0.k == .work }.reduce(0.0) { $0 + max(0, min(e, $1.e) - $1.s) } / 1000
+        // as announced before the start: without the get-ready phase
+        let shown = max(0, e - (segs.first.map { $0.k == .prep ? $0.e : 0 } ?? 0)) / 1000
         var big: String, lab: String
         if let wk = wk, wk.up { big = fmt(((e - wk.s) / 1000).rounded(.down)); lab = L(manual ? "yourTime" : "capHit") }
         else if wk != nil { big = String(taps.count); lab = L(taps.count > 1 ? "roundN" : "round1") }
-        else { big = fmt((e / 1000).rounded()); lab = L("totalT") }
-        var st: [(String, String)] = [(fmt((e / 1000).rounded()), L("totalT")), (fmt(workT.rounded()), L("workT"))]
+        else { big = fmt(shown.rounded()); lab = L("totalT") }
+        var st: [(String, String)] = [(fmt(shown.rounded()), L("totalT")), (fmt(workT.rounded()), L("workT"))]
         let rounds = segs.filter { $0.k == .work && $0.e <= e + 1 }.count
         if wk == nil { st.append((String(rounds), L(mode == .custom ? "exN" : "roundsN"))) }
         else if wk?.up == true { st.append((String(taps.count), L("roundsLog"))) }

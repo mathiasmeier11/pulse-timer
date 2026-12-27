@@ -602,31 +602,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "DONE"
+            "value": "Done"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FINI"
+            "value": "Fini"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "TERMINÉ"
+            "value": "Terminé"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "FINITO"
+            "value": "Finito"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "FERTIG"
+            "value": "Fertig"
           }
         }
       }
@@ -1191,6 +1191,41 @@
         }
       }
     },
+    "less": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meno"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger"
+          }
+        }
+      }
+    },
     "mAmrap": {
       "extractionState": "manual",
       "localizations": {
@@ -1331,6 +1366,41 @@
         }
       }
     },
+    "more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
+          }
+        }
+      }
+    },
     "mTabata": {
       "extractionState": "manual",
       "localizations": {
@@ -1432,6 +1502,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Übernehmen"
+          }
+        }
+      }
+    },
+    "pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
           }
         }
       }

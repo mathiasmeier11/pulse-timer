@@ -10,17 +10,21 @@ struct SummaryView: View {
         if let s = engine.summary {
             ScrollView {
                 VStack(spacing: 6) {
-                    Text(L("doneH")).font(.footnote.weight(.heavy)).foregroundStyle(Theme.rest)
+                    Image(systemName: "checkmark").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.onAction)
+                        .frame(width: 36, height: 36).background(Circle().fill(Theme.rest))
+                        .accessibilityHidden(true)
+                    Text(L("doneH")).font(.system(.headline, design: .rounded).weight(.bold))
                     Text(s.big).font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
                     Text(s.label).font(.caption2).foregroundStyle(Theme.muted)
                     VStack(spacing: 4) {
-                        ForEach(Array(s.stats.enumerated()), id: \.offset) { _, st in
+                        // the main figure is not repeated below
+                        ForEach(Array(s.stats.filter { $0.1 != s.label }.enumerated()), id: \.offset) { _, st in
                             stat(st.0, st.1)
                         }
                         if workout.calories > 0 { stat("\(Int(workout.calories))", "kcal") }
                     }
-                    .padding(8)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.card))
+                    .padding(10)
+                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.card))
                     if !s.splits.isEmpty {
                         VStack(spacing: 2) {
                             ForEach(Array(s.splits.enumerated()), id: \.offset) { _, sp in
@@ -33,10 +37,12 @@ struct SummaryView: View {
                             }
                         }
                     }
-                    Button { controller.close() } label: { Text(L("ok")).frame(maxWidth: .infinity) }
-                        .tint(Theme.work)
+                    Button { controller.close() } label: { Text(L("ok")) }
+                        .buttonStyle(ActionButtonStyle())
+                        .padding(.top, 4)
                 }
             }
+            .background(Theme.background.ignoresSafeArea())
         }
     }
 

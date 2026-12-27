@@ -12,7 +12,7 @@ struct PulseWatchApp: App {
                 .environmentObject(controller.engine)
                 .environmentObject(controller.workout)
                 .environmentObject(controller.store)
-                .tint(Theme.work)
+                .tint(Theme.action)
         }
     }
 }

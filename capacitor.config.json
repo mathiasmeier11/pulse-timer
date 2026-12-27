@@ -2,10 +2,10 @@
   "appId": "ch.mathiasmeier.pulse",
   "appName": "Pulse Timer",
   "webDir": "www",
-  "backgroundColor": "#09090b",
+  "backgroundColor": "#05060f",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#09090b"
+    "backgroundColor": "#05060f"
   },
   "plugins": {
     "LocalNotifications": {

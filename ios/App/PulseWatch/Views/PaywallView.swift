@@ -11,7 +11,7 @@ struct PaywallView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(L(store.trialEligible ? "pwTitle" : "pwTitleNo")).font(.headline)
                 Text(L(store.trialEligible ? "stNoneTrial" : "stNoneS", ["p": store.price]))
-                    .font(.footnote).foregroundStyle(Theme.work)
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.action)
                 ForEach(["pwB1", "pwB2", "pwB3"], id: \.self) { k in
                     HStack(alignment: .top, spacing: 6) {
                         Image(systemName: "checkmark").font(.caption2.weight(.bold)).foregroundStyle(Theme.rest)
@@ -23,10 +23,9 @@ struct PaywallView: View {
                     Task { await store.purchase(); busy = false; if store.active { controller.paywall = false } }
                 } label: {
                     Text(L(store.trialEligible ? "pwBtnTrial" : "pwBtnSub", ["p": store.price]))
-                        .font(.footnote.weight(.bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                        .multilineTextAlignment(.center).padding(.horizontal, 8).padding(.vertical, 6)
                 }
-                .tint(Theme.work)
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ActionButtonStyle())
                 .disabled(busy)
                 if let m = store.message { Text(m).font(.caption2).foregroundStyle(Theme.prep) }
                 Text(L(store.trialEligible ? "pwFine" : "pwFineNo", ["p": store.price]))

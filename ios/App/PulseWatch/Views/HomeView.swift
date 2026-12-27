@@ -26,6 +26,7 @@ struct HomeView: View {
             }
         }
         .navigationTitle("Pulse")
+        .containerBackground(Theme.background, for: .navigation)
     }
 
     private func presetButton(_ p: Preset) -> some View {
@@ -38,13 +39,14 @@ struct HomeView: View {
     }
 
     private func row(_ title: String, _ m: Mode, _ c: ModeConfig) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack {
-                Text(title).font(.headline).lineLimit(1)
-                Spacer(minLength: 4)
-                Text(durationText(m, c)).font(.footnote.monospacedDigit()).foregroundStyle(Theme.work)
+        HStack(spacing: 8) {
+            Image(systemName: m.icon).font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.muted).frame(width: 20)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.system(.headline, design: .rounded)).lineLimit(1).minimumScaleFactor(0.8)
+                Text(describe(m, c)).font(.caption2).foregroundStyle(Theme.muted).lineLimit(2)
             }
-            Text(describe(m, c)).font(.caption2).foregroundStyle(Theme.muted).lineLimit(2)
+            Spacer(minLength: 2)
+            Text(durationText(m, c)).font(.system(.footnote, design: .rounded).monospacedDigit().weight(.semibold))
         }
         .padding(.vertical, 2)
     }

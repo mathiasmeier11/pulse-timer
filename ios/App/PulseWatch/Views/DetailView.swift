@@ -10,24 +10,25 @@ struct DetailView: View {
         let c = model.config(mode)
         List {
             Section {
-                VStack(spacing: 2) {
+                VStack(alignment: .leading, spacing: 5) {
                     Text(durationText(mode, c))
-                        .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
-                    Text(describe(mode, c)).font(.caption2).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+                        .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
+                    WorkoutStrip(segs: build(mode, c))
+                    Text(describe(mode, c)).font(.caption2).foregroundStyle(Theme.muted)
                 }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .listRowBackground(Color.clear)
-                Button { controller.start(mode) } label: {
-                    Text(L("wStart")).font(.headline).frame(maxWidth: .infinity)
-                }
-                .listRowBackground(RoundedRectangle(cornerRadius: 22).fill(Theme.work))
-                .foregroundStyle(.white)
+                Button { controller.start(mode) } label: { Label(L("wStart"), systemImage: "play.fill") }
+                    .buttonStyle(ActionButtonStyle())
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
             }
             Section {
                 ForEach(mode.fields.filter { !(mode == .tabata && $0.key == "cycleRest" && c["cycles"] < 2) }) { f in
                     NavigationLink { FieldEditor(mode: mode, field: f) } label: {
-                        HStack {
-                            Circle().fill(Theme.color(f.kind)).frame(width: 7, height: 7).opacity(f.kind == nil ? 0 : 1)
+                        HStack(spacing: 6) {
+                            Image(systemName: f.icon).font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(Theme.color(f.kind)).frame(width: 18)
                             Text(L(f.label)).font(.footnote).lineLimit(2)
                             Spacer(minLength: 4)
                             Text(value(f, c[f.key])).font(.body.monospacedDigit().weight(.semibold))
@@ -38,8 +39,9 @@ struct DetailView: View {
             if mode == .custom {
                 Section {
                     ForEach(Array(c.items.enumerated()), id: \.offset) { _, it in
-                        HStack {
-                            Circle().fill(Theme.color(it.k)).frame(width: 7, height: 7)
+                        HStack(spacing: 6) {
+                            Image(systemName: it.k == .work ? "dumbbell" : "moon").font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(Theme.color(it.k)).frame(width: 18)
                             Text(it.n.isEmpty ? L(it.k == .work ? "pWork" : "pRest") : it.n).font(.footnote).lineLimit(1)
                             Spacer(minLength: 4)
                             Text(fmt(Double(it.t))).font(.footnote.monospacedDigit())
@@ -53,6 +55,7 @@ struct DetailView: View {
             }
         }
         .navigationTitle(mode.name)
+        .containerBackground(Theme.background, for: .navigation)
     }
 
     private func value(_ f: Field, _ v: Int) -> String {
@@ -77,12 +80,15 @@ struct FieldEditor: View {
                 .focusable()
                 .digitalCrownRotation($index, from: 0, through: Double(max(0, values.count - 1)), by: 1,
                                       sensitivity: .medium, isContinuous: false, isHapticFeedbackEnabled: true)
-            HStack {
+            HStack(spacing: 20) {
                 Button { index = max(0, index.rounded() - 1) } label: { Image(systemName: "minus") }
-                Button { index = min(Double(values.count - 1), index.rounded() + 1) } label: { Image(systemName: "plus") }
+                    .accessibilityLabel(L("less"))
+                Button { index = min(Double(max(0, values.count - 1)), index.rounded() + 1) } label: { Image(systemName: "plus") }
+                    .accessibilityLabel(L("more"))
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(RoundButtonStyle())
         }
+        .containerBackground(Theme.background, for: .navigation)
         .onAppear {
             let cur = model.config(mode)[field.key]
             values = field.values(including: cur)

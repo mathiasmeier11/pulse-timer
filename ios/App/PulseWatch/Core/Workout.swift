@@ -283,3 +283,21 @@ func info(_ g: Segment) -> (String, String) {
 func totalSeconds(_ mode: Mode, _ c: ModeConfig) -> Double {
     build(mode, c).filter { $0.k != .prep }.reduce(0) { $0 + $1.d }
 }
+
+/// Where the athlete stands in the current round or block: one dot per exercise (circuit) or per round (Tabata, EMOM).
+struct StepTrack: Equatable {
+    var count: Int
+    var done: Int        // steps already finished
+    var current: Int?    // step being worked, nil while resting or getting ready
+}
+
+/// nil when there is nothing to count (AMRAP, For Time, a single step)
+func stepTrack(_ segs: [Segment], _ index: Int) -> StepTrack? {
+    guard segs.indices.contains(index), let first = segs.first(where: { $0.k == .work }), !first.tap else { return nil }
+    let g = segs[index]
+    // the work phases of the same circuit round, or of the same Tabata block; get-ready shows the first group, cool-down the last
+    let ref = g.k == .prep ? first : g.k == .cool ? (segs.last { $0.k == .work } ?? first) : g
+    let group = segs.indices.filter { segs[$0].k == .work && (first.cust ? segs[$0].r == ref.r : segs[$0].c == ref.c) }
+    guard group.count > 1 else { return nil }
+    return StepTrack(count: group.count, done: group.filter { $0 < index }.count, current: group.firstIndex(of: index))
+}

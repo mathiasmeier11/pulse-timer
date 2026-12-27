@@ -28,36 +28,45 @@ struct RunView: View {
     private func full(_ d: Display) -> some View {
         let color = Theme.color(d.seg.k)
         let (a, b) = info(d.seg)
-        return VStack(spacing: 4) {
+        let track = stepTrack(engine.segs, d.index)
+        return VStack(spacing: 3) {
             HStack(alignment: .firstTextBaseline) {
-                Text(d.seg.lbl.uppercased()).font(.system(.footnote, design: .rounded).weight(.heavy))
-                    .foregroundStyle(color).lineLimit(2).minimumScaleFactor(0.7)
+                Text(d.seg.lbl).font(.system(.headline, design: .rounded).weight(.bold))
+                    .lineLimit(2).minimumScaleFactor(0.7)
                 Spacer(minLength: 4)
                 heart
             }
-            if d.seg.tap { tapBody(d, color) } else { ring(d, color, a, b) }
+            if let track { StepLine(track: track, color: color) }
+            if d.seg.tap { tapBody(d, color) } else { ring(d, color, a, track == nil ? b : "") }   // the line already says which step
             controls(d)
         }
         .padding(.horizontal, 4)
-        .background(color.opacity(engine.running ? 0.12 : 0.05).ignoresSafeArea())
+        .background { Theme.phaseBackground(d.seg.k).ignoresSafeArea().opacity(engine.running ? 1 : 0.5) }
     }
 
     private func ring(_ d: Display, _ color: Color, _ a: String, _ b: String) -> some View {
-        ZStack {
-            Circle().stroke(Theme.line, lineWidth: 7)
-            Circle().trim(from: 0, to: d.progress)
-                .stroke(color, style: StrokeStyle(lineWidth: 7, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            VStack(spacing: 0) {
-                Text(d.main)
-                    .font(.system(size: d.main.count > 5 ? 34 : 48, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(d.countdown ? color : .white)
-                    .minimumScaleFactor(0.5).lineLimit(1)
-                Text(a).font(.caption2.weight(.semibold)).lineLimit(1)
-                if !b.isEmpty { Text(b).font(.caption2).foregroundStyle(Theme.muted).lineLimit(1) }
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            ZStack {
+                Circle().stroke(Theme.line, lineWidth: 6)
+                // what is left of the phase, as on the phone
+                Circle().trim(from: 0, to: max(0, 1 - d.progress))
+                    .stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                VStack(spacing: 0) {
+                    Text(d.main)
+                        .font(.system(size: side * (d.main.count > 4 ? 0.27 : d.main.count > 2 ? 0.32 : 0.46), weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(d.countdown ? color : .white)
+                        .minimumScaleFactor(0.5).lineLimit(1)
+                    Text(a).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    if !b.isEmpty { Text(b).font(.caption2).foregroundStyle(.white.opacity(0.65)).lineLimit(1).minimumScaleFactor(0.7) }
+                }
+                .padding(.horizontal, 14)
             }
-            .padding(.horizontal, 14)
+            .frame(width: side, height: side)
+            .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
+        .padding(3)
         .frame(maxHeight: .infinity)
         .opacity(engine.running ? 1 : 0.5)
     }
@@ -78,8 +87,8 @@ struct RunView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .buttonStyle(.plain)
-                .background(RoundedRectangle(cornerRadius: 18).fill(color))
-                .foregroundStyle(.white)
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(color))
+                .foregroundStyle(Theme.onAction)
                 .disabled(!engine.running)
             } else {
                 Text(info(d.seg).0).font(.footnote).frame(maxHeight: .infinity)
@@ -89,19 +98,23 @@ struct RunView: View {
     }
 
     private func controls(_ d: Display) -> some View {
-        HStack(spacing: 6) {
+        HStack {
             Button { confirmStop = true } label: { Image(systemName: "xmark") }
-                .tint(Theme.muted)
+                .buttonStyle(RoundButtonStyle())
+                .accessibilityLabel(L("stopBtn"))
+            Spacer()
             Button { controller.toggle() } label: { Image(systemName: engine.running ? "pause.fill" : "play.fill") }
-                .tint(Theme.work)
+                .buttonStyle(RoundButtonStyle(main: true))
+                .accessibilityLabel(L(engine.running ? "pause" : "cont"))
+            Spacer()
             if d.seg.fin {
-                Button { engine.finishNow() } label: { Text(L("finBtn")).font(.footnote.weight(.bold)) }
-                    .tint(Theme.rest)
+                Button { engine.finishNow() } label: { Image(systemName: "checkmark") }
+                    .buttonStyle(RoundButtonStyle())
+                    .accessibilityLabel(L("finBtn"))
+            } else {
+                Color.clear.frame(width: 34, height: 34)   // keeps the pause button in the middle
             }
         }
-        .buttonStyle(.bordered)
-        .controlSize(.mini)
-        .frame(height: 30)
     }
 
     private var heart: some View {
@@ -119,7 +132,7 @@ struct RunView: View {
     private func dimmed(_ d: Display) -> some View {
         let color = Theme.color(d.seg.k)
         return VStack(spacing: 6) {
-            Text(d.seg.lbl.uppercased()).font(.system(.footnote, design: .rounded).weight(.heavy)).foregroundStyle(color.opacity(0.7))
+            Text(d.seg.lbl).font(.system(.headline, design: .rounded).weight(.bold)).foregroundStyle(color.opacity(0.7))
             Text(d.main)
                 .font(.system(size: 50, weight: .semibold, design: .rounded).monospacedDigit())
                 .foregroundStyle(.white.opacity(0.75))

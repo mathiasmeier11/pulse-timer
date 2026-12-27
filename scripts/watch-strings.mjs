@@ -13,7 +13,7 @@ const FROM_WEB = ['mTabata', 'mEmom', 'mAmrap', 'mFortime', 'mCustom', 'pPrep', 
   'iTour', 'iEx', 'iFast', 'iMax', 'iPrep', 'iBlockDone', 'left', 'myPreset', 'stopQ', 'stopBtn', 'cont', 'subTabata', 'subBlocks',
   'subEmom', 'subAmrap', 'subCap', 'subNoCap', 'subCustom', 'exercises', 'ok', 'finBtn', 'pwTitle', 'pwTitleNo', 'pwBtnTrial',
   'pwBtnSub', 'pwFine', 'pwFineNo', 'restore', 'later', 'restoreNone', 'pwErr', 'pwPending', 'stNoneTrial', 'stNoneS', 'pwB1', 'pwB2',
-  'pwB3', 'terms', 'privacy'];
+  'pwB3', 'terms', 'privacy', 'less', 'more', 'pause'];
 const WATCH = {
   wModes: ['Modes', 'Modes', 'Modos', 'Modalità', 'Modi'],
   wMyPresets: ['My presets', 'Mes presets', 'Mis plantillas', 'I miei preset', 'Meine Vorlagen'],

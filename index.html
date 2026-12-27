@@ -569,6 +569,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 [data-theme=sky] #fields .row .i.k{background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent),0 0 14px color-mix(in srgb,var(--c) 26%,transparent)}
 @media (orientation:landscape) and (max-height:600px){[data-theme=sky] #run,[data-theme=sky] #run[data-k]{background:var(--sky),radial-gradient(44% 62% at 50% 56%,color-mix(in srgb,var(--c) 40%,transparent),transparent),radial-gradient(70% 90% at 100% 0,color-mix(in srgb,var(--h) 80%,transparent),transparent),linear-gradient(#0c0f2c,#05060f)}}
 @media (orientation:landscape) and (min-width:900px) and (min-height:601px){[data-theme=sky] #run,[data-theme=sky] #run[data-k]{background:var(--sky),radial-gradient(circle at 31% 50%,color-mix(in srgb,var(--c) 58%,transparent) 34vh,transparent 55vh),radial-gradient(60% 80% at 100% 0,color-mix(in srgb,var(--h) 80%,transparent),transparent),linear-gradient(#0c0f2c,#05060f)}}
+/* ---------- stopwatch and timer: two clocks on one screen, each with its own buttons ---------- */
+.modes{grid-template-columns:repeat(6,1fr)}.tab{min-width:0;position:relative}.tab span{max-width:100%}
+.tab .live{position:absolute;top:6px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--work);box-shadow:0 0 10px var(--work)}
+@media (max-width:420px){.tab{font-size:11.5px;letter-spacing:-.01em}}
+#home.ck{display:flex;flex-direction:column;height:calc(100dvh/var(--z,1));padding-bottom:calc(var(--sab)/var(--z,1) + 10px)}
+#home.ck :is(#hero,#side,.hcol+.hcol,.install){display:none}
+#home.ck .hgrid{display:block;flex:none}#home.ck .hcol:first-child{position:static;width:auto;display:block}
+#home.ck .ttl{pointer-events:none}#home.ck .ttl .i{display:none}
+#clk{flex:1;min-height:0;container-type:size}
+.ks{display:flex;flex-direction:column;height:100%;gap:6px}
+.kk{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:12px}
+.kk .ringw{flex:1;width:100%}
+#clk .ring{width:min(100cqw,100cqh);height:auto;aspect-ratio:1;container-type:inline-size}#clk .ringw{padding:0}#clk .ring svg{display:block}
+.kd{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;width:100%;color:#fff;border-radius:50%}
+.kd em{font-style:normal;font-weight:600;font-size:max(12px,6.4cqw);color:rgba(255,255,255,.72)}
+.kd b{font:800 25cqw/1 var(--df);letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
+.kd b small{font-size:.5em;letter-spacing:-.02em;opacity:.75}.kd b[data-l="5"]{font-size:23cqw}.kd b[data-l="7"],.kd b[data-l="8"]{font-size:18cqw}
+.kd u{text-decoration:none;display:flex;align-items:center;gap:5px;height:1.4em;font-weight:500;font-size:max(12px,6cqw);color:rgba(255,255,255,.72)}#clk .kd u .i{position:static;transform:none;width:1.15em;height:1.15em}
+.kb{flex:none;display:flex;align-items:center;justify-content:center;gap:26px;height:62px}
+.kb .cb{width:46px;height:46px;color:var(--ink);background:var(--s2);border:1px solid var(--edge);font:700 14px/1 Figtree,sans-serif}.kb .cb.main{width:62px;height:62px;color:var(--onAcc);background:var(--goBg);border:0}
+.kb .cb .i{width:20px;height:20px}.kb .cb.main svg{width:26px;height:26px}.kb .cb.off{visibility:hidden}
+:root:not([data-theme=sky]) #clk .ring .bk0{fill:#0b0c12}
+.kk.end .ring{animation:beat 1s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes beat{0%{transform:none}18%{transform:scale(1.045)}100%{transform:none}}
+@container (min-aspect-ratio:11/10){.ks{flex-direction:row;gap:28px}}
+@media (min-width:700px) and (min-height:700px){#home{--z:1.25}}
+@media (orientation:portrait) and (min-width:800px) and (min-height:1050px){#home{--z:1.42}}
+@media (min-width:1000px) and (min-height:1000px){#home{--z:1.5}}
+@media (max-height:700px) and (orientation:portrait){.kk{padding-top:8px;gap:4px}.kb{height:54px}.kb .cb{width:42px;height:42px}.kb .cb.main{width:54px;height:54px}}
+@media (orientation:landscape) and (max-height:600px){#home.ck .top{height:36px}#home.ck .modes{margin-top:4px}#home.ck .tab{height:46px}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -588,6 +618,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
   <div id="items"></div>
   <div id="opts"></div>
   </div></div>
+  <section id="clk" class="hide"></section>
   <div class="install hide" id="inst"><div data-i18h="install"></div></div>
 </main>
 <div class="dock" id="dock"><div class="dockb">
@@ -780,7 +811,8 @@ it:{gApp:"App",go:"Inizia",sessions:"Sessioni",create:"Crea",all:"Vedi tutto",mi
 de:{gApp:"App",go:"Starten",sessions:"Workouts",create:"Erstellen",all:"Alle",mine:"Meine Workouts",models:"Sofort startklar",edited:"{n}, geändert",undo:"Rückgängig",revert:"Zurücksetzen",gone:"Gelöscht: {n}",rename:"Umbenennen",dup:"Duplizieren",moreOpt:"Weitere Optionen",exercise:"Übung",rest1:"Pause",newS:"Neues Workout",tabataS:"Belastung und Pause, in Runden",emomS:"Jede Minute ein Start",amrapS:"So viele Runden wie möglich",fortimeS:"So schnell wie möglich fertig werden",customS:"Deine Übungen, deine Reihenfolge",typeIn:"Zahl eintippen",noMine:"Noch nichts da. Tippe auf Neues Workout oder speichere ein geändertes Workout.",hItems:"Tippen zum Bearbeiten, nach links wischen zum Löschen, am Griff ziehen zum Verschieben.",move:"Verschieben",thSky:"Nacht",how:"So funktioniert’s",opts:"Optionen",edS:"Geändert",endsAt:"Ende um {t}",week:"Diese Woche",history:"Verlauf",weekSum:"Workouts: {n} · {t}",lastTime:"Letztes Mal: {v}",record:"Neuer Rekord",lastR:"Letzte Runde",lastX:"Letzte Übung",weekRec:"Beste Woche: {n} Workouts",minU:"Min.",secU:"s",close:"Schließen",noHist:"Hier erscheinen deine beendeten Workouts.",optN:"Name (optional)",saved:"Gespeichert: {n}",copyN:"{n} Kopie"}};
 const SH={en:{capS:"Time cap",lgSet1:"round",lgSets:"rounds"},fr:{capS:"Time cap",lgSet1:"tour",lgSets:"tours"},es:{capS:"Tiempo límite",lgSet1:"vuelta",lgSets:"vueltas"},it:{capS:"Time cap",lgSet1:"giro",lgSets:"giri"},de:{capS:"Zeitlimit",lgSet1:"Runde",lgSets:"Runden"}};
 const PX={en:{plan:"Program",redo:"Do it again",addAfter:"Add an exercise after",planA:"See the program"},fr:{plan:"Programme",redo:"Refaire",addAfter:"Ajouter un exercice après",planA:"Voir le programme"},es:{plan:"Programa",redo:"Repetir",addAfter:"Añadir un ejercicio después",planA:"Ver el programa"},it:{plan:"Programma",redo:"Ripeti",addAfter:"Aggiungi un esercizio dopo",planA:"Vedi il programma"},de:{plan:"Ablauf",redo:"Noch einmal",addAfter:"Übung danach einfügen",planA:"Ablauf ansehen"}};
-for(const l in NX)Object.assign(TX[l],NX[l],SH[l],PX[l]);
+const CX={en:{ckTab:"Timer",ckT:"Stopwatch and timer",ckSw:"Stopwatch",ckTm:"Timer",ckRe:"Reset",ckEnd:"Time’s up",ck1:"+1 min"},fr:{ckTab:"Chrono",ckT:"Chrono et minuteur",ckSw:"Chrono",ckTm:"Minuteur",ckRe:"Remettre à zéro",ckEnd:"Temps écoulé",ck1:"+1 min"},es:{ckTab:"Crono",ckT:"Crono y temporizador",ckSw:"Cronómetro",ckTm:"Temporizador",ckRe:"Poner a cero",ckEnd:"Tiempo terminado",ck1:"+1 min"},it:{ckTab:"Crono",ckT:"Cronometro e timer",ckSw:"Cronometro",ckTm:"Timer",ckRe:"Azzera",ckEnd:"Tempo scaduto",ck1:"+1 min"},de:{ckTab:"Uhr",ckT:"Stoppuhr und Timer",ckSw:"Stoppuhr",ckTm:"Timer",ckRe:"Zurücksetzen",ckEnd:"Zeit abgelaufen",ck1:"+1 min"}};
+for(const l in NX)Object.assign(TX[l],NX[l],SH[l],PX[l],CX[l]);
 /* thin icons, one stroke: a clock face and the point that turns around it */
 const G={
  tabata:'<circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="25 9 7 9" transform="rotate(-80 12 12)"/><path d="M12 12h.01" stroke-width="3.6"/>',
@@ -788,6 +820,7 @@ const G={
  amrap:'<circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="83 17" transform="rotate(-15 12 12)"/><path d="M18.01 5.99h.01" stroke-width="3.6"/><path d="M12 8.750v6.500M8.750 12h6.500"/>',
  fortime:'<circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="83 17" transform="rotate(-60 12 12)"/><path d="M12 3.5h.01" stroke-width="3.6"/><path d="M10 16.750V8.250h5l-1.500 2.250 1.500 2.250h-5"/>',
  custom:'<circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="20 13.333" transform="rotate(-66 12 12)"/><path d="M12.0 3.5h.01" stroke-width="3.6"/><path d="M19.36 16.25h.01" stroke-width="3.6"/><path d="M4.64 16.25h.01" stroke-width="3.6"/><path d="M10.750 9.500l4 2.500-4 2.500z"/>',
+ clock:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.750 3h4.500M12 3v3M18 6.500l1.250 1.250"/>',
  info:'<circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="83 17" transform="rotate(-15 12 12)"/><path d="M18.01 5.99h.01" stroke-width="3.6"/><path d="M12 11.500v4.250M12 8.250v.01"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7"/>',
  gear:'<circle cx="12" cy="12" r="6.250"/><path d="M12.0 4.7L12.0 3.1" stroke-width="2.600"/><path d="M17.16 6.84L18.29 5.71" stroke-width="2.600"/><path d="M19.3 12.0L20.9 12.0" stroke-width="2.600"/><path d="M17.16 17.16L18.29 18.29" stroke-width="2.600"/><path d="M12.0 19.3L12.0 20.9" stroke-width="2.600"/><path d="M6.84 17.16L5.71 18.29" stroke-width="2.600"/><path d="M4.7 12.0L3.1 12.0" stroke-width="2.600"/><path d="M6.84 6.84L5.71 5.71" stroke-width="2.600"/><path d="M12 12h.01" stroke-width="3.6"/>',
  work:'<circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="83 17" transform="rotate(-15 12 12)"/><path d="M18.01 5.99h.01" stroke-width="3.6"/><path d="M12.750 7.250L9.250 12.500h5.500L11.250 17"/>',
@@ -903,7 +936,7 @@ const isMine=id=>!!id&&id[0]!=='b';
 const allS=m=>[...user.filter(p=>p.m===m),...BUILTIN.map((p,i)=>({...p,id:'b'+i})).filter(p=>p.m===m)];
 function setSrc(m,id){SRC[m]={id,orig:clone(cfg[m])};LS.set('src',SRC)}
 function guessSrc(){for(const [m] of MODES)if(!SRC[m]||!findS(SRC[m].id)){const p=allS(m).find(p=>same(p.d,cfg[m]));if(p)setSrc(m,p.id);else delete SRC[m]}}
-function openS(id){const p=findS(id);if(!p)return;cfg.mode=p.m;cfg[p.m]=Object.assign(clone(DEF[p.m]),clone(p.d));setSrc(p.m,id);save();renderAll()}
+function openS(id){const p=findS(id);if(!p)return;CLK.open=false;ckSave();cfg.mode=p.m;cfg[p.m]=Object.assign(clone(DEF[p.m]),clone(p.d));setSrc(p.m,id);save();renderAll()}
 const saveUser=()=>LS.set('presets',user);
 const lenOf=(m,c)=>build(m,c).filter(s=>s.k!=='prep').reduce((a,s)=>a+s.d,0);
 const lenT=(m,c)=>{const t=lenOf(m,c);return t===Infinity?'∞':fmt(t)};
@@ -916,7 +949,7 @@ function describe(m,c){
 const modeName=m=>tr(MODES.find(x=>x[0]===m)[1]);
 
 /* ---------- home render ---------- */
-function renderTabs(){$('#tabs').innerHTML=MODES.map(([k,n])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${k===cfg.mode}">${g(k)}<span>${tr(n)}</span></button>`).join('')}
+function renderTabs(){$('#tabs').innerHTML=MODES.map(([k,n])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${!CLK.open&&k===cfg.mode}">${g(k)}<span>${tr(n)}</span></button>`).join('')+`<button class="tab" role="tab" data-ck aria-selected="${!!CLK.open}">${g('clock')}<span>${tr('ckTab')}</span>${ckOn()?'<i class="live"></i>':''}</button>`}
 /* the workout as one line: every phase in its colour, as wide as it is long */
 function line(l){if(l.some(s=>s.d===Infinity))l=l.filter(s=>s.d===Infinity);const n=l.length;
  return `<div class="tl${l[0]&&l[0].d===Infinity?' inf':''}" style="--g:${n<=24?3:n<=50?2:n<=100?1:0}px" aria-hidden="true">${l.map(s=>`<i style="flex:${s.d===Infinity?1:s.d} 1 0;--c:${KC[s.k]}"></i>`).join('')}</div>`}
@@ -956,13 +989,13 @@ function renderFields(){
  $('#opts').innerHTML=`<div class="card">${fold('opt','sliders',tr('opts'),esc(optLine(m,c)),more.map(row).join(''),'optL')}${fold('how','info',tr('how'),'',`<p>${tr(HINT[m])}${m==='custom'?' '+tr('hItems'):''}</p>`)}</div>`;
  $('#items').innerHTML=m!=='custom'?'':`<div class="card">${fold('items','',tr('exercises'),exSum(c),`<div class="exl" id="exl">${c.items.map((it,i)=>`<div class="ex" data-i="${i}"><div class="exd">${g('trash')}</div><div class="exi${it.k==='rest'?' r':''}"><span class="km" style="--c:${KC[it.k]}">${g(it.k)}</span><button class="t" data-it="${i}">${esc(it.n||tr(it.k==='work'?'exercise':'rest1'))}</button><button class="d num" data-it="${i}">${fmtS(it.t)}</button><button class="hd" data-hd="${i}" aria-label="${tr('move')}">${g('grip')}</button></div></div>`).join('')}</div><div class="addr"><button data-add="work">${g('plus')}${tr('exercise')}</button><button data-add="rest">${g('plus')}${tr('rest1')}</button></div>`,'exS')}</div>`;
 }
-function renderAll(){applyTheme();applyLang();renderTabs();renderHero();renderChips();renderFields()}
+function renderAll(){applyTheme();applyLang();renderTabs();renderHero();renderChips();renderFields();ckRender()}
 function refresh(){const m=cfg.mode,s=SRC[m];if(s&&isMine(s.id)){const p=findS(s.id);if(p){p.d=clone(cfg[m]);saveUser()}}save();renderHero()}
 
 /* ---------- value editing ---------- */
 const stp=x=>x<60?5:x<300?15:x<1200?30:60;
 function fieldOf(id){const m=cfg.mode;if(id[0]==='i'&&m==='custom'){const it=cfg.custom.items[+id.slice(1)];return {get:()=>it.t,set:v=>it.t=v,kind:'t',min:5,max:3600,lbl:it.n||tr('durationDef')}}const f=FIELDS[m].find(f=>f[0]===id);return {get:()=>cfg[m][id],set:v=>cfg[m][id]=v,kind:f[2],min:f[3],max:f[4],lbl:tr(f[1])}}
-function bump(id,d){const F=fieldOf(id);let v=F.get(),n;
+function bump(id,d){if(id==='tm'){tmBump(d);return}const F=fieldOf(id);let v=F.get(),n;
  if(F.kind==='n')n=v+d;else if(d>0){const s=stp(v);n=Math.floor((v+s)/s)*s}else{const s=stp(Math.max(0,v-1));n=Math.ceil((v-s)/s)*s}
  n=Math.min(F.max,Math.max(F.min,n));if(n===v)return;F.set(n);tickle();
  const btn=document.querySelector(`.row [data-e="${id}"]`);if(btn)btn.innerHTML=val(n,F.kind,id);
@@ -1105,7 +1138,7 @@ function history_(){
  $('#hL').onclick=e=>{const b=e.target.closest('[data-log]');if(!b)return;const x=LOG.find(l=>l.t===+b.dataset.log);menu(x.n,[(x.key||allS(x.m).some(p=>p.n===x.n))&&['rounds',tr('redo'),()=>redo(x)],['trash',tr('del'),()=>del(x.t),'del']])}}
 /* opens a workout of the history as it was done; its session too when it still exists */
 function redo(x){const d=x.key?JSON.parse(x.key):null,L=allS(x.m),p=L.find(p=>p.n===x.n&&(!d||same(p.d,d)))||(d?L.find(p=>same(p.d,d)):null);
- closeOv();if(p)openS(p.id);else{cfg.mode=x.m;cfg[x.m]=Object.assign(clone(DEF[x.m]),d);delete SRC[x.m];LS.set('src',SRC);save();renderAll()}scrollTo({top:0})}
+ closeOv();if(p)openS(p.id);else{CLK.open=false;ckSave();cfg.mode=x.m;cfg[x.m]=Object.assign(clone(DEF[x.m]),d);delete SRC[x.m];LS.set('src',SRC);save();renderAll()}scrollTo({top:0})}
 /* the number of workouts of this week when it beats every week before, or 0 */
 function weekBest(){const a=weekStart(),n={};for(const x of LOG){const w=Math.floor((a-x.t)/6048e5+1);n[w]=(n[w]||0)+1}
  const c=n[0]||0,old=Object.keys(n).filter(k=>k>0).map(k=>n[k]);return old.length&&c>1&&c>Math.max(...old)?c:0}
@@ -1218,7 +1251,7 @@ function setLang(l){if(!TX[l]||l===set.lang)return;
  LS.set('set',set);save();renderAll();preload();settings()}
 
 /* ---------- home events ---------- */
-$('#tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;cfg.mode=b.dataset.m;save();renderAll();window.scrollTo({top:0})};
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;CLK.open=b.dataset.ck!=null;ckSave();if(!CLK.open)cfg.mode=b.dataset.m;save();renderAll();window.scrollTo({top:0})};
 $('#side').onclick=e=>{const o=e.target.closest('[data-open]'),m=e.target.closest('[data-more]');if(o){tickle();openS(o.dataset.open)}else if(m)sMenu(m.dataset.more)};
 $('#ttl').onclick=()=>sMenu(curS().id,true);
 $('#hero').onclick=e=>{const b=e.target.closest('[data-h]');if(b)b.dataset.h==='save'?nameSheet():revert()};
@@ -1398,6 +1431,65 @@ if(NATIVE){storeInfo().then(()=>{if(locked()&&!LS.get('pwSeen',false))setTimeout
  try{CAP.addListener&&CAP.addListener('PulseStore','change',storeSet)}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')storeInfo()})}
 
+/* ---------- stopwatch and timer ----------
+   Both keep the time of day at which they started, so they stay right while the app is in the background or closed.
+   sw: {on, t0, base}; tm: {set (s), on, end, left (ms, null = not started), done} */
+const CLK=Object.assign({open:false,sw:{on:false,t0:0,base:0},tm:{set:300,on:false,end:0,left:null,done:false}},LS.get('clock',{}));
+const ckSave=()=>LS.set('clock',CLK),ckOn=()=>CLK.sw.on||CLK.tm.on;
+const swE=()=>CLK.sw.base+(CLK.sw.on?Math.max(0,Date.now()-CLK.sw.t0):0),tmLeft=()=>{const t=CLK.tm;return t.on?Math.max(0,t.end-Date.now()):t.left==null?t.set*1000:t.left};
+const TMAX=10800;
+function ckWake(){if(R&&!R.fin)return;if(ckOn()&&CLK.open)wake();else sleepOk()}
+function ckRender(){const h=$('#home');h.classList.toggle('ck',!!CLK.open);$('#clk').classList.toggle('hide',!CLK.open);$('#dock').classList.toggle('hide',!!CLK.open||!!R);
+ if(!CLK.open){$('#clk').innerHTML='';ckLoop();return}
+ $('#ttl').innerHTML=`<span>${tr('ckT')}</span>`;
+ const face=i=>document.querySelector('#run .ring svg').outerHTML.replace(/url\(#(fl|rg)\)/g,`url(#$1${i})`).replace(/id="(fl|rg)"/g,`id="$1${i}"`).replace(/ id="prog2?"/g,' data-p').replace(/ id="bead"/,' data-b').replace(/ id="star"/,' data-st style="transform-origin:96.5px 50px"');
+ const half=(k,c,n)=>`<div class="kk" id="k${k}" style="--c:${c}"><div class="ringw"><div class="ring">${face(k)}<button class="kd" data-kd="${k}"><em>${tr(n)}</em><b></b><u></u></button></div></div><div class="kb"></div></div>`;
+ $('#clk').innerHTML=`<div class="ks">${half('sw',KC.work,'ckSw')}${half('tm',KC.rest,'ckTm')}</div>`;
+ document.querySelectorAll('#clk .hd1 .a').forEach((a,i)=>a.style.fill=`url(#fl${i?'tm':'sw'})`);ckBtns();ckPaint(true);ckLoop()}
+function ckBtns(){if(!CLK.open||!$('#ksw'))return;const {sw,tm}=CLK,b=(a,l,h,c='')=>`<button class="cb ${c}" data-k="${a}" aria-label="${esc(l)}">${h}</button>`,none='<span class="cb off"></span>';
+ $('#ksw .kb').innerHTML=(sw.on||sw.base?b('sw0',tr('ckRe'),g('undo')):none)+b('sw',`${tr('ckSw')}: ${tr(sw.on?'pause':sw.base?'cont':'go')}`,sw.on?ico.pause:ico.play,'main')+none;
+ const idle=tm.left==null&&!tm.on;
+ $('#ktm .kb').innerHTML=(idle?`<button class="cb" data-s="tm" data-d="-1" aria-label="${tr('less')}">${g('minus')}</button>`:b('tm0',tr('ckRe'),g('undo')))+(tm.done?b('tm0','OK',g('check'),'main'):b('tm',`${tr('ckTm')}: ${tr(tm.on?'pause':idle?'go':'cont')}`,tm.on?ico.pause:ico.play,'main'))+
+  (idle?`<button class="cb" data-s="tm" data-d="1" aria-label="${tr('more')}">${g('plus')}</button>`:tm.done?none:b('tm1',tr('ck1'),'+1'));
+ $('#ktm').classList.toggle('end',!!tm.done)}
+const ckTxt=(e,v)=>{if(e.dataset.v!==v){e.dataset.v=v;e.innerHTML=v}};
+function ckPaint(all){if(!CLK.open||!$('#ksw')||$('#home').classList.contains('hide'))return;const {sw,tm}=CLK;
+ const ring=(q,left)=>{const o=(1000*(1-left)).toFixed(1),a=360*left;document.querySelectorAll(q+' [data-p]').forEach(x=>x.style.strokeDashoffset=o);$(q+' [data-b]').style.transform=`rotate(${a.toFixed(2)}deg)`;$(q+' [data-st]').style.transform=`rotate(${(-a).toFixed(2)}deg)`};
+ if(all||sw.on){const e=swE(),t=fmt(Math.floor(e/1000)),b=$('#ksw b');b.dataset.l=t.length;ckTxt(b,t+(e<36e5?`<small>.${Math.floor(e/100)%10}</small>`:''));ring('#ksw',e%6e4/6e4)}
+ if(all||tm.on){const l=tmLeft(),t=fmt(Math.ceil(l/1000)),b=$('#ktm b'),idle=tm.left==null&&!tm.on;b.dataset.l=t.length;ckTxt(b,t);ring('#ktm',tm.done?0:Math.min(1,l/(tm.set*1000)));
+  ckTxt($('#ktm u'),tm.done?tr('ckEnd'):idle?g('pen'):tm.on?tr('endsAt',{t:new Date(tm.end).toLocaleTimeString(set.lang,{hour:'numeric',minute:'2-digit'})}):'')}}
+let ckRaf=0,ckIv=0;
+function ckLoop(){cancelAnimationFrame(ckRaf);clearInterval(ckIv);if(!ckOn())return;ckIv=setInterval(ckTick,200);
+ const f=()=>{if(!ckOn()||!CLK.open)return;ckPaint();ckRaf=requestAnimationFrame(f)};if(CLK.open)ckRaf=requestAnimationFrame(f)}
+function ckTick(){const tm=CLK.tm;if(!tm.on||Date.now()<tm.end)return;const late=Date.now()-tm.end>1500;
+ tm.on=false;tm.left=0;tm.done=true;ckSave();ckBtns();ckPaint(true);renderTabs();ckLoop();ckWake();
+ if(!CLK.open||R)toast(`${tr('ckTm')}: ${tr('ckEnd')}`);if(!late)ckRing(R&&!R.fin?1:3)}
+/* the end of the timer: heard three times, or until it is acknowledged */
+let ckRg=0;
+function ckRing(n){clearTimeout(ckRg);if(!n||!CLK.tm.done)return;duck(2.5);snd.end();cv('time');buzz([200,100,200,100,400]);ckRg=setTimeout(()=>ckRing(n-1),4000)}
+function ckAct(a){const {sw,tm}=CLK,t=Date.now();
+ if((a==='sw'&&!sw.on||a==='tm'&&!tm.on)&&locked()){paywall();return}
+ if(a==='sw'){if(sw.on){sw.base=swE();sw.on=false}else{sw.t0=t;sw.on=true}}
+ else if(a==='sw0'){sw.on=false;sw.base=0}
+ else if(a==='tm'){if(tm.on){tm.left=tmLeft();tm.on=false}else{tm.end=t+tmLeft();tm.left=tmLeft();tm.on=true;unlockAudio();ckPerm()}}
+ else if(a==='tm0'){tm.on=false;tm.left=null;tm.done=false;clearTimeout(ckRg)}
+ else if(a==='tm1'){if(tm.on)tm.end+=6e4;else tm.left+=6e4;tm.set=Math.max(tm.set,Math.ceil(tmLeft()/1000))}
+ tickle();ckSave();ckBtns();ckPaint(true);renderTabs();ckLoop();ckWake()}
+function tmBump(d){const t=CLK.tm,m=t.set/60;const n=Math.min(TMAX,Math.max(60,60*(d>0?Math.floor(m)+1:Math.ceil(m)-1)));if(n===t.set)return;t.set=n;tickle();ckSave();ckPaint(true)}
+$('#clk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){ckAct(b.dataset.k);return}
+ const d=e.target.closest('[data-kd]');if(!d)return;const tm=CLK.tm;
+ if(d.dataset.kd==='sw'){ckAct('sw');return}if(tm.done){ckAct('tm0');return}if(tm.on||tm.left!=null){ckAct('tm');return}
+ sheet(tr('ckTm'),'<div id="vb"></div><button class="go" data-close>OK</button>',()=>ckPaint(true));
+ valueBox($('#vb'),{get:()=>tm.set,set:v=>tm.set=v,kind:'t',min:5,max:TMAX,lbl:tr('ckTm')},[60,180,300,600,900,1200,1800],ckSave)});
+/* in the background: a notification with sound at the end of the timer; if notifications are off, the audio stays ready to play it */
+let ckNo=false;
+function ckPerm(){if(!NATIVE)return;nat('LocalNotifications','requestPermissions').then(r=>{ckNo=!r||r.display!=='granted'})}
+function ckMerge(p){const l=tmLeft();if(!CLK.tm.on)return;REC=[];REC.vEnd=0;recT=l;const o=REC;try{snd.end();cv('time')}finally{REC=null}p.items=p.items.concat(o);p.end=Math.max(p.end,l)}
+function ckHide(){const tm=CLK.tm;clearTimeout(ckRg);if(!NATIVE||!tm.on)return;
+ if(!bgOn&&NA&&set.bg&&(ckNo||!set.notif)){const p={items:[],end:0};ckMerge(p);bgOn=true;nat('PulseAudio','schedule',{items:p.items,end:p.end})}
+ if(set.notif)nat('LocalNotifications','schedule',{notifications:[{id:990,title:tr('ckTm'),body:tr('ckEnd'),schedule:{at:new Date(tm.end)},...(set.beep&&!bgOn?{sound:`n-${set.pack}-end.wav`}:{})}]})}
+function ckShow(){if(!NATIVE)return;nat('LocalNotifications','cancel',{notifications:[{id:990}]});ckTick();ckPaint(true);if(ckOn())ckWake()}
+
 /* ---------- engine ---------- */
 let R=null,raf=0,iv=0;
 const now=()=>Date.now();
@@ -1515,7 +1607,7 @@ function bgPlan(){const e=el(),H=Math.min(R.total,e+4*3600e3),out=[];REC=out;REC
  return {items:out,end:R.total===Infinity?H-e:R.total-e}}
 let bgOn=false;
 function bgAudio(on){if(!NA)return;
- if(on){if(!set.bg||!R||!R.on||R.fin)return;const p=bgPlan();bgOn=true;nat('PulseAudio','schedule',{items:p.items,end:p.end})}
+ if(on){if(!set.bg||!R||!R.on||R.fin)return;const p=bgPlan();ckMerge(p);bgOn=true;nat('PulseAudio','schedule',{items:p.items,end:p.end})}
  else if(bgOn){bgOn=false;nat('PulseAudio','unschedule')}}
 function tick(){
  if(!R||R.fin)return;
@@ -1562,7 +1654,7 @@ $('#run').addEventListener('click',e=>{const m=$('#mix');if(m.classList.contains
 $('#tapBtn').onclick=()=>{if(!R)return;const e=el(),g=R.segs[segAt(e)];if(g.k!=='work'||!g.tap)return;R.taps.push(e-g.s);$('#tapN').textContent=R.taps.length;buzz(40);snd.tap()};
 $('#finBtn').onclick=()=>{if(R&&R.segs[segAt(el())].tap)finish(true)};
 $('#xBtn').onclick=()=>{if(!R)return;const was=R.on;if(was)pp();dialog(`<h3>${tr('stopQ')}</h3><p>${tr('stopBody')}</p>`,tr('stopBtn'),()=>stop(),tr('cont'),()=>{if(was&&R&&!R.on)pp()},true)};
-function stop(){R=null;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide')}
+function stop(){R=null;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);sleepOk();try{speechSynthesis.cancel()}catch(e){}$('#run').classList.add('hide');$('#done').classList.add('hide');$('#home').classList.remove('hide');$('#dock').classList.remove('hide');ckWake()}
 function finish(manual,quiet){
  if($('#plan'))closeOv();
  const e=Math.min(el(),R.total),wk=R.segs.find(s=>s.tap);R.fin=true;bgCancel();cancelAnimationFrame(raf);clearInterval(iv);
@@ -1580,11 +1672,11 @@ function finish(manual,quiet){
  let sp='';if(R.taps.length){let p=0;sp=`<div class="splits">${R.taps.map((t,i)=>{const d=t-p;p=t;return `<div><span>${tr('split',{i:i+1})}</span><span><span class="num">${fmt(Math.floor(t/1000))}</span> <span style="color:var(--mut)">(${fmt(Math.round(d/1000))})</span></span></div>`}).join('')}</div>`}
  const cap=s=>s[0].toUpperCase()+s.slice(1);
  $('#doneIn').innerHTML=`<div class="okc"><i class="wv"></i><i class="sp"></i>${g('check')}</div><h1>${tr('doneH')}</h1><div class="l">${esc(C.p?C.p.n:modeName(R.m))}</div><div class="t num"><span id="tot">${big}</span>${wk?`<small>${lab}</small>`:''}</div>${recT?`<div class="rec">${g('cup')}${esc(recT)}</div>`:''}${cmp?`<div class="cmp">${esc(cmp)}</div>`:''}${st.length?`<div class="facts">${st.map(([b,s])=>`<div><span>${cap(s)}</span><b class="num">${b}</b></div>`).join('')}</div>`:'<div style="height:22px"></div>'}${sp}${weekCard(true)}<div class="btns"><button class="btn2" id="back">${tr('back')}</button><button class="go" id="again">${tr('again')}</button></div>`;
- $('#run').classList.add('hide');$('#done').classList.remove('hide');$('#done').scrollTop=0;sleepOk();countUp($('#tot'),val,wk&&!wk.up?String:fmt);
+ $('#run').classList.add('hide');$('#done').classList.remove('hide');$('#done').scrollTop=0;sleepOk();ckWake();countUp($('#tot'),val,wk&&!wk.up?String:fmt);
  $('#again').onclick=()=>start();$('#doneIn [data-hist]').onclick=()=>{stop();history_()};$('#back').onclick=stop;
 }
 $('#goBtn').onclick=start;
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgAudio(true);bgSchedule();if(!bgOn)keepAlive(false);return}bgAudio(false);bgCancel();if(NA)keepAlive(true);if(ac){if(ac.state!=='running')try{ac.resume()}catch(e){}keepAlive(true)}if(document.visibilityState==='visible'&&R&&!R.fin){wake();if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgAudio(true);bgSchedule();ckHide();if(!bgOn)keepAlive(false);return}bgAudio(false);bgCancel();ckShow();if(NA)keepAlive(true);if(ac){if(ac.state!=='running')try{ac.resume()}catch(e){}keepAlive(true)}if(document.visibilityState==='visible'&&R&&!R.fin){wake();if(ac&&ac.state!=='running')try{ac.resume()}catch(e){}tick()}});
 document.addEventListener('keydown',e=>{if(!R||R.fin||$('#ovl').innerHTML)return;if(e.code==='Space'){e.preventDefault();pp()}if(e.key==='ArrowRight')$('#nextBtn').click();if(e.key==='ArrowLeft')$('#prevBtn').click()});
 
 addEventListener('scroll',()=>document.documentElement.classList.toggle('scr',scrollY>8),{passive:true});

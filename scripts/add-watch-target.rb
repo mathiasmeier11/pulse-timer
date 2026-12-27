@@ -50,7 +50,7 @@ watch.build_configurations.each do |c|
   s['CODE_SIGN_ENTITLEMENTS'] = 'PulseWatch/PulseWatch.entitlements'
   s['INFOPLIST_FILE'] = 'PulseWatch/Info.plist'
   s['GENERATE_INFOPLIST_FILE'] = 'YES'
-  s['INFOPLIST_KEY_CFBundleDisplayName'] = 'Pulse Timer'
+  s['INFOPLIST_KEY_CFBundleDisplayName'] = 'Eclipset'
   s['INFOPLIST_KEY_UISupportedInterfaceOrientations'] = 'UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown'
   s['INFOPLIST_KEY_WKCompanionAppBundleIdentifier'] = 'ch.mathiasmeier.pulse'
   s['INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp'] = 'YES'

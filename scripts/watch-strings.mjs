@@ -19,22 +19,22 @@ const WATCH = {
   wMyPresets: ['My presets', 'Mes presets', 'Mis plantillas', 'I miei preset', 'Meine Vorlagen'],
   wPresets: ['Presets', 'Presets', 'Plantillas', 'Preset', 'Vorlagen'],
   wStart: ['Start', 'Démarrer', 'Empezar', 'Avvia', 'Starten'],
-  wSyncHint: ['Open Pulse Timer on your iPhone to bring your presets to the watch.', 'Ouvre Pulse Timer sur ton iPhone pour retrouver tes presets sur la montre.',
-    'Abre Pulse Timer en tu iPhone para tener tus plantillas en el reloj.', 'Apri Pulse Timer sull’iPhone per avere i tuoi preset sull’orologio.',
-    'Öffne Pulse Timer auf deinem iPhone, um deine Vorlagen auf die Watch zu holen.'],
+  wSyncHint: ['Open Eclipset on your iPhone to bring your presets to the watch.', 'Ouvre Eclipset sur ton iPhone pour retrouver tes presets sur la montre.',
+    'Abre Eclipset en tu iPhone para tener tus plantillas en el reloj.', 'Apri Eclipset sull’iPhone per avere i tuoi preset sull’orologio.',
+    'Öffne Eclipset auf deinem iPhone, um deine Vorlagen auf die Watch zu holen.'],
   wEditOnPhone: ['Edit the exercises on your iPhone.', 'Modifie les exercices sur ton iPhone.', 'Edita los ejercicios en tu iPhone.',
     'Modifica gli esercizi sull’iPhone.', 'Die Übungen bearbeitest du auf dem iPhone.']
 };
 const INFOPLIST = {
-  CFBundleDisplayName: ['Pulse Timer', 'Pulse Timer', 'Pulse Timer', 'Pulse Timer', 'Pulse Timer'],
-  NSHealthShareUsageDescription: ['Pulse Timer shows your heart rate and calories during a workout.',
-    'Pulse Timer affiche ta fréquence cardiaque et tes calories pendant la séance.',
-    'Pulse Timer muestra tu frecuencia cardiaca y tus calorías durante el entrenamiento.',
-    'Pulse Timer mostra la frequenza cardiaca e le calorie durante l’allenamento.',
-    'Pulse Timer zeigt während des Trainings deine Herzfrequenz und Kalorien an.'],
-  NSHealthUpdateUsageDescription: ['Pulse Timer saves your workouts to Health.', 'Pulse Timer enregistre tes séances dans Santé.',
-    'Pulse Timer guarda tus entrenamientos en Salud.', 'Pulse Timer salva i tuoi allenamenti in Salute.',
-    'Pulse Timer sichert deine Trainings in Health.']
+  CFBundleDisplayName: ['Eclipset', 'Eclipset', 'Eclipset', 'Eclipset', 'Eclipset'],
+  NSHealthShareUsageDescription: ['Eclipset shows your heart rate and calories during a workout.',
+    'Eclipset affiche ta fréquence cardiaque et tes calories pendant la séance.',
+    'Eclipset muestra tu frecuencia cardiaca y tus calorías durante el entrenamiento.',
+    'Eclipset mostra la frequenza cardiaca e le calorie durante l’allenamento.',
+    'Eclipset zeigt während des Trainings deine Herzfrequenz und Kalorien an.'],
+  NSHealthUpdateUsageDescription: ['Eclipset saves your workouts to Health.', 'Eclipset enregistre tes séances dans Santé.',
+    'Eclipset guarda tus entrenamientos en Salud.', 'Eclipset salva i tuoi allenamenti in Salute.',
+    'Eclipset sichert deine Trainings in Health.']
 };
 const unit = v => ({stringUnit: {state: 'translated', value: v}});
 function catalog(table) {

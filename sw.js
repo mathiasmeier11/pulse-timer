@@ -1,4 +1,4 @@
-const V='pulse-v9';
+const V='pulse-v10';
 const FILES=['./','index.html','manifest.webmanifest','fonts/bc700.woff2','fonts/bc800.woff2','fonts/Figtree-Regular.ttf','fonts/Figtree-Medium.ttf','fonts/Figtree-SemiBold.ttf','fonts/Figtree-Bold.ttf','fonts/Figtree-ExtraBold.ttf','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

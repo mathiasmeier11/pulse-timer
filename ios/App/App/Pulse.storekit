@@ -32,7 +32,7 @@
       "localizations" : [
 
       ],
-      "name" : "Pulse Timer",
+      "name" : "Eclipset",
       "subscriptions" : [
         {
           "adHocOffers" : [
@@ -52,8 +52,8 @@
           },
           "localizations" : [
             {
-              "description" : "All of Pulse Timer for one year",
-              "displayName" : "Pulse Timer – 1 year",
+              "description" : "All of Eclipset for one year",
+              "displayName" : "Eclipset – 1 year",
               "locale" : "en_US"
             }
           ],

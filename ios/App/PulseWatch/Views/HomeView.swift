@@ -25,7 +25,7 @@ struct HomeView: View {
                 if !model.synced { Text(L("wSyncHint")) }
             }
         }
-        .navigationTitle("Pulse")
+        .navigationTitle("Eclipset")
         .containerBackground(Theme.background, for: .navigation)
     }
 

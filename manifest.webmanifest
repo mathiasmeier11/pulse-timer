@@ -1,6 +1,6 @@
 {
-  "name": "Pulse Timer – Tabata & Interval Timer",
-  "short_name": "Pulse Timer",
+  "name": "Eclipset – Tabata & Interval Timer",
+  "short_name": "Eclipset",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

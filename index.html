@@ -157,7 +157,7 @@ svg{display:block}
 .rtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rtop .ib{background:rgba(255,255,255,.1)}
 .rinfo{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:44px}.rinfo:disabled{cursor:default}
-.rinfo .r1 .i{display:inline-block;width:15px;height:15px;stroke-width:2.4;vertical-align:-2px;margin-left:4px;transform:rotate(90deg);opacity:.75}.rinfo:disabled .r1 .i{display:none}.rinfo:active,.tk:active{opacity:.65}
+.rinfo .r1 .i{display:inline-block;width:15px;height:15px;stroke-width:2.4;vertical-align:-2px;margin-left:4px;transform:rotate(90deg);opacity:.75}.rinfo:disabled .r1 .i{display:none}.rinfo:active{opacity:.65}
 .tk{cursor:pointer}
 .rinfo .r1{font:600 17px/1.2 Figtree,sans-serif}
 .rinfo .r2{font-size:14px;color:rgba(255,255,255,.8);font-weight:500}
@@ -182,15 +182,16 @@ svg{display:block}
 .next b{color:#fff;font-weight:600}.next .nx{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .next .pill{height:44px;border-radius:13px;background:rgba(255,255,255,.14);color:#fff}
 /* the steps */
-.bar{display:flex;align-items:center;height:30px;margin-top:4px}
-.tk{display:flex;align-items:center;width:100%;height:30px}
-.tk u{flex:1;height:2px;background:rgba(255,255,255,.2);text-decoration:none}.tk u i,.tk1 i{display:block;height:100%;width:0;background:#fff}
-.tk b{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font:600 13px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7);transition:background .25s,box-shadow .25s}
-.tk b.d{background:#fff}.tk b.c{background:var(--c);width:15px;height:15px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
-.tk.nb b{width:26px;height:26px;background:rgba(255,255,255,.12)}.tk.nb b.c{background:var(--c);color:#101218}.tk.nb b.d{background:#fff;color:#101218}
-.tk b svg{display:none;width:14px;height:14px}.tk b.d svg{display:block}.tk b.d span{display:none}
-.tk.cl{-webkit-mask:linear-gradient(90deg,transparent,#000 14%)}.tk.cr{-webkit-mask:linear-gradient(270deg,transparent,#000 14%)}.tk.cl.cr{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.tk1{width:100%;height:4px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.18)}
+.bar{margin-top:2px;font:500 13.5px/1.2 Figtree,sans-serif;color:rgba(255,255,255,.72);cursor:pointer}.bar:active{opacity:.7}
+.bar b{font-weight:700;color:#fff}.tt,.tz{display:flex;align-items:baseline;gap:14px;white-space:nowrap}.tt{justify-content:space-between;font-size:15px}
+.tb{position:relative;height:12px;margin:9px 0 0}.tb i{position:absolute;top:0;bottom:0;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--k) 26%,transparent)}
+.tb s{position:absolute;right:0;top:0;bottom:0;width:100%;background:var(--k)}
+.tb em{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgba(5,6,15,.75),0 0 14px 3px rgba(255,255,255,.55)}
+.tn{position:relative;height:15px;margin-top:7px;font-size:12.5px}.tn span{position:absolute;text-align:center;white-space:nowrap}.tn .on{color:#fff;font-weight:700}
+.tz{margin-top:9px}.tz.sm em{display:none}.tz em{font-style:normal}.tz{margin-right:var(--tgr,0)}.tz span{flex:none;display:flex;align-items:baseline;gap:5px}.tz span:not(.e)::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}.tz .e{margin-left:auto}
+.psum{padding:14px 16px 16px}.psum .ph{font-weight:700;margin-bottom:4px}.psum div:not(.ph){display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding-top:11px;color:var(--mut);font-size:15px}.psum div>span:first-child{color:var(--ink);display:flex;align-items:center;gap:8px}.psum b{color:var(--ink);font-weight:700}
+.psum i{width:9px;height:9px;border-radius:50%;background:var(--k)}.psum u{grid-column:1/-1;height:5px;border-radius:3px;overflow:hidden;background:var(--s2)}.psum s{display:block;height:100%;border-radius:3px;background:var(--k)}
+@media (max-width:360px){.bar{font-size:12px}.tz{gap:9px}}
 .ctr{display:flex;align-items:center;justify-content:center;gap:24px;padding:4px 0}
 .cb{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 .cb svg{width:25px;height:25px}
@@ -350,7 +351,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
  .rinfo .r1{font-size:28px}.rinfo .r2{font-size:19px}
  .phase{font-size:clamp(72px,10vw,120px)}.phase.long{font-size:clamp(46px,6vw,72px)}
  .next{font-size:23px;padding:20px 26px;border-radius:28px;width:100%;max-width:760px;justify-self:center}
- .bar{height:42px}.tk{zoom:1.6}.tk1{height:6px}
+ .bar{zoom:1.45}
  .next .pill{height:56px;font-size:20px;padding:0 22px}
  .ctr{gap:40px}.cb{width:92px;height:92px}.cb svg{width:36px;height:36px}.cb.main{width:128px;height:128px}.cb.main svg{width:50px;height:50px}
  .tapz{gap:16px}.tapb{height:88px;border-radius:26px;font-size:30px}.tapb .n{font-size:28px;padding:6px 14px}
@@ -445,11 +446,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 [data-theme=sky] .dig small{text-shadow:none;font-weight:500}
 [data-theme=sky] .cb.main{background:var(--goBg);box-shadow:0 0 38px rgba(255,212,50,.36),0 8px 20px rgba(10,4,30,.3),inset 0 1px 0 rgba(255,255,255,.6)}
 [data-theme=sky] .cb{transition:transform .15s}
-[data-theme=sky] .tk b.d{background:rgba(255,255,255,.92)}
-[data-theme=sky] .tk.nb b{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-[data-theme=sky] .tk.nb b.d{background:#fff;box-shadow:none}
-[data-theme=sky] .tk b.c,[data-theme=sky] .tk.nb b.c{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,transparent),0 0 20px color-mix(in srgb,var(--c) 70%,transparent)}
-[data-theme=sky] .tk.nb b{font-weight:700}
 [data-theme=sky] .mix{background:#1a203d;border:1px solid rgba(255,255,255,.14)}
 [data-theme=sky] #phase.in{animation:phin .5s cubic-bezier(.2,.9,.3,1)}
 @keyframes phin{from{opacity:0;transform:translateY(12px)}}
@@ -471,7 +467,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 [data-theme=sky] input[type=range]{background-size:100% 5px}
 @media (orientation:landscape) and (min-width:900px) and (min-height:700px){[data-theme=sky] .dock{background:none;padding-top:12px}[data-theme=sky] #side{background:rgba(255,255,255,.075)}}
 [data-theme=sky] #done .t{margin-left:-2px}
-[data-theme=sky] :is(.okc,.wd,.tk) .i,[data-theme=sky] .ck{stroke-width:2.4}
+[data-theme=sky] :is(.okc,.wd) .i,[data-theme=sky] .ck{stroke-width:2.4}
 /* ---------- movement of the night theme. Only transform and opacity move, so it stays light on the battery;
    the calm setting of the phone switches everything off ---------- */
 .ring :is(.br,.wv){display:none}
@@ -504,13 +500,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 @keyframes beat{0%{transform:none}18%{transform:scale(1.045)}100%{transform:none}}
 @keyframes beg{18%{opacity:.62}}
 /* the line of steps: the current one breathes light, a finished one is ticked */
-[data-theme=sky] .tk b.c::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:dot 2s ease-out infinite}
-@keyframes dot{from{opacity:.8;transform:scale(.8)}70%,to{opacity:0;transform:scale(1.45)}}
-[data-theme=sky] .tk b.n{animation:tic .45s cubic-bezier(.2,1.4,.4,1)}
-[data-theme=sky] .tk b.n path{animation:drw .4s .1s ease-out backwards}
-@keyframes tic{from{transform:scale(.6)}}
 @keyframes drw{from{stroke-dasharray:21;stroke-dashoffset:21}to{stroke-dasharray:21;stroke-dashoffset:0}}
-[data-theme=sky] #run.paused .br,[data-theme=sky] #run.paused .tk b.c::after{animation-play-state:paused!important}
+[data-theme=sky] #run.paused .br{animation-play-state:paused!important}
 /* the end: the tick draws itself, a few sparks, then today lights up */
 [data-theme=sky] .okc .i path{animation:drw .45s .3s ease-out backwards}
 [data-theme=sky] .okc .wv{display:block;position:absolute;inset:0;border-radius:50%;border:2px solid #86f0cb;opacity:0;animation:wa2 1.2s .25s ease-out}
@@ -599,6 +590,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 @media (min-width:1000px) and (min-height:1000px){#home{--z:1.5}}
 @media (max-height:700px) and (orientation:portrait){.kk{padding-top:8px;gap:4px}.kb{height:54px}.kb .cb{width:42px;height:42px}.kb .cb.main{width:54px;height:54px}}
 @media (orientation:landscape) and (max-height:600px){#home.ck .top{height:36px}#home.ck .modes{margin-top:4px}#home.ck .tab{height:46px}}
+[data-theme=sky] .tb s{background:linear-gradient(color-mix(in srgb,var(--k) 80%,#fff),var(--k))}
+@media (orientation:landscape) and (max-height:600px){.tn{display:none}.tz{margin-top:6px;--tgr:78px}.tb{height:9px;margin-top:6px}}
+@media (orientation:portrait) and (max-height:700px){.tn{display:none}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -811,7 +805,7 @@ it:{gApp:"App",go:"Inizia",sessions:"Sessioni",create:"Crea",all:"Vedi tutto",mi
 de:{gApp:"App",go:"Starten",sessions:"Workouts",create:"Erstellen",all:"Alle",mine:"Meine Workouts",models:"Sofort startklar",edited:"{n}, geändert",undo:"Rückgängig",revert:"Zurücksetzen",gone:"Gelöscht: {n}",rename:"Umbenennen",dup:"Duplizieren",moreOpt:"Weitere Optionen",exercise:"Übung",rest1:"Pause",newS:"Neues Workout",tabataS:"Belastung und Pause, in Runden",emomS:"Jede Minute ein Start",amrapS:"So viele Runden wie möglich",fortimeS:"So schnell wie möglich fertig werden",customS:"Deine Übungen, deine Reihenfolge",typeIn:"Zahl eintippen",noMine:"Noch nichts da. Tippe auf Neues Workout oder speichere ein geändertes Workout.",hItems:"Tippen zum Bearbeiten, nach links wischen zum Löschen, am Griff ziehen zum Verschieben.",move:"Verschieben",thSky:"Nacht",how:"So funktioniert’s",opts:"Optionen",edS:"Geändert",endsAt:"Ende um {t}",week:"Diese Woche",history:"Verlauf",weekSum:"Workouts: {n} · {t}",lastTime:"Letztes Mal: {v}",record:"Neuer Rekord",lastR:"Letzte Runde",lastX:"Letzte Übung",weekRec:"Beste Woche: {n} Workouts",minU:"Min.",secU:"s",close:"Schließen",noHist:"Hier erscheinen deine beendeten Workouts.",optN:"Name (optional)",saved:"Gespeichert: {n}",copyN:"{n} Kopie"}};
 const SH={en:{capS:"Time cap",lgSet1:"round",lgSets:"rounds"},fr:{capS:"Time cap",lgSet1:"tour",lgSets:"tours"},es:{capS:"Tiempo límite",lgSet1:"vuelta",lgSets:"vueltas"},it:{capS:"Time cap",lgSet1:"giro",lgSets:"giri"},de:{capS:"Zeitlimit",lgSet1:"Runde",lgSets:"Runden"}};
 const PX={en:{plan:"Program",redo:"Do it again",addAfter:"Add an exercise after",planA:"See the program"},fr:{plan:"Programme",redo:"Refaire",addAfter:"Ajouter un exercice après",planA:"Voir le programme"},es:{plan:"Programa",redo:"Repetir",addAfter:"Añadir un ejercicio después",planA:"Ver el programa"},it:{plan:"Programma",redo:"Ripeti",addAfter:"Aggiungi un esercizio dopo",planA:"Vedi il programma"},de:{plan:"Ablauf",redo:"Noch einmal",addAfter:"Übung danach einfügen",planA:"Ablauf ansehen"}};
-const CX={en:{ckTab:"Timer",ckT:"Stopwatch and timer",ckSw:"Stopwatch",ckTm:"Timer",ckRe:"Reset",ckEnd:"Time’s up",ck1:"+1 min"},fr:{ckTab:"Chrono",ckT:"Chrono et minuteur",ckSw:"Chrono",ckTm:"Minuteur",ckRe:"Remettre à zéro",ckEnd:"Temps écoulé",ck1:"+1 min"},es:{ckTab:"Crono",ckT:"Crono y temporizador",ckSw:"Cronómetro",ckTm:"Temporizador",ckRe:"Poner a cero",ckEnd:"Tiempo terminado",ck1:"+1 min"},it:{ckTab:"Crono",ckT:"Cronometro e timer",ckSw:"Cronometro",ckTm:"Timer",ckRe:"Azzera",ckEnd:"Tempo scaduto",ck1:"+1 min"},de:{ckTab:"Uhr",ckT:"Stoppuhr und Timer",ckSw:"Stoppuhr",ckTm:"Timer",ckRe:"Zurücksetzen",ckEnd:"Zeit abgelaufen",ck1:"+1 min"}};
+const CX={en:{rdLeft:"rounds|left",exLeft:"exercises|left",leftH:"Still to go",ckTab:"Timer",ckT:"Stopwatch and timer",ckSw:"Stopwatch",ckTm:"Timer",ckRe:"Reset",ckEnd:"Time’s up",ck1:"+1 min"},fr:{rdLeft:"rounds|restants",exLeft:"exercices|restants",leftH:"Ce qui reste",ckTab:"Chrono",ckT:"Chrono et minuteur",ckSw:"Chrono",ckTm:"Minuteur",ckRe:"Remettre à zéro",ckEnd:"Temps écoulé",ck1:"+1 min"},es:{rdLeft:"rondas|por hacer",exLeft:"ejercicios|por hacer",leftH:"Lo que queda",ckTab:"Crono",ckT:"Crono y temporizador",ckSw:"Cronómetro",ckTm:"Temporizador",ckRe:"Poner a cero",ckEnd:"Tiempo terminado",ck1:"+1 min"},it:{rdLeft:"round|rimasti",exLeft:"esercizi|rimasti",leftH:"Quanto manca",ckTab:"Crono",ckT:"Cronometro e timer",ckSw:"Cronometro",ckTm:"Timer",ckRe:"Azzera",ckEnd:"Tempo scaduto",ck1:"+1 min"},de:{rdLeft:"Runden|übrig",exLeft:"Übungen|übrig",leftH:"Was noch kommt",ckTab:"Uhr",ckT:"Stoppuhr und Timer",ckSw:"Stoppuhr",ckTm:"Timer",ckRe:"Zurücksetzen",ckEnd:"Zeit abgelaufen",ck1:"+1 min"}};
 for(const l in NX)Object.assign(TX[l],NX[l],SH[l],PX[l],CX[l]);
 /* thin icons, one stroke: a clock face and the point that turns around it */
 const G={
@@ -1507,34 +1501,45 @@ function start(){
  mixPaint();$('#mix').classList.add('hide');
  wake();loop();clearInterval(iv);iv=setInterval(tick,200);
 }
-/* where one is: a line with a dot per step of the current round. In a circuit the dots are the exercises and the
-   rests are the line between them. Up to 9 steps carry their number; past 25 only those around the current one show.
-   A workout in one piece (AMRAP, For Time) has the line alone. */
-function track(i){const S=R.segs,b=$('#bar'),of=g=>g.cust||(g.k==='crest'&&g.r)?'r'+g.r:'c'+(g.c||1);
- if(!S.some(g=>g.R&&g.k==='work')){R.tk=null;b.innerHTML=R.total===Infinity?'':'<div class="tk1"><i></i></div>';return}
- let j=i;while(j<S.length&&!S[j].R&&S[j].k==='prep')j++;if(S[j].k==='cool')j=S.length-2;
- const key=of(S[j]),all=S.filter(g=>g.k==='work'&&g.R&&of(g)===key);
- let a=0,n=all.length;if(n>25){const c=all.findIndex(g=>S.indexOf(g)>=i);a=Math.max(0,Math.min(n-21,(c<0?n:c)-10));n=21}
- const l=all.slice(a,a+n),id=key+a;if(R.tk&&R.tk.id===id)return;
- b.innerHTML=`<div class="tk${n<10?' nb':''}${a?' cl':''}${a+n<all.length?' cr':''}" aria-hidden="true">${l.map((g,x)=>(x?'<u><i></i></u>':'')+`<b>${n<10?`<span>${x+1}</span>${chk}`:''}</b>`).join('')}</div>`;
- R.tk={id,l,b:[...b.querySelectorAll('b')],u:[...b.querySelectorAll('u i')]}}
-function trackPaint(e){if(!R.tk){const i=$('#bar i');if(i)i.style.width=(R.total===Infinity?100:100*e/R.total).toFixed(2)+'%';return}
- const {l,b,u}=R.tk;l.forEach((g,x)=>{const s=e>=g.e?'d':e>=g.s?'c':'';if(b[x].dataset.st!==s){b[x].className=s==='d'&&b[x].dataset.st==='c'?'d n':s;b[x].dataset.st=s}
-  if(x)u[x-1].style.width=(e>=g.s?100:e<=l[x-1].e?0:100*(e-l[x-1].e)/(g.s-l[x-1].e)).toFixed(1)+'%'})}
+/* where one is: the whole workout as one line, each phase in its colour and as wide as it is long. What is over is
+   dimmed, a white mark is now. Above: share and time left out of the total. Below: work, rest and rounds left. */
+const pct=x=>(100*x).toFixed(3)+'%';
+function track(){const S=R.segs,b=$('#bar');if(R.tk&&R.tk.T===R.total)return;
+ if(R.total===Infinity){b.innerHTML='';R.tk={T:R.total};return}
+ const B=S.filter(g=>g.k!=='prep'),P=B[0].s,D=R.total-P,W=B.filter(g=>g.k==='work'),n=B.length,cust=R.m==='custom',gap=n<=30?2:n<=70?1:0;
+ // one label per block (Tabata) or round (circuit), as long as there is room for them
+ const N=cust?(W[0]||{}).R:(W[0]||{}).C,L=[];if(N>1&&N<=6)for(let x=1;x<=N;x++){const l=W.filter(g=>(cust?g.r:g.c)===x);if(l.length)L.push({a:l[0].s,z:l[l.length-1].e,t:N<=(cust?4:3)?tr(cust?'iTour':'iBlock',cust?{r:x,R:N}:{c:x,C:N}).replace('/'+N,''):x})}
+ b.innerHTML=`<div class="tt num"><b id="tkP"></b><span id="tkT"></span></div><div class="tb" aria-hidden="true">${B.map(g=>`<i style="left:${pct((g.s-P)/D)};width:calc(${pct(g.d*1000/D)} - ${gap}px);--k:${KC[g.k]}"><s></s></i>`).join('')}<em></em></div>`+
+  (L.length?`<div class="tn" aria-hidden="true">${L.map(l=>`<span style="left:${pct((l.a-P)/D)};width:${pct((l.z-l.a)/D)}">${l.t}</span>`).join('')}</div>`:'')+(n>1?'<div class="tz num" id="tkG"></div>':'');
+ R.tk={T:R.total,B,P,D,W,L,s:[...b.querySelectorAll('.tb s')],m:b.querySelector('.tb em'),n:[...b.querySelectorAll('.tn span')],x:-1,sec:null}}
+/* what is left and what there is in all, in seconds and rounds */
+function leftOf(e){const {B,W,P,D}=R.tk,sum=(l,f)=>l.reduce((a,g)=>a+f(g),0),lf=g=>Math.max(0,Math.min(g.d*1000,g.e-e));
+ const all=Math.ceil(Math.min(D,R.total-e)/1000),w=Math.ceil(sum(W,lf)/1000),W0=sum(W,g=>g.d);
+ return {all,A:Math.round(D/1000),w,W0,r:Math.max(0,all-w),R0:Math.round(D/1000)-W0,n:W.filter(g=>g.e>e).length,N:W.length,p:Math.ceil(100*Math.min(1,(R.total-e)/D)-1e-6)}}
+function trackPaint(e){const K=R.tk;if(!K||!K.B)return;const {B,P,D}=K;
+ B.forEach((g,x)=>{const w=e<=g.s?100:e>=g.e?0:100*(g.e-e)/(g.d*1000);if(w!==K.s[x].v){K.s[x].v=w;K.s[x].style.width=w.toFixed(1)+'%'}});
+ K.m.style.left=pct(Math.max(0,Math.min(1,(e-P)/D)));
+ K.L.forEach((l,x)=>K.n[x].classList.toggle('on',e<l.z&&(!x||e>=K.L[x-1].z)));
+ const q=leftOf(e),key=q.all+':'+q.n;if(key===K.sec)return;K.sec=key;
+ $('#tkP').textContent=tr('left',{t:q.p+' %'});$('#tkT').innerHTML=`<b>${fmt(q.all)}</b> / ${fmt(q.A)}`;
+ const G=$('#tkG');if(G)G.innerHTML=`<span style="--k:var(--work)">${tr('pWork')} <b>${fmt(q.w)}</b></span>${q.R0?`<span style="--k:var(--rest)">${tr('pRest')} <b>${fmt(q.r)}</b></span>`:''}<span class="e"><b>${q.n}/${q.N}</b> ${tr(R.m==='custom'?'exLeft':'rdLeft').replace(/\|(.*)/,'<em>$1</em>')}</span>`;if(G&&G.scrollWidth>G.clientWidth+1)G.classList.add('sm');
+ const F=$('#planS');if(F)F.innerHTML=planSum(e)}
+function planSum(e){const q=leftOf(e),row=(k,t,a,b,w)=>`<div><span><i style="--k:${k}"></i>${t}</span><span class="num"><b>${a}</b> / ${b}</span><u><s style="width:${w?100*a_(w):0}%;--k:${k}"></s></u></div>`,a_=x=>Math.min(1,Math.max(0,x));
+ return `<div class="ph">${tr('leftH')}</div>`+row('#fff',tr('totalT'),fmt(q.all),fmt(q.A),q.all/q.A)+row('var(--work)',tr('pWork'),fmt(q.w),fmt(q.W0),q.w/q.W0)+(q.R0?row('var(--rest)',tr('pRest'),fmt(q.r),fmt(q.R0),q.r/q.R0):'')+row('var(--ink2)',tr(R.m==='custom'?'exercises':'fRounds'),q.n,q.N,q.n/q.N)}
 function loop(){cancelAnimationFrame(raf);const f=()=>{if(!R)return;tick();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 function segAt(e){const S=R.segs;for(let i=0;i<S.length;i++)if(e<S[i].e)return i;return S.length-1}
 function info(g){
  let a='',b='';
  if(g.cust){a=tr('iTour',g);const w=R.segs.filter(s=>s.cust&&s.r===g.r&&s.k==='work');if(g.i)b=tr('iEx',{i:Math.max(1,w.filter(s=>s.s<=g.s).length),I:w.length})}
- else if(g.R){a=tr('iRound',g);if(g.C>1)b=tr('iBlock',g)}
+ else if(g.R){a=tr(R.m==='custom'?'iTour':'iRound',g);if(g.C>1)b=tr('iBlock',g)}
  else if(g.C>1){a=tr('iBlockDone',g)}
  else if(g.tap)a=tr(g.up?'iFast':'iMax');else a=g.k==='prep'?tr('iPrep'):g.lbl;
  return [a,b];
 }
 /* the whole workout as a list, one group per round or block: what is done, where one is, what comes. A tap goes there. */
-function plan(){if(!R||R.fin||!R.segs.some(s=>s.R))return;sheet(tr('plan'),'<div id="plan"></div>',null,'full');planPaint();
+function plan(top){if(!R||R.fin||!R.segs.some(s=>s.R))return;sheet(tr('plan'),'<div id="plan"></div>',null,'full');planPaint();
  $('#plan').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!R)return;closeOv();seek(+b.dataset.i)};
- const c=$('#plan .now');if(c)c.scrollIntoView({block:'center'})}
+ const c=$('#plan .now');if(c&&top!==true)c.scrollIntoView({block:'center'})}
 function planPaint(){const S=R.segs,at=segAt(el()),cust=R.m==='custom';let last=null,o='',open=false,n=0;
  S.forEach((s,i)=>{
   // Tabata: a round is its work and the rest that follows, on one row
@@ -1543,7 +1548,7 @@ function planPaint(){const S=R.segs,at=segAt(el()),cust=R.m==='custom';let last=
   if(grp!==last||!open){if(open)o+='</div>';if(grp)o+=`<div class="gh">${esc(grp)}</div>`;o+='<div class="card">';open=true;last=grp}
   const nx=!cust&&s.k==='work'&&S[i+1]&&S[i+1].k==='rest'?S[i+1]:null,to=nx?i+1:i,st=at>to?'done':at>=i?'now':'';
   o+=`<button class="li pl ${st}" data-i="${i}"${st==='now'?' aria-current="step"':''}><span class="ic" style="--c:${KC[s.k]}">${g(at>to?'check':FI[s.k]||(s.k==='crest'?'rest':'work'))}</span><span class="t">${esc(!cust&&s.k==='work'?tr('iRound',s):s.lbl)}</span><span class="num d">${fmtS(s.d)}${nx?' / '+fmtS(nx.d):''}</span></button>`});
- $('#plan').innerHTML=o+(open?'</div>':'')}
+ $('#plan').innerHTML=(R.tk&&R.tk.B?`<div class="card psum" id="planS">${planSum(el())}</div>`:'')+o+(open?'</div>':'')}
 function paintSeg(i){
  const g=R.segs[i],n=R.segs[i+1];
  $('#run').dataset.k=g.k;
@@ -1615,7 +1620,7 @@ function tick(){
  if(e>=R.total)return finish(false,!fresh);
  const i=segAt(e),g=R.segs[i],inS=e-g.s,dms=g.d*1000;
  duckAhead(i,g,inS);
- if(i!==R.idx){const first=R.idx===-1;R.idx=i;paintSeg(i);track(i);R.lastS=null;if((fresh||first)&&R.on)cue(g,i)}
+ if(i!==R.idx){const first=R.idx===-1;R.idx=i;track();paintSeg(i);R.lastS=null;if((fresh||first)&&R.on)cue(g,i)}
  const s=g.up?Math.floor(inS/1000):Math.ceil((dms-inS)/1000);
  if(s!==R.lastS){
   if(R.on&&fresh&&R.lastS!==null){
@@ -1625,17 +1630,16 @@ function tick(){
   const txt=(g.d<60&&!g.up)?String(s):fmt(s);
   $('#digT').textContent=txt;$('#dig').dataset.len=txt.length;
   const end=!g.up&&s<=3&&R.on;$('#dig').classList.toggle('last',end);if(end&&g.d>=5)replay(document.querySelector('.ring'),'bt');
-  $('#digS').textContent=R.total===Infinity||g.tap&&!g.up?'':tr('left',{t:fmt(Math.ceil((R.total-e)/1000))});
  }
  const gone=g.d===Infinity?(inS%60000)/60000:Math.min(1,inS/dms),off=(1000*gone).toFixed(1);
  $('#prog').style.strokeDashoffset=$('#prog2').style.strokeDashoffset=off;const turn=(360*(1-gone)).toFixed(2);$('#bead').style.transform=`rotate(${turn}deg)`;$('#star').style.transform=`rotate(${-turn}deg)`;
- trackPaint(e);
+ track();trackPaint(e);
  $('#run').classList.toggle('paused',!R.on);
  $('#ppBtn').innerHTML=R.on?ico.pause:ico.play;
 }
 function pp(){if(!R)return;if(R.on){R.base=el();R.on=false;try{speechSynthesis.cancel()}catch(e){}}else{unlockAudio();R.t0=now();R.on=true;R.lastTick=now();wake()}tick()}
 function seek(i){R.base=R.segs[i].s;R.t0=now();R.lastTick=now();R.idx=-2;tick()}
-$('#ppBtn').onclick=pp;$('#dig').onclick=pp;$('#planBtn').onclick=plan;$('#bar').onclick=plan;
+$('#ppBtn').onclick=pp;$('#dig').onclick=pp;$('#planBtn').onclick=plan;$('#bar').onclick=()=>plan(true);
 /* ten more seconds of the current rest: everything after it moves with it */
 $('#next').onclick=e=>{if(!R||R.fin||!e.target.closest('#extBtn'))return;const i=segAt(el()),c=R.segs[i];if(c.k==='work'||c.d===Infinity)return;c.d+=10;c.e+=1e4;for(let j=i+1;j<R.segs.length;j++){R.segs[j].s+=1e4;R.segs[j].e+=1e4}R.total+=1e4;R.lastS=null;R.dk=null;tickle();tick()};
 $('#prevBtn').onclick=()=>{if(!R)return;const e=el(),i=segAt(e);seek(e-R.segs[i].s>2000||i===0?i:i-1)};

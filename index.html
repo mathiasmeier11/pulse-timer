@@ -901,7 +901,8 @@ if(saved.mode&&DEF[saved.mode])cfg.mode=saved.mode;
 let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
-const MODES=[['tabata','mTabata'],['emom','mEmom'],['amrap','mAmrap'],['fortime','mFortime'],['custom','mCustom']];
+/* the order Mathias chose; the stopwatch and timer tab comes before them */
+const MODES=[['emom','mEmom'],['custom','mCustom'],['tabata','mTabata'],['fortime','mFortime'],['amrap','mAmrap']];
 const KC={work:'var(--work)',rest:'var(--rest)',crest:'var(--crest)',prep:'var(--prep)',cool:'var(--cool)'};
 const FIELDS={
  tabata:[['work','fWork','t',5,3600,'work'],['rest','fRest','t',0,3600,'rest'],['rounds','fRounds','n',1,99],['cycles','fCycles','n',1,30],['cycleRest','fCycleRest','t',0,3600,'crest'],['prep','fPrep','t',0,300,'prep'],['cool','fCool','t',0,3600,'cool']],
@@ -985,7 +986,7 @@ function describe(m,c){
 const modeName=m=>tr(MODES.find(x=>x[0]===m)[1]);
 
 /* ---------- home render ---------- */
-function renderTabs(){$('#tabs').innerHTML=MODES.map(([k,n])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${!CLK.open&&k===cfg.mode}">${g(k)}<span>${tr(n)}</span></button>`).join('')+`<button class="tab" role="tab" data-ck aria-selected="${!!CLK.open}">${g('clock')}<span>${tr('ckTab')}</span>${ckOn()?'<i class="live"></i>':''}</button>`}
+function renderTabs(){$('#tabs').innerHTML=`<button class="tab" role="tab" data-ck aria-selected="${!!CLK.open}">${g('clock')}<span>${tr('ckTab')}</span>${ckOn()?'<i class="live"></i>':''}</button>`+MODES.map(([k,n])=>`<button class="tab" role="tab" data-m="${k}" aria-selected="${!CLK.open&&k===cfg.mode}">${g(k)}<span>${tr(n)}</span></button>`).join('')}
 /* the workout as one line: every phase in its colour, as wide as it is long */
 function line(l){if(l.some(s=>s.d===Infinity))l=l.filter(s=>s.d===Infinity);const n=l.length;
  return `<div class="tl${l[0]&&l[0].d===Infinity?' inf':''}" style="--g:${n<=24?3:n<=50?2:n<=100?1:0}px" aria-hidden="true">${l.map(s=>`<i style="flex:${s.d===Infinity?1:s.d} 1 0;--c:${KC[s.k]}"></i>`).join('')}</div>`}

@@ -36,7 +36,7 @@ control per job, details in sections that fold and in one kind of menu.
 --dm:#fff;--df:Figtree,system-ui,sans-serif;--tk:-.01em;--dw:700;--k1:#22305a;--k2:#161d33;--a2:#ffd84a;
 --sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);--sar:env(safe-area-inset-right)}
 /* the simple theme: flat, no picture, nothing that shines */
-[data-theme=basic]{--bg:#101114;--s1:#1b1c21;--s2:#2a2c33;--red:#fff;--onAcc:#101114;--work:#ff8d4d;--rest:#52b6ff;--crest:#a48cff;--prep:#c9ccd6;--cool:#8fe3e6;--goBg:#fff;--goSh:none;--k1:#101114;--k2:#101114;--a2:#fff;--sheet:#15161a}
+[data-theme=basic]{color-scheme:dark;--ink:#f6f7f9;--ink2:#cdd1db;--mut:#989eae;--line:rgba(255,255,255,.08);--bg:#101114;--s1:#1b1c21;--s2:#2a2c33;--red:#fff;--onAcc:#101114;--work:#ff8d4d;--rest:#52b6ff;--crest:#a48cff;--prep:#c9ccd6;--cool:#8fe3e6;--goBg:#fff;--goSh:none;--k1:#101114;--k2:#101114;--a2:#fff;--sheet:#15161a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;transition:--k1 .5s,--k2 .5s;background:var(--bg)}
 body{min-height:100%;margin:0;color:var(--ink);font:400 16px/1.4 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -609,7 +609,7 @@ html:not([data-sky=eclipse],[data-sky=basic]) .okc{box-shadow:0 0 0 2px #fff,0 0
 html[data-sky=nebula] body::before,html[data-sky=moon] body::before{display:none}
 [data-sky]:not([data-sky=eclipse],[data-sky=basic]) :is(.modes,.two){-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 [data-sky]:not([data-sky=eclipse],[data-sky=basic]) .big{text-shadow:0 0 30px var(--bg),0 2px 10px color-mix(in srgb,var(--bg) 70%,transparent)}
-@media (orientation:portrait) and (min-width:700px){html:is([data-sky=sun],[data-sky=mars],[data-sky=moon]){--d:60vmin}}
+@media (orientation:portrait) and (min-width:700px){html:is([data-sky=sun],[data-sky=mars],[data-sky=moon]){--d:48vmin}}
 /* large screens in landscape: the settings are where the picture was, so it goes to the lower corner */
 @media (orientation:landscape) and (min-width:900px) and (min-height:700px){html:is([data-sky=sun],[data-sky=mars],[data-sky=moon]){--d:74vmin;--y:calc(100vh - var(--d)*.72)}html:is([data-sky=saturn],[data-sky=hole]){--pic:var(--big) calc(100vw - var(--d)*.72) calc(100vh - var(--d)*.5)/var(--d) auto no-repeat}
  html:not([data-sky=eclipse],[data-sky=basic]) #home .hcol+.hcol .card{background:color-mix(in srgb,var(--p1) 72%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}}
@@ -617,7 +617,7 @@ html[data-sky=nebula] body::before,html[data-sky=moon] body::before{display:none
 .ring::before{content:none}
 html:is([data-sky=sun],[data-sky=mars],[data-sky=moon],[data-sky=saturn],[data-sky=nebula]) .ring::before{content:"";position:absolute;inset:3.7%;border-radius:50%;background:var(--orb) center/cover;filter:brightness(.42) saturate(1.25)}
 html:is([data-sky=sun],[data-sky=mars],[data-sky=moon],[data-sky=saturn],[data-sky=nebula]) .ring .bk0{fill:var(--n3);fill-opacity:.12}
-html[data-sky=sun] .ring::before{filter:brightness(.36) saturate(1.5) hue-rotate(-14deg)}html[data-sky=nebula] .ring::before{filter:brightness(.5)}
+html[data-sky=sun] .ring::before{filter:brightness(.36) saturate(1.2)}html[data-sky=nebula] .ring::before{filter:brightness(.5)}
 [data-sky]:not([data-sky=basic]) .hero .pill{background:color-mix(in srgb,var(--p1) 86%,transparent);border:1px solid var(--edge)}
 @media (orientation:landscape) and (max-height:600px){#run .ring::before{display:none}}
 [data-sky=moon] .ttl{color:var(--ink);text-shadow:0 0 18px var(--bg)}[data-sky=moon] .ttl .i{color:var(--ink2)}[data-sky=moon] .modes .tab,[data-sky=moon] .hl{color:var(--ink2)}

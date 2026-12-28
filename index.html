@@ -576,6 +576,17 @@ html[data-theme=sky]::before{background:radial-gradient(circle at 50% calc(var(-
 .kk.end .ring{animation:beat 1s cubic-bezier(.2,.7,.3,1) infinite}
 @keyframes beat{0%{transform:none}18%{transform:scale(1.045)}100%{transform:none}}
 @container (min-aspect-ratio:11/10){.ks{flex-direction:row;gap:28px}}
+/* one to six stopwatches: alone it has the whole width, then 2, 3, and two lines of 3 where the + takes the next free place */
+.sws{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.swg{flex:1;min-height:0;display:grid;gap:0 8px;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(6,minmax(0,1fr))}.swg>.kk{grid-column:span 6}
+.sws[data-n="2"] .kk{grid-column:span 3}.few3 .sws .swg>*{grid-column:span 2}.few3 .sws[data-n="4"] .kk:nth-child(4){grid-column:2/span 2}
+.swc{display:grid;place-items:center;padding:8px 0 46px;container-type:size}.swc span{display:grid;place-items:center;width:min(88cqw,88cqh);aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--edge);background:var(--s3);color:var(--ink2)}.swc .i{width:26px;height:26px}
+.swp{flex:none;align-self:center;display:flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 12px;color:var(--mut);font-weight:600;font-size:14px}.swp .i{width:18px;height:18px;color:var(--ink)}
+.many .swg .kb{gap:7px}.many .swg .kk{padding-top:14px}.few3 .swg .kk{gap:2px}.few3 .swg .kb{height:44px;gap:4px}.few3 .swg .kb .cb{width:44px;height:44px;background:none;border-color:transparent;box-shadow:none;color:var(--ink2)}
+.few3 .swg .kd em{font-size:max(11px,10cqw)}.few3 .swg .kd b{font-size:28cqw}.few3 .swg .kd b[data-l="5"]{font-size:25cqw}.few3 .swg .kd b:is([data-l="7"],[data-l="8"]){font-size:20cqw}.few3 .swg .kd u{font-size:max(12px,11cqw)}#clk .few3 .swg .kd u svg{position:static;transform:none;width:1.25em;height:1.25em;opacity:.9}
+.few3 .swg [data-p]{filter:none}
+@container (max-aspect-ratio:11/10){.many .sws{flex:0 1 calc(var(--rows)*(100cqw/var(--cols) + var(--bh,54px)) + var(--ph,0px))}.many>#ktm{flex:1 0 30%;flex-direction:row;justify-content:center;gap:18px}.many>#ktm .ringw{flex:0 1 min(34cqh,50cqw);height:100%}.many>#ktm .kb{gap:12px}}
+@container (min-aspect-ratio:11/10){.many .sws{flex:1.7}}
 @media (min-width:700px) and (min-height:700px){#home{--z:1.25}}
 @media (orientation:portrait) and (min-width:800px) and (min-height:1050px){#home{--z:1.42}}
 @media (min-width:1000px) and (min-height:1000px){#home{--z:1.5}}
@@ -847,7 +858,7 @@ it:{gApp:"App",go:"Inizia",sessions:"Sessioni",create:"Crea",all:"Vedi tutto",mi
 de:{gApp:"App",go:"Starten",sessions:"Workouts",create:"Erstellen",all:"Alle",mine:"Meine Workouts",models:"Sofort startklar",edited:"{n}, geändert",undo:"Rückgängig",revert:"Zurücksetzen",gone:"Gelöscht: {n}",rename:"Umbenennen",dup:"Duplizieren",moreOpt:"Weitere Optionen",exercise:"Übung",rest1:"Pause",newS:"Neues Workout",tabataS:"Belastung und Pause, in Runden",emomS:"Jede Minute ein Start",amrapS:"So viele Runden wie möglich",fortimeS:"So schnell wie möglich fertig werden",customS:"Deine Übungen, deine Reihenfolge",typeIn:"Zahl eintippen",noMine:"Noch nichts da. Tippe auf Neues Workout oder speichere ein geändertes Workout.",hItems:"Tippen zum Bearbeiten, nach links wischen zum Löschen, am Griff ziehen zum Verschieben.",move:"Verschieben",how:"So funktioniert’s",opts:"Optionen",edS:"Geändert",endsAt:"Ende um {t}",week:"Diese Woche",history:"Verlauf",weekSum:"Workouts: {n} · {t}",lastTime:"Letztes Mal: {v}",record:"Neuer Rekord",lastR:"Letzte Runde",lastX:"Letzte Übung",weekRec:"Beste Woche: {n} Workouts",minU:"Min.",secU:"s",close:"Schließen",noHist:"Hier erscheinen deine beendeten Workouts.",optN:"Name (optional)",saved:"Gespeichert: {n}",copyN:"{n} Kopie"}};
 const SH={en:{capS:"Time cap",lgSet1:"round",lgSets:"rounds"},fr:{capS:"Time cap",lgSet1:"tour",lgSets:"tours"},es:{capS:"Tiempo límite",lgSet1:"vuelta",lgSets:"vueltas"},it:{capS:"Time cap",lgSet1:"giro",lgSets:"giri"},de:{capS:"Zeitlimit",lgSet1:"Runde",lgSets:"Runden"}};
 const PX={en:{plan:"Program",redo:"Do it again",addAfter:"Add an exercise after",planA:"See the program"},fr:{plan:"Programme",redo:"Refaire",addAfter:"Ajouter un exercice après",planA:"Voir le programme"},es:{plan:"Programa",redo:"Repetir",addAfter:"Añadir un ejercicio después",planA:"Ver el programa"},it:{plan:"Programma",redo:"Ripeti",addAfter:"Aggiungi un esercizio dopo",planA:"Vedi il programma"},de:{plan:"Ablauf",redo:"Noch einmal",addAfter:"Übung danach einfügen",planA:"Ablauf ansehen"}};
-const CX={en:{tglTip:"Tap the name of an option to leave it out, tap again to bring it back.",th_eclipse:"Eclipse",th_sun:"Sun",th_moon:"Moon",th_mars:"Mars",th_saturn:"Saturn",th_nebula:"Nebula",th_hole:"Black hole",th_basic:"Basic",rdLeft:"rounds|left",exLeft:"exercises|left",leftH:"Still to go",ckTab:"Timer",ckT:"Stopwatch and timer",ckSw:"Stopwatch",ckTm:"Timer",ckRe:"Reset",ckEnd:"Time’s up",ck1:"+1 min"},fr:{tglTip:"Touche le nom d’une option pour la retirer, touche encore pour la remettre.",th_eclipse:"Éclipse",th_sun:"Soleil",th_moon:"Lune",th_mars:"Mars",th_saturn:"Saturne",th_nebula:"Nébuleuse",th_hole:"Trou noir",th_basic:"Basique",rdLeft:"rounds|restants",exLeft:"exercices|restants",leftH:"Ce qui reste",ckTab:"Chrono",ckT:"Chrono et minuteur",ckSw:"Chrono",ckTm:"Minuteur",ckRe:"Remettre à zéro",ckEnd:"Temps écoulé",ck1:"+1 min"},es:{tglTip:"Toca el nombre de una opción para quitarla, toca otra vez para recuperarla.",th_eclipse:"Eclipse",th_sun:"Sol",th_moon:"Luna",th_mars:"Marte",th_saturn:"Saturno",th_nebula:"Nebulosa",th_hole:"Agujero negro",th_basic:"Básico",rdLeft:"rondas|por hacer",exLeft:"ejercicios|por hacer",leftH:"Lo que queda",ckTab:"Crono",ckT:"Crono y temporizador",ckSw:"Cronómetro",ckTm:"Temporizador",ckRe:"Poner a cero",ckEnd:"Tiempo terminado",ck1:"+1 min"},it:{tglTip:"Tocca il nome di un’opzione per toglierla, tocca di nuovo per rimetterla.",th_eclipse:"Eclissi",th_sun:"Sole",th_moon:"Luna",th_mars:"Marte",th_saturn:"Saturno",th_nebula:"Nebulosa",th_hole:"Buco nero",th_basic:"Base",rdLeft:"round|rimasti",exLeft:"esercizi|rimasti",leftH:"Quanto manca",ckTab:"Crono",ckT:"Cronometro e timer",ckSw:"Cronometro",ckTm:"Timer",ckRe:"Azzera",ckEnd:"Tempo scaduto",ck1:"+1 min"},de:{tglTip:"Tippe auf den Namen einer Option, um sie wegzulassen, und noch einmal, um sie zurückzuholen.",th_eclipse:"Eklipse",th_sun:"Sonne",th_moon:"Mond",th_mars:"Mars",th_saturn:"Saturn",th_nebula:"Nebel",th_hole:"Schwarzes Loch",th_basic:"Einfach",rdLeft:"Runden|übrig",exLeft:"Übungen|übrig",leftH:"Was noch kommt",ckTab:"Uhr",ckT:"Stoppuhr und Timer",ckSw:"Stoppuhr",ckTm:"Timer",ckRe:"Zurücksetzen",ckEnd:"Zeit abgelaufen",ck1:"+1 min"}};
+const CX={en:{tglTip:"Tap the name of an option to leave it out, tap again to bring it back.",th_eclipse:"Eclipse",th_sun:"Sun",th_moon:"Moon",th_mars:"Mars",th_saturn:"Saturn",th_nebula:"Nebula",th_hole:"Black hole",th_basic:"Basic",rdLeft:"rounds|left",exLeft:"exercises|left",leftH:"Still to go",ckTab:"Timer",ckT:"Stopwatch and timer",ckSw:"Stopwatch",ckAdd:"Add a stopwatch",ckTm:"Timer",ckRe:"Reset",ckEnd:"Time’s up",ck1:"+1 min"},fr:{tglTip:"Touche le nom d’une option pour la retirer, touche encore pour la remettre.",th_eclipse:"Éclipse",th_sun:"Soleil",th_moon:"Lune",th_mars:"Mars",th_saturn:"Saturne",th_nebula:"Nébuleuse",th_hole:"Trou noir",th_basic:"Basique",rdLeft:"rounds|restants",exLeft:"exercices|restants",leftH:"Ce qui reste",ckTab:"Chrono",ckT:"Chrono et minuteur",ckSw:"Chrono",ckAdd:"Ajouter un chrono",ckTm:"Minuteur",ckRe:"Remettre à zéro",ckEnd:"Temps écoulé",ck1:"+1 min"},es:{tglTip:"Toca el nombre de una opción para quitarla, toca otra vez para recuperarla.",th_eclipse:"Eclipse",th_sun:"Sol",th_moon:"Luna",th_mars:"Marte",th_saturn:"Saturno",th_nebula:"Nebulosa",th_hole:"Agujero negro",th_basic:"Básico",rdLeft:"rondas|por hacer",exLeft:"ejercicios|por hacer",leftH:"Lo que queda",ckTab:"Crono",ckT:"Crono y temporizador",ckSw:"Cronómetro",ckAdd:"Añadir un cronómetro",ckTm:"Temporizador",ckRe:"Poner a cero",ckEnd:"Tiempo terminado",ck1:"+1 min"},it:{tglTip:"Tocca il nome di un’opzione per toglierla, tocca di nuovo per rimetterla.",th_eclipse:"Eclissi",th_sun:"Sole",th_moon:"Luna",th_mars:"Marte",th_saturn:"Saturno",th_nebula:"Nebulosa",th_hole:"Buco nero",th_basic:"Base",rdLeft:"round|rimasti",exLeft:"esercizi|rimasti",leftH:"Quanto manca",ckTab:"Crono",ckT:"Cronometro e timer",ckSw:"Cronometro",ckAdd:"Aggiungi un cronometro",ckTm:"Timer",ckRe:"Azzera",ckEnd:"Tempo scaduto",ck1:"+1 min"},de:{tglTip:"Tippe auf den Namen einer Option, um sie wegzulassen, und noch einmal, um sie zurückzuholen.",th_eclipse:"Eklipse",th_sun:"Sonne",th_moon:"Mond",th_mars:"Mars",th_saturn:"Saturn",th_nebula:"Nebel",th_hole:"Schwarzes Loch",th_basic:"Einfach",rdLeft:"Runden|übrig",exLeft:"Übungen|übrig",leftH:"Was noch kommt",ckTab:"Uhr",ckT:"Stoppuhr und Timer",ckSw:"Stoppuhr",ckAdd:"Stoppuhr hinzufügen",ckTm:"Timer",ckRe:"Zurücksetzen",ckEnd:"Zeit abgelaufen",ck1:"+1 min"}};
 for(const l in NX)Object.assign(TX[l],NX[l],SH[l],PX[l],CX[l]);
 /* thin icons, one stroke: a clock face and the point that turns around it */
 const G={
@@ -902,7 +913,7 @@ let user=LS.get('presets',[]);
 const save=()=>LS.set('cfg',cfg);
 
 /* the order Mathias chose; the stopwatch and timer tab comes before them */
-const MODES=[['emom','mEmom'],['custom','mCustom'],['tabata','mTabata'],['fortime','mFortime'],['amrap','mAmrap']];
+const MODES=[['emom','mEmom'],['custom','mCustom'],['tabata','mTabata'],['amrap','mAmrap'],['fortime','mFortime']];
 const KC={work:'var(--work)',rest:'var(--rest)',crest:'var(--crest)',prep:'var(--prep)',cool:'var(--cool)'};
 const FIELDS={
  tabata:[['work','fWork','t',5,3600,'work'],['rest','fRest','t',0,3600,'rest'],['rounds','fRounds','n',1,99],['cycles','fCycles','n',1,30],['cycleRest','fCycleRest','t',0,3600,'crest'],['prep','fPrep','t',0,300,'prep'],['cool','fCool','t',0,3600,'cool']],
@@ -1481,44 +1492,49 @@ if(NATIVE){storeInfo().then(()=>{if(locked()&&!LS.get('pwSeen',false))setTimeout
 
 /* ---------- stopwatch and timer ----------
    Both keep the time of day at which they started, so they stay right while the app is in the background or closed.
-   sw: {on, t0, base}; tm: {set (s), on, end, left (ms, null = not started), done} */
-const CLK=Object.assign({open:false,sw:{on:false,t0:0,base:0},tm:{set:300,on:false,end:0,left:null,done:false}},LS.get('clock',{}));
-const ckSave=()=>LS.set('clock',CLK),ckOn=()=>CLK.sw.on||CLK.tm.on;
-const swE=()=>CLK.sw.base+(CLK.sw.on?Math.max(0,Date.now()-CLK.sw.t0):0),tmLeft=()=>{const t=CLK.tm;return t.on?Math.max(0,t.end-Date.now()):t.left==null?t.set*1000:t.left};
+   sws: one to six {on, t0, base, n = its number}; tm: {set (s), on, end, left (ms, null = not started), done} */
+const CLK=Object.assign({open:false,sws:[{on:false,t0:0,base:0,n:1}],tm:{set:300,on:false,end:0,left:null,done:false}},LS.get('clock',{}));
+const ckSave=()=>LS.set('clock',CLK),ckOn=()=>CLK.sws.some(x=>x.on)||CLK.tm.on,SWMAX=6;
+if(CLK.sw){CLK.sws=[{...CLK.sw,n:1}];delete CLK.sw}
+const swE=w=>w.base+(w.on?Math.max(0,Date.now()-w.t0):0),swN=w=>tr('ckSw')+(CLK.sws.length>1?' '+w.n:''),tmLeft=()=>{const t=CLK.tm;return t.on?Math.max(0,t.end-Date.now()):t.left==null?t.set*1000:t.left};
 const TMAX=10800;
 function ckWake(){if(R&&!R.fin)return;if(ckOn()&&CLK.open)wake();else sleepOk()}
 function ckRender(){const h=$('#home');h.classList.toggle('ck',!!CLK.open);$('#clk').classList.toggle('hide',!CLK.open);$('#dock').classList.toggle('hide',!!CLK.open||!!R);
  if(!CLK.open){$('#clk').innerHTML='';ckLoop();return}
  $('#ttl').innerHTML=`<span>${tr('ckT')}</span>`;
  const face=i=>document.querySelector('#run .ring svg').outerHTML.replace(/url\(#(fl|rg)\)/g,`url(#$1${i})`).replace(/id="(fl|rg)"/g,`id="$1${i}"`).replace(/ id="prog2?"/g,' data-p').replace(/ id="bead"/,' data-b').replace(/ id="star"/,' data-st style="transform-origin:96.5px 50px"');
- const half=(k,c,n)=>`<div class="kk" id="k${k}" style="--c:${c}"><div class="ringw"><div class="ring">${face(k)}<button class="kd" data-kd="${k}"><em>${tr(n)}</em><b></b><u></u></button></div></div><div class="kb"></div></div>`;
- $('#clk').innerHTML=`<div class="ks">${half('sw',KC.work,'ckSw')}${half('tm',KC.rest,'ckTm')}</div>`;
- document.querySelectorAll('#clk .hd1 .a').forEach((a,i)=>a.style.fill=`url(#fl${i?'tm':'sw'})`);ckBtns();ckPaint(true);ckLoop()}
-function ckBtns(){if(!CLK.open||!$('#ksw'))return;const {sw,tm}=CLK,b=(a,l,h,c='')=>`<button class="cb ${c}" data-k="${a}" aria-label="${esc(l)}">${h}</button>`,none='<span class="cb off"></span>';
- $('#ksw .kb').innerHTML=(sw.on||sw.base?b('sw0',tr('ckRe'),g('undo')):none)+b('sw',`${tr('ckSw')}: ${tr(sw.on?'pause':sw.base?'cont':'go')}`,sw.on?ico.pause:ico.play,'main')+none;
+ const half=(k,c,n)=>`<div class="kk" id="k${k}" style="--c:${c}"><div class="ringw"><div class="ring">${face(k)}<button class="kd" data-kd="${k}"><em>${n}</em><b></b><u></u></button></div></div><div class="kb"></div></div>`,N=CLK.sws.length;
+ $('#clk').innerHTML=`<div class="ks${N>1?' many':''}${N>2?' few3':''}" style="--rows:${N>3?2:1};--cols:${N===2?2:3}${N===2?';--bh:82px':''}${N>1&&N<4?';--ph:44px':''}"><div class="sws" data-n="${N}"><div class="swg">${CLK.sws.map((w,i)=>half('s'+i,KC.work,swN(w))).join('')}${N>3&&N<SWMAX?`<button class="swc" data-k="add" aria-label="${esc(tr('ckAdd'))}"><span>${g('plus')}</span></button>`:''}</div>${N>1&&N<4?`<button class="swp" data-k="add" aria-label="${esc(tr('ckAdd'))}">${g('plus')}<span>${tr('ckSw')}</span></button>`:''}</div>${half('tm',KC.rest,tr('ckTm'))}</div>`;
+ document.querySelectorAll('#clk .hd1 .a').forEach(a=>a.style.fill=`url(#fl${a.closest('.kk').id.slice(1)})`);ckBtns();ckPaint(true);ckLoop()}
+function ckBtns(){if(!CLK.open||!$('#ks0'))return;const {sws,tm}=CLK,N=sws.length,b=(a,l,h,c='')=>`<button class="cb ${c}" data-k="${a}" aria-label="${esc(l)}">${h}</button>`,none='<span class="cb off"></span>';
+ sws.forEach((w,i)=>{const re=w.on||w.base?b('re'+i,`${tr('ckRe')}: ${swN(w)}`,g('undo')):none,go=b('s'+i,`${swN(w)}: ${tr(w.on?'pause':w.base?'cont':'go')}`,w.on?ico.pause:ico.play,'main');
+  $(`#ks${i} .kb`).innerHTML=N>1?re+(N<3?go:'')+b('rm'+i,`${tr('del')}: ${swN(w)}`,g('x')):re+go+b('add',tr('ckAdd'),g('plus'));
+  $('#ks'+i+' .kd').setAttribute('aria-label',`${swN(w)}: ${tr(w.on?'pause':w.base?'cont':'go')}`);if(N>2)ckTxt($('#ks'+i+' u'),w.on?ico.pause:ico.play)});
  const idle=tm.left==null&&!tm.on;
  $('#ktm .kb').innerHTML=(idle?`<button class="cb" data-s="tm" data-d="-1" aria-label="${tr('less')}">${g('minus')}</button>`:b('tm0',tr('ckRe'),g('undo')))+(tm.done?b('tm0','OK',g('check'),'main'):b('tm',`${tr('ckTm')}: ${tr(tm.on?'pause':idle?'go':'cont')}`,tm.on?ico.pause:ico.play,'main'))+
   (idle?`<button class="cb" data-s="tm" data-d="1" aria-label="${tr('more')}">${g('plus')}</button>`:tm.done?none:b('tm1',tr('ck1'),'+1'));
  $('#ktm').classList.toggle('end',!!tm.done)}
 const ckTxt=(e,v)=>{if(e.dataset.v!==v){e.dataset.v=v;e.innerHTML=v}};
-function ckPaint(all){if(!CLK.open||!$('#ksw')||$('#home').classList.contains('hide'))return;const {sw,tm}=CLK;
+function ckPaint(all){if(!CLK.open||!$('#ks0')||$('#home').classList.contains('hide'))return;const {sws,tm}=CLK;
  const ring=(q,left)=>{const o=(1000*(1-left)).toFixed(1),a=360*left;document.querySelectorAll(q+' [data-p]').forEach(x=>x.style.strokeDashoffset=o);$(q+' [data-b]').style.transform=`rotate(${a.toFixed(2)}deg)`;$(q+' [data-st]').style.transform=`rotate(${(-a).toFixed(2)}deg)`};
- if(all||sw.on){const e=swE(),t=fmt(Math.floor(e/1000)),b=$('#ksw b');b.dataset.l=t.length;ckTxt(b,t+(e<36e5?`<small>.${Math.floor(e/100)%10}</small>`:''));ring('#ksw',e%6e4/6e4)}
+ sws.forEach((w,i)=>{if(!all&&!w.on)return;const e=swE(w),t=fmt(Math.floor(e/1000)),b=$('#ks'+i+' b');b.dataset.l=t.length;ckTxt(b,t+(e<36e5&&(sws.length<3||!w.on&&w.base)?`<small>.${Math.floor(e/100)%10}</small>`:''));ring('#ks'+i,e%6e4/6e4)});
  if(all||tm.on){const l=tmLeft(),t=fmt(Math.ceil(l/1000)),b=$('#ktm b'),idle=tm.left==null&&!tm.on;b.dataset.l=t.length;ckTxt(b,t);ring('#ktm',tm.done?0:Math.min(1,l/(tm.set*1000)));
   ckTxt($('#ktm u'),tm.done?tr('ckEnd'):idle?g('pen'):tm.on?tr('endsAt',{t:new Date(tm.end).toLocaleTimeString(set.lang,{hour:'numeric',minute:'2-digit'})}):'')}}
 let ckRaf=0,ckIv=0;
 function ckLoop(){cancelAnimationFrame(ckRaf);clearInterval(ckIv);if(!ckOn())return;ckIv=setInterval(ckTick,200);
- const f=()=>{if(!ckOn()||!CLK.open)return;ckPaint();ckRaf=requestAnimationFrame(f)};if(CLK.open)ckRaf=requestAnimationFrame(f)}
+ let k=0;const f=()=>{if(!ckOn()||!CLK.open)return;if(CLK.sws.length<3||!(k++%3))ckPaint();ckRaf=requestAnimationFrame(f)};if(CLK.open)ckRaf=requestAnimationFrame(f)}
 function ckTick(){const tm=CLK.tm;if(!tm.on||Date.now()<tm.end)return;const late=Date.now()-tm.end>1500;
  tm.on=false;tm.left=0;tm.done=true;ckSave();ckBtns();ckPaint(true);renderTabs();ckLoop();ckWake();
  if(!CLK.open||R)toast(`${tr('ckTm')}: ${tr('ckEnd')}`);if(!late)ckRing(R&&!R.fin?1:3)}
 /* the end of the timer: heard three times, or until it is acknowledged */
 let ckRg=0;
 function ckRing(n){clearTimeout(ckRg);if(!n||!CLK.tm.done)return;duck(2.5);snd.end();cv('time');buzz([200,100,200,100,400]);ckRg=setTimeout(()=>ckRing(n-1),4000)}
-function ckAct(a){const {sw,tm}=CLK,t=Date.now();
- if((a==='sw'&&!sw.on||a==='tm'&&!tm.on)&&locked()){paywall();return}
- if(a==='sw'){if(sw.on){sw.base=swE();sw.on=false}else{sw.t0=t;sw.on=true}}
- else if(a==='sw0'){sw.on=false;sw.base=0}
+function ckAct(a){const {sws,tm}=CLK,t=Date.now(),w=sws[+a.slice(-1)],k=/^(s|re|rm)\d$/.test(a)?a.slice(0,-1):'';
+ if((k==='s'&&!w.on||a==='add'||a==='tm'&&!tm.on)&&locked()){paywall();return}
+ if(k==='s'){if(w.on){w.base=swE(w);w.on=false}else{w.t0=t;w.on=true}}
+ else if(a==='add'){if(sws.length>=SWMAX)return;let n=1;while(sws.some(x=>x.n===n))n++;sws.push({on:true,t0:t,base:0,n});ckRender()}
+ else if(k==='rm'){const i=sws.indexOf(w),was=swN(w);sws.splice(i,1);ckRender();toast(tr('gone',{n:was}),tr('undo'),()=>{if(CLK.sws.length>=SWMAX)return;let n=w.n;if(CLK.sws.some(x=>x.n===n)){n=1;while(CLK.sws.some(x=>x.n===n))n++}CLK.sws.splice(Math.min(i,CLK.sws.length),0,{...w,n});ckSave();renderTabs();ckRender();ckWake()})}
+ else if(k==='re'){w.on=false;w.base=0}
  else if(a==='tm'){if(tm.on){tm.left=tmLeft();tm.on=false}else{tm.end=t+tmLeft();tm.left=tmLeft();tm.on=true;unlockAudio();ckPerm()}}
  else if(a==='tm0'){tm.on=false;tm.left=null;tm.done=false;clearTimeout(ckRg)}
  else if(a==='tm1'){if(tm.on)tm.end+=6e4;else tm.left+=6e4;tm.set=Math.max(tm.set,Math.ceil(tmLeft()/1000))}
@@ -1526,7 +1542,7 @@ function ckAct(a){const {sw,tm}=CLK,t=Date.now();
 function tmBump(d){const t=CLK.tm,m=t.set/60;const n=Math.min(TMAX,Math.max(60,60*(d>0?Math.floor(m)+1:Math.ceil(m)-1)));if(n===t.set)return;t.set=n;tickle();ckSave();ckPaint(true)}
 $('#clk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){ckAct(b.dataset.k);return}
  const d=e.target.closest('[data-kd]');if(!d)return;const tm=CLK.tm;
- if(d.dataset.kd==='sw'){ckAct('sw');return}if(tm.done){ckAct('tm0');return}if(tm.on||tm.left!=null){ckAct('tm');return}
+ if(d.dataset.kd!=='tm'){ckAct(d.dataset.kd);return}if(tm.done){ckAct('tm0');return}if(tm.on||tm.left!=null){ckAct('tm');return}
  sheet(tr('ckTm'),'<div id="vb"></div><button class="go" data-close>OK</button>',()=>ckPaint(true));
  valueBox($('#vb'),{get:()=>tm.set,set:v=>tm.set=v,kind:'t',min:5,max:TMAX,lbl:tr('ckTm')},[60,180,300,600,900,1200,1800],ckSave)});
 /* in the background: a notification with sound at the end of the timer; if notifications are off, the audio stays ready to play it */

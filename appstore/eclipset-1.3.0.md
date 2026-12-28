@@ -16,7 +16,7 @@ Pulse Timer devient Eclipset. C'est la même app : tes séances, tes réglages e
 
 • Tout nouveau design sur iPhone, iPad et Apple Watch
 • Un grand cadran lumineux : orange pour l'effort, bleu pour le repos
-• Nouvel onglet Chrono : un chronomètre et un minuteur sur le même écran
+• Nouvel onglet Chrono : jusqu'à six chronomètres en même temps, et un minuteur sur le même écran
 • Pendant la séance, une barre en couleurs montre tout ce qui reste : pourcentage, temps, travail, repos et rounds
 • Huit thèmes : Éclipse, Soleil, Lune, Mars, Saturne, Nébuleuse, Trou noir et un thème tout simple
 • Une option en trop ? Touche son nom pour la retirer
@@ -31,7 +31,7 @@ Pulse Timer is now Eclipset. It's the same app: your workouts, settings and subs
 
 • A brand-new design on iPhone, iPad and Apple Watch
 • A large glowing dial: orange for work, blue for rest
-• New Timer tab: a stopwatch and a countdown on one screen
+• New Timer tab: up to six stopwatches at once, with a countdown on the same screen
 • During a workout, a coloured bar shows all that is left: percentage, time, work, rest and rounds
 • Eight themes: Eclipse, Sun, Moon, Mars, Saturn, Nebula, Black hole and a very simple one
 • Don't need an option? Tap its name to leave it out

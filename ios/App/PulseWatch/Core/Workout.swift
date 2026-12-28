@@ -29,7 +29,7 @@ func fmtS(_ s: Double) -> String {
 }
 
 enum Mode: String, CaseIterable, Codable, Identifiable {
-    case emom, custom, tabata, fortime, amrap
+    case emom, custom, tabata, amrap, fortime
     var id: String { rawValue }
     var nameKey: String {
         switch self {
